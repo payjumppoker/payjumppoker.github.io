@@ -19,7 +19,9 @@
 <!-- PAGINA DE LA DEMO (2026-11-27): Search Console no indexaba el video porque en la home
      no es el contenido principal ("El video no esta en una pagina de visualizacion").
      Esta es su pagina de visualizacion: el video arriba de todo y su VideoObject, que se
-     saco de la home. Si cambia el video (duracion, fecha, poster), se cambia aca. -->
+     saco de la home. Si cambia el video (duracion, fecha, poster), se cambia aca.
+     2026-12-08: el <source> va SIN ?v=: con demo.mp4?v=2 Google vio dos URLs del video
+     (la del contentUrl y la de la etiqueta) y siguio diciendo "no esta en una pagina de visualizacion". -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,8 +68,8 @@
   <a class="brand" href="/"><span aria-hidden="true">&#9824;</span>Payjump</a>
   <h1>Payjump en <b>45 segundos</b></h1>
   <video controls playsinline preload="metadata" poster="demo-poster.jpg" width="1280" height="720">
-    <source src="demo.mp4?v=2" type="video/mp4">
-    <source src="demo.webm?v=2" type="video/webm">
+    <source src="demo.mp4" type="video/mp4">
+    <source src="demo.webm" type="video/webm">
     Tu navegador no reproduce video. <a href="demo.mp4">Descargá la demo</a>.
   </video>
   <p>Del diagnóstico de tus torneos a la mano exacta, la teoría que lo explica, el trainer y el calentamiento. Lo que vas a ver:</p>
