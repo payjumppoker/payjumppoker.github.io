@@ -215,7 +215,10 @@
   .window-bar i { width: 11px; height: 11px; border-radius: 50%; }
   .window-bar i:nth-child(1) { background: var(--raise); } .window-bar i:nth-child(2) { background: var(--amber); } .window-bar i:nth-child(3) { background: var(--call); }
   .window-bar span { margin-left: 10px; font-size: 12.5px; color: var(--text-soft); }
-  .window video { width: 100%; aspect-ratio: 16/9; background: #000; }
+  .window video, .window img { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .demo-link { position: relative; display: block; }
+  .demo-link svg { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; padding: 20px 18px 20px 22px; border-radius: 50%; background: rgba(11,14,21,.7); color: var(--amber); transition: transform .2s; }
+  .demo-link:hover svg, .demo-link:focus-visible svg { transform: scale(1.08); }
 
   /* salas en cinta */
   .salas { border-block: 1px solid var(--border); background: rgba(20,24,35,.55); padding: 20px 0; overflow: hidden; }
@@ -389,7 +392,7 @@
       <div class="cta-row reveal" style="--d:.2s">
         <a class="btn btn-gold" href="#prueba">Probar 7 días gratis</a>
         <a class="btn btn-ghost" href="#suscribirme">Suscribirme</a>
-        <a class="btn btn-ghost btn-demo" href="#demo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Ver la demo de 1 minuto</a>
+        <a class="btn btn-ghost btn-demo" href="/demo.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Ver la demo de 1 minuto</a>
       </div>
       <div class="plataformas reveal" style="--d:.25s">
         <span>Probala 7 días gratis en</span>
@@ -401,11 +404,9 @@
     <div class="escena">
       <div class="window" id="demo">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Payjump · demo</span></div>
-        <video controls playsinline preload="metadata" poster="demo-poster.jpg" width="1280" height="720">
-          <source src="demo.mp4?v=2" type="video/mp4">
-          <source src="demo.webm?v=2" type="video/webm">
-          Tu navegador no reproduce video. <a href="demo.mp4">Descargá la demo</a>.
-        </video>
+        <!-- 2026-12-10: poster con enlace, NO <video>. Search Console marcaba la home con "El video no esta
+             en una pagina de visualizacion" y por eso ninguna validacion pasaba; el video vive en demo.html. -->
+        <a class="demo-link" href="/demo.html" aria-label="Ver la demo de Payjump"><img src="demo-poster.jpg" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></a>
       </div>
     </div>
   </div>
@@ -796,9 +797,6 @@
       });
       tapan.forEach(el => el && bo.observe(el));
     }
-    // "Ver la demo": baja al video y lo arranca (el click es gesto del usuario, así que puede sonar).
-    const video = document.querySelector('#demo video');
-    document.querySelectorAll('.btn-demo').forEach(a => a.addEventListener('click', () => { if (video) setTimeout(() => video.play().catch(() => {}), 450); }));
     // El acceso a la Store del hero cuenta como clic en la prueba, igual que .btn-prueba.
     document.querySelectorAll('.plat-win').forEach(a => a.addEventListener('click', () => contar('/prueba', origenGuardado)));
   })();
