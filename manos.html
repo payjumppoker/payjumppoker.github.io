@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- COMO BAJAR TUS MANOS (2026-12-11). Se comparte por DM; cada sala tiene su ancla
+     (manos.html#ggpoker) y el link la abre sola. De donde sale cada paso:
+     - carpetas: services/HandHistoryLocator.js (directoriosPorDefecto). La de ACR: guias de
+       ICMIZER y Hand2Note.
+     - menus: guias de PokerTracker 4 (docs.pokertracker.com), ICMIZER y SharkScope, y la ayuda
+       de PokerStars para el pedido por mail. Leidos el 2026-12-11, no probados en cada cliente.
+     - "en ingles": el parser no lee un archivo de PokerStars en otro idioma.
+     Solo van las salas que el parser lee y de las que hay pasos con fuente. iPoker, partypoker
+     y Chico caen en "Mi sala no esta". -->
+<title>Cómo bajar tus manos de cada sala de poker · Payjump</title>
+<meta name="description" content="Paso a paso para bajar el archivo de manos de un torneo en PokerStars, GGPoker, Winamax, 888poker, CoinPoker y Americas Cardroom. Sin necesidad de un tracker.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="canonical" href="https://payjumppoker.com/manos.html">
+<meta property="og:site_name" content="Payjump">
+<meta property="og:locale" content="es_AR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cómo bajar tus manos, sala por sala">
+<meta property="og:description" content="PokerStars, GGPoker, Winamax, 888poker, CoinPoker y Americas Cardroom. No hace falta ningún programa.">
+<meta property="og:url" content="https://payjumppoker.com/manos.html">
+<meta property="og:image" content="https://payjumppoker.com/img/diagnostico.png">
+<style>
+  :root { --surface: #141823; --surface-2: #1b2030; --text: #F4F5F7; --text-2: #B4C2D4; --gold: #FBBF24; --border: #232938; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 16px 56px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .brand a { color: var(--text); text-decoration: none; } .brand b { color: var(--gold); }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.15; }
+  h2 { font-size: 21px; margin: 34px 0 12px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { color: var(--text-2); } p { margin: 0 0 12px; }
+  strong { color: var(--text); }
+  a { color: var(--gold); }
+  ol, ul { margin: 0 0 12px; padding-left: 20px; } li { margin: 8px 0; }
+  details, .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; margin: 10px 0; scroll-margin-top: 12px; }
+  .card { padding: 18px; }
+  summary { padding: 16px 18px; font-weight: 700; font-size: 18px; cursor: pointer; }
+  summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  details > div { padding: 0 18px 12px; }
+  .ruta { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .ruta code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; color: var(--text); font-size: 14px; }
+  .ruta button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font: inherit; font-size: 14px; cursor: pointer; }
+  .btn { display: inline-block; margin: 4px 8px 4px 0; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
+  .soft { font-size: 14px; color: #8593a8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="/">Pay<b>jump</b></a></div>
+  <h1>Cómo bajar tus manos, sala por sala</h1>
+  <p>Para revisar un torneo hace falta el archivo de manos, un texto que genera tu sala. <strong>No necesitás un tracker ni ningún otro programa.</strong> Si ya usás uno, <a href="/manos-tracker.html">exportá el torneo desde ahí</a>.</p>
+  <p>Abrí esta página en la computadora donde jugás: <strong>payjumppoker.com/manos.html</strong></p>
+
+  <h2>Elegí tu sala</h2>
+
+  <details id="pokerstars">
+    <summary>PokerStars</summary>
+    <div>
+      <h3>Opción 1: pedir el torneo por mail</h3>
+      <p>Sirve aunque nunca hayas guardado tus manos.</p>
+      <ol>
+        <li>En el lobby, abrí <strong>Tools → History &amp; Stats → Get Hand History</strong>.</li>
+        <li>Elegí pedir todas las manos de un torneo y poné el <strong>número del torneo</strong>. Si no lo sabés, lo ves en <strong>Tools → History &amp; Stats → Get Tournament History</strong>.</li>
+        <li>Elegí idioma <strong>inglés</strong> y tocá <strong>Submit</strong>.</li>
+        <li>Te llega un mail con las manos en texto. Reenvialo a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</li>
+      </ol>
+      <p><strong>Desde el celular:</strong> ícono de tu cuenta → <strong>History → Hand History</strong> → todas las manos de un torneo.</p>
+      <p class="soft">PokerStars no archiva los freerolls ni el dinero ficticio.</p>
+
+      <h3>Opción 2: buscar el archivo en tu computadora</h3>
+      <p>Sirve si ya tenías activado el guardado. En Windows, pegá esto en la barra de arriba del Explorador de archivos y apretá Enter:</p>
+      <div class="ruta"><code>%LOCALAPPDATA%\PokerStars\HandHistory</code><button type="button">Copiar</button></div>
+      <p>En Mac, abrí Finder, apretá <strong>Cmd + Shift + G</strong> y pegá:</p>
+      <div class="ruta"><code>~/Library/Application Support/PokerStars/HandHistory</code><button type="button">Copiar</button></div>
+      <p>Entrá a la carpeta con tu nick y buscá el archivo que tiene el número del torneo. Al lado de <strong>HandHistory</strong> está <strong>TournSummary</strong>, con el resumen: si lo encontrás, mandá los dos.</p>
+
+      <h3>Dejalo activado para la próxima</h3>
+      <ol>
+        <li><strong>Settings → Playing History → Hand History</strong>.</li>
+        <li>Marcá <strong>Save My Hand History</strong> y <strong>Save in English</strong>. En <strong>Where To Save</strong> ves la carpeta.</li>
+        <li>En <strong>Tournament Summaries</strong>, marcá <strong>Save My Tournament Summaries</strong> y <strong>Save in English</strong>.</li>
+      </ol>
+      <p class="soft">Tiene que estar en inglés: en otro idioma no lo podemos leer.</p>
+    </div>
+  </details>
+
+  <details id="ggpoker">
+    <summary>GGPoker</summary>
+    <div>
+      <p>GGPoker no deja archivos en tu computadora: se bajan de PokerCraft. <strong>Tenés hasta 90 días después de jugar.</strong></p>
+      <ol>
+        <li>Abrí GGPoker y tocá <strong>PokerCraft</strong>, en la barra de abajo. Se abre en el navegador.</li>
+        <li>En el menú de la izquierda, entrá a <strong>My Tournaments</strong>.</li>
+        <li>Marcá el torneo y tocá <strong>Download</strong>.</li>
+        <li>Hay otro botón <strong>Download</strong> para el resumen del torneo (<strong>tournament summaries</strong>). Bajalo también: trae tu puesto y la cantidad de jugadores.</li>
+        <li>Si lo que baja es un <strong>.zip</strong>, mandalo así como está.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details id="winamax">
+    <summary>Winamax</summary>
+    <div>
+      <p>Winamax guarda las manos en tu computadora por defecto.</p>
+      <ol>
+        <li>En Windows, pegá esto en la barra de arriba del Explorador de archivos y apretá Enter:
+          <div class="ruta"><code>%APPDATA%\winamax\documents\accounts</code><button type="button">Copiar</button></div>
+          En Mac, abrí Finder, apretá <strong>Cmd + Shift + G</strong> y pegá:
+          <div class="ruta"><code>~/Library/Application Support/winamax/documents/accounts</code><button type="button">Copiar</button></div></li>
+        <li>Entrá a la carpeta con tu nick y después a <strong>history</strong>.</li>
+        <li>Buscá los archivos con el nombre de tu torneo. Si hay uno que termina en <strong>_summary</strong>, es el resumen: mandá los dos.</li>
+      </ol>
+      <p class="soft">¿No está ahí? En el programa, <strong>Menu → Options → Tracker</strong> muestra la carpeta que usa.</p>
+    </div>
+  </details>
+
+  <details id="888poker">
+    <summary>888poker</summary>
+    <div>
+      <p>888 guarda las manos en tu computadora sólo si la opción está activada.</p>
+      <h3>Activarla</h3>
+      <ol>
+        <li>En el lobby, tocá el <strong>engranaje</strong> y entrá a <strong>Game Settings</strong>.</li>
+        <li>Marcá <strong>Keep my hand history in</strong>. Al lado figura la carpeta.</li>
+        <li>Tocá <strong>Apply</strong>. El programa tiene que estar en <strong>inglés</strong>.</li>
+      </ol>
+      <h3>Buscar el archivo</h3>
+      <p>En Windows, abrí <strong>Documentos → 888poker → HandHistory</strong> y entrá a la carpeta con tu nick. En Mac, abrí Finder, apretá <strong>Cmd + Shift + G</strong> y pegá:</p>
+      <div class="ruta"><code>~/Library/Application Support/888poker/HandHistory</code><button type="button">Copiar</button></div>
+      <p class="soft">888 no guarda los archivos para siempre: copialos a otra carpeta apenas termines de jugar.</p>
+    </div>
+  </details>
+
+  <details id="coinpoker">
+    <summary>CoinPoker</summary>
+    <div>
+      <p>Las pedís desde el programa y te llegan por mail.</p>
+      <ol>
+        <li>En el lobby, tocá la <strong>flecha</strong> de arriba a la derecha, al lado de la billetera, y elegí <strong>PokerIntel</strong>.</li>
+        <li>Entrá a <strong>Game History → Tournaments</strong>.</li>
+        <li>Tocá <strong>Download Hands</strong>, arriba a la derecha.</li>
+        <li>Elegí <strong>Custom</strong>, poné la fecha del torneo y tocá <strong>Download</strong>.</li>
+        <li>En unos minutos te llega un mail con el link. Bajá el archivo.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details id="acr">
+    <summary>Americas Cardroom (ACR)</summary>
+    <div>
+      <ol>
+        <li>En el lobby, abrí <strong>Settings → Hand Histories</strong>. En <strong>Destination Folder</strong> ves la carpeta donde guarda. Si hay una casilla para guardar las manos, dejala marcada.</li>
+        <li>Abrí esa carpeta. En Windows suele ser:
+          <div class="ruta"><code>C:\AmericasCardroom\handHistory</code><button type="button">Copiar</button></div></li>
+        <li>Buscá el archivo de tu torneo. Si hay una carpeta con tu nick, está adentro.</li>
+      </ol>
+      <p class="soft">El programa tiene que estar en inglés.</p>
+    </div>
+  </details>
+
+  <details id="otra">
+    <summary>Mi sala no está en la lista</summary>
+    <div>
+      <p>Escribinos por Instagram con el <strong>nombre de tu sala</strong> y si jugás en computadora o en celular, y vemos juntos cómo bajar tus manos.</p>
+      <a class="btn" href="https://ig.me/m/payjumppoker" rel="noopener">Escribir por Instagram</a>
+      <p class="soft">No podemos leer los archivos de todas las salas. Si la tuya es una de esas, te lo decimos antes de que busques nada.</p>
+    </div>
+  </details>
+
+  <h2>Cómo mandarlo</h2>
+  <div class="card">
+    <p>Instagram no deja adjuntar estos archivos, así que va por mail:</p>
+    <ol>
+      <li>Adjuntá el archivo a <a href="mailto:support@payjumppoker.com?subject=Mis%20manos">support@payjumppoker.com</a>. También podés subirlo a Drive y pasarnos el link.</li>
+      <li>En el mail, poné tu <strong>sala</strong>, tu <strong>nick</strong> y <strong>qué torneo</strong> querés revisar.</li>
+      <li>Avisanos por Instagram que lo mandaste.</li>
+    </ol>
+    <p>¿No sabés cuál es el archivo del torneo? Comprimí la carpeta de tu nick y mandala entera.</p>
+    <p class="soft">Usamos tu archivo sólo para revisar tu torneo y después lo borramos.</p>
+  </div>
+
+  <h2>Si la carpeta está vacía</h2>
+  <ul>
+    <li><strong>El guardado estaba apagado.</strong> Activalo para el próximo torneo. El que ya jugaste lo podés pedir en PokerStars, GGPoker y CoinPoker; en las demás, escribinos.</li>
+    <li><strong>Usás un tracker.</strong> Puede haber movido los archivos a otra carpeta. No hace falta buscarlos: <a href="/manos-tracker.html">exportá el torneo desde el tracker</a>.</li>
+  </ul>
+  <p class="soft">Los menús figuran en inglés y pueden cambiar con cada versión. Si algo no coincide con lo que ves, mandanos una captura por <a href="https://ig.me/m/payjumppoker" rel="noopener">Instagram</a>. <a href="/">Ir a Payjump</a>.</p>
+</div>
+<script>
+  // El link de una sala (manos.html#ggpoker) llega con esa sala abierta.
+  function abrirSala() {
+    const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  }
+  abrirSala(); addEventListener('hashchange', abrirSala);
+
+  for (const b of document.querySelectorAll('.ruta button')) b.addEventListener('click', async () => {
+    const codigo = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(codigo.textContent); b.textContent = 'Copiado'; }
+    catch (_) { getSelection().selectAllChildren(codigo); b.textContent = 'Seleccionado'; }
+    setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
+  });
+
+  // ORIGEN (mismo criterio que index.html y estudio.html): no cuenta visitas, pero
+  // el que llega desde Instagram y despues se suscribe se atribuye a Instagram.
+  try {
+    const ref = document.referrer || '';
+    let origen = 'directo';
+    if (/instagram\./i.test(ref)) origen = 'instagram';
+    else if (/google\./i.test(ref)) origen = 'google';
+    else if (ref && ref.indexOf(location.host) < 0) origen = 'otro';
+    const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
+    const vigente = prev && Date.now() - prev.t < 7 * 864e5;
+    if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
+  } catch (_) {}
+</script>
+</body>
+</html>

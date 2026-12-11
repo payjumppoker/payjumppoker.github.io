@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EXPORTAR UN TORNEO DEL TRACKER (2026-12-11). La hermana de manos.html, para el que ya
+     usa un tracker. Se comparte por DM; cada uno tiene su ancla (#pt4, #hm3, #hand2note).
+     Nombra los programas solo en los titulos de los pasos: en titulo, meta y copy general
+     va "un tracker" (decision del usuario, 2026-11-03).
+     Pasos: guias de ICMIZER (PT4 y HM3, 2021) y ayuda de Hand2Note, leidas el 2026-12-11, no
+     probadas en cada programa. El coach lee el export de PT4; el de HM3 y el de Hand2Note no
+     se probaron con un archivo real. -->
+<title>Cómo exportar un torneo de tu tracker · Payjump</title>
+<meta name="description" content="Paso a paso para exportar las manos de un torneo desde tu tracker de poker y mandarlas a revisar.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="canonical" href="https://payjumppoker.com/manos-tracker.html">
+<meta property="og:site_name" content="Payjump">
+<meta property="og:locale" content="es_AR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cómo exportar un torneo de tu tracker">
+<meta property="og:description" content="El torneo que quieras revisar, en un archivo de texto y en pocos pasos.">
+<meta property="og:url" content="https://payjumppoker.com/manos-tracker.html">
+<meta property="og:image" content="https://payjumppoker.com/img/diagnostico.png">
+<style>
+  :root { --surface: #141823; --surface-2: #1b2030; --text: #F4F5F7; --text-2: #B4C2D4; --gold: #FBBF24; --border: #232938; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 16px 56px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .brand a { color: var(--text); text-decoration: none; } .brand b { color: var(--gold); }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.15; }
+  h2 { font-size: 21px; margin: 34px 0 12px; }
+  p, li { color: var(--text-2); } p { margin: 0 0 12px; }
+  strong { color: var(--text); }
+  a { color: var(--gold); }
+  ol, ul { margin: 0 0 12px; padding-left: 20px; } li { margin: 8px 0; }
+  details, .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; margin: 10px 0; scroll-margin-top: 12px; }
+  .card { padding: 18px; }
+  summary { padding: 16px 18px; font-weight: 700; font-size: 18px; cursor: pointer; }
+  summary:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  details > div { padding: 0 18px 12px; }
+  .btn { display: inline-block; margin: 4px 8px 4px 0; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
+  .soft { font-size: 14px; color: #8593a8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="/">Pay<b>jump</b></a></div>
+  <h1>Cómo exportar un torneo de tu tracker</h1>
+  <p>Si usás un tracker, tus manos ya están ahí: se exporta el torneo a un archivo de texto y listo.</p>
+  <p>Abrí esta página en la computadora donde tenés el tracker: <strong>payjumppoker.com/manos-tracker.html</strong></p>
+  <p>¿No usás un tracker? <a href="/manos.html">Bajá las manos directo de tu sala</a>.</p>
+
+  <h2>Elegí tu tracker</h2>
+
+  <details id="pt4">
+    <summary>PokerTracker 4</summary>
+    <div>
+      <ol>
+        <li>En el menú de arriba, abrí <strong>Database → Export hands</strong>.</li>
+        <li>Arriba, elegí <strong>Tournaments</strong>.</li>
+        <li>Seleccioná el torneo en la lista y tocá <strong>Export hands</strong>.</li>
+        <li>Elegí una carpeta fácil de encontrar, como el Escritorio, y tocá <strong>OK</strong>.</li>
+        <li>Quedan las manos y un archivo con <strong>Summary</strong> en el nombre, que es el resumen del torneo. <strong>Mandá los dos</strong>: el resumen trae tu puesto y la cantidad de jugadores.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details id="hm3">
+    <summary>Hold'em Manager 3</summary>
+    <div>
+      <ol>
+        <li>Buscá el torneo y abrilo para ver sus manos.</li>
+        <li>Seleccioná todas con <strong>Ctrl + A</strong>.</li>
+        <li>Clic derecho y elegí <strong>Export</strong>.</li>
+        <li>Elegí una carpeta fácil de encontrar, como el Escritorio, y tocá <strong>OK</strong>.</li>
+        <li>Cuando avisa que terminó, buscá ahí el archivo que empieza con <strong>MyHM3Database</strong>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details id="hand2note">
+    <summary>Hand2Note</summary>
+    <div>
+      <p>No exporta un torneo suelto: exportá las manos del día en que lo jugaste.</p>
+      <ol>
+        <li>Entrá a <strong>Reports</strong>.</li>
+        <li>Poné tu nick y, en las fechas, el día del torneo. Si terminó después de medianoche, sumá el día siguiente.</li>
+        <li>Clic derecho sobre los resultados y elegí <strong>Export all hands</strong>.</li>
+        <li>Elegí la carpeta, tocá <strong>Select Folder</strong> y esperá a que termine.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details id="otro">
+    <summary>Mi tracker no está en la lista</summary>
+    <div>
+      <p>Escribinos por Instagram con el <strong>nombre del tracker</strong> y <strong>tu sala</strong>, y vemos juntos cómo exportar el torneo. También podés <a href="/manos.html">bajar las manos directo de tu sala</a>.</p>
+      <a class="btn" href="https://ig.me/m/payjumppoker" rel="noopener">Escribir por Instagram</a>
+    </div>
+  </details>
+
+  <h2>Cómo mandarlo</h2>
+  <div class="card">
+    <p>Instagram no deja adjuntar estos archivos, así que va por mail:</p>
+    <ol>
+      <li>Adjuntá lo que exportaste a <a href="mailto:support@payjumppoker.com?subject=Mis%20manos">support@payjumppoker.com</a>. Si son varios archivos, comprimí la carpeta. También podés subirla a Drive y pasarnos el link.</li>
+      <li>En el mail, poné tu <strong>sala</strong>, tu <strong>nick</strong> y <strong>qué torneo</strong> querés revisar.</li>
+      <li>Avisanos por Instagram que lo mandaste.</li>
+    </ol>
+    <p class="soft">Usamos tu archivo sólo para revisar tu torneo y después lo borramos.</p>
+  </div>
+
+  <p class="soft">Los menús figuran en inglés y pueden cambiar con cada versión. Si algo no coincide con lo que ves, mandanos una captura por <a href="https://ig.me/m/payjumppoker" rel="noopener">Instagram</a>. <a href="/">Ir a Payjump</a>.</p>
+</div>
+<script>
+  // El link de un tracker (manos-tracker.html#pt4) llega con ese abierto.
+  function abrirTracker() {
+    const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+  }
+  abrirTracker(); addEventListener('hashchange', abrirTracker);
+
+  // ORIGEN (mismo criterio que index.html y estudio.html): no cuenta visitas, pero
+  // el que llega desde Instagram y despues se suscribe se atribuye a Instagram.
+  try {
+    const ref = document.referrer || '';
+    let origen = 'directo';
+    if (/instagram\./i.test(ref)) origen = 'instagram';
+    else if (/google\./i.test(ref)) origen = 'google';
+    else if (ref && ref.indexOf(location.host) < 0) origen = 'otro';
+    const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
+    const vigente = prev && Date.now() - prev.t < 7 * 864e5;
+    if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
+  } catch (_) {}
+</script>
+</body>
+</html>
