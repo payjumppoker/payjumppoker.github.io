@@ -722,9 +722,11 @@
   const esCelu = !esMac && (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
   // Clics por plataforma: '/prueba' es Windows (Store), '/prueba-mac' el instalador, '/compu' el envio desde el celu.
   if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = '/mac.html'; b.removeAttribute('target'); }
+  // Los accesos por plataforma del hero cuentan en cualquier dispositivo, UNA vez por clic
+  // (hasta el 14/12 el de Windows tenia dos listeners y contaba doble).
+  for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
   if (!esCelu) {
     for (const b of document.querySelectorAll('.btn-prueba')) b.addEventListener('click', () => contar(esMac ? '/prueba-mac' : '/prueba', origenGuardado));
-    for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
   } else {
     const LINK_PC = 'https://payjumppoker.com/?desde=celu';
     const ctas = [...document.querySelectorAll('.btn-prueba, a.btn-gold[href="#prueba"]')];
@@ -827,8 +829,6 @@
       });
       tapan.forEach(el => el && bo.observe(el));
     }
-    // El acceso a la Store del hero cuenta como clic en la prueba, igual que .btn-prueba.
-    document.querySelectorAll('.plat-win').forEach(a => a.addEventListener('click', () => contar('/prueba', origenGuardado)));
   })();
 </script>
 </body>
