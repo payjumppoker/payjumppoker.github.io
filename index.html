@@ -388,7 +388,7 @@
       <div class="badge-prueba reveal"><i aria-hidden="true"></i>7 días gratis · sin tarjeta</div>
       <div class="eyebrow reveal" style="--d:.05s">Torneos de poker online · MTT y PKO · Windows y Mac</div>
       <h1 class="reveal" style="--d:.1s">Encontrá <span class="gold-text shine">los errores que más repetís</span> en tus torneos de poker.</h1>
-      <p class="lead reveal" style="--d:.15s">Lee tus manos reales directo de la carpeta de tu sala, te muestra qué errores repetís y cuál conviene corregir primero, y te lleva de esa mano a la teoría y al trainer que lo corrige. Sin PokerTracker, sin cuenta, sin subir nada a internet.</p>
+      <p class="lead reveal" style="--d:.15s">Lee tus manos reales directo de la carpeta de tu sala, te muestra qué errores repetís y cuál conviene corregir primero, y te lleva de esa mano a la teoría y al trainer que lo corrige. Sin PokerTracker, sin cuenta: tus manos no salen de tu compu.</p>
       <div class="cta-row reveal" style="--d:.2s">
         <a class="btn btn-gold" href="#prueba">Probar 7 días gratis</a>
         <a class="btn btn-ghost" href="#suscribirme">Suscribirme</a>
@@ -712,7 +712,10 @@
     if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
     else origenGuardado = prev.o;
   } catch (_) {}
-  contar('/', origen);
+  // Volver a la portada desde otra pagina del sitio (demo, estudio, Mac) no es otra llegada:
+  // hasta el 14/12 sumaba una visita "directo" por cada vuelta.
+  const vueltaInterna = origen === 'directo' && (document.referrer || '').indexOf(location.host) >= 0;
+  if (!vueltaInterna) contar('/', origen);
   pagar.addEventListener('click', () => contar('/checkout', origenGuardado));
   // MAC (2026-11-15): la Store no le sirve; los botones de la prueba van a la página de Mac.
   // El iPad tambien dice "Macintosh": se distingue por la pantalla tactil.
@@ -738,14 +741,14 @@
       b.removeAttribute('target');
       b.addEventListener('click', async (e) => {
         e.preventDefault();
-        contar('/compu', origenGuardado);
+        // '/compu' cuenta el link que SALIO (compartido o copiado), no el toque: el que cancela no cuenta.
         if (navigator.share) {
-          try { await navigator.share({ title: 'Payjump', text: 'Payjump para la compu (Windows o Mac), 7 días gratis:', url: LINK_PC }); return; }
+          try { await navigator.share({ title: 'Payjump', text: 'Payjump para la compu (Windows o Mac), 7 días gratis:', url: LINK_PC }); contar('/compu', origenGuardado); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
         // En los accesos Windows/Mac el aviso va en el subtitulo: el texto principal es el icono y la plataforma.
         const aviso = b.querySelector('small') || b;
-        try { await navigator.clipboard.writeText(LINK_PC); aviso.textContent = 'Link copiado'; }
+        try { await navigator.clipboard.writeText(LINK_PC); aviso.textContent = 'Link copiado'; contar('/compu', origenGuardado); }
         catch (_) { aviso.textContent = 'Abrí payjumppoker.com en tu compu'; }
       });
     }
