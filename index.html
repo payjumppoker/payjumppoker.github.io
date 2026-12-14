@@ -730,7 +730,9 @@
     const LINK_PC = 'https://payjumppoker.com/?desde=celu';
     // Los accesos Windows/Mac del hero tambien mandan el link: la Store y el instalador no sirven en el
     // telefono, y en la compu la pagina ya elige la plataforma sola. Conservan su texto (dice que corre en las dos).
-    const ctas = [...document.querySelectorAll('.btn-prueba, a.btn-gold[href="#prueba"], .plataformas .plat')];
+    // Los "Probar gratis" que llevan a #prueba quedan como estan (decision del usuario, 14/12): el que llega
+    // ve primero los 7 dias sin tarjeta, y ahi el boton dice "Mandarme el link a la compu".
+    const ctas = [...document.querySelectorAll('.btn-prueba, .plataformas .plat')];
     for (const b of ctas) {
       if (!b.classList.contains('plat')) b.textContent = b.classList.contains('btn-sm') ? 'Pasarlo a la compu' : 'Mandarme el link a la compu';
       b.removeAttribute('target');
