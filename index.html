@@ -722,16 +722,17 @@
   const esCelu = !esMac && (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
   // Clics por plataforma: '/prueba' es Windows (Store), '/prueba-mac' el instalador, '/compu' el envio desde el celu.
   if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = '/mac.html'; b.removeAttribute('target'); }
-  // Los accesos por plataforma del hero cuentan en cualquier dispositivo, UNA vez por clic
-  // (hasta el 14/12 el de Windows tenia dos listeners y contaba doble).
-  for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
   if (!esCelu) {
     for (const b of document.querySelectorAll('.btn-prueba')) b.addEventListener('click', () => contar(esMac ? '/prueba-mac' : '/prueba', origenGuardado));
+    // Un listener por acceso: hasta el 14/12 el de Windows tenia dos y contaba doble.
+    for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
   } else {
     const LINK_PC = 'https://payjumppoker.com/?desde=celu';
-    const ctas = [...document.querySelectorAll('.btn-prueba, a.btn-gold[href="#prueba"]')];
+    // Los accesos Windows/Mac del hero tambien mandan el link: la Store y el instalador no sirven en el
+    // telefono, y en la compu la pagina ya elige la plataforma sola. Conservan su texto (dice que corre en las dos).
+    const ctas = [...document.querySelectorAll('.btn-prueba, a.btn-gold[href="#prueba"], .plataformas .plat')];
     for (const b of ctas) {
-      b.textContent = b.classList.contains('btn-sm') ? 'Pasarlo a la compu' : 'Mandarme el link a la compu';
+      if (!b.classList.contains('plat')) b.textContent = b.classList.contains('btn-sm') ? 'Pasarlo a la compu' : 'Mandarme el link a la compu';
       b.removeAttribute('target');
       b.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -740,8 +741,10 @@
           try { await navigator.share({ title: 'Payjump', text: 'Payjump para la compu (Windows o Mac), 7 días gratis:', url: LINK_PC }); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
-        try { await navigator.clipboard.writeText(LINK_PC); b.textContent = 'Link copiado'; }
-        catch (_) { b.textContent = 'Abrí payjumppoker.com en tu compu'; }
+        // En los accesos Windows/Mac el aviso va en el subtitulo: el texto principal es el icono y la plataforma.
+        const aviso = b.querySelector('small') || b;
+        try { await navigator.clipboard.writeText(LINK_PC); aviso.textContent = 'Link copiado'; }
+        catch (_) { aviso.textContent = 'Abrí payjumppoker.com en tu compu'; }
       });
     }
     for (const p of document.querySelectorAll('.solo-celu')) p.hidden = false;
