@@ -392,7 +392,7 @@
       <div class="cta-row reveal" style="--d:.2s">
         <a class="btn btn-gold" href="#prueba">Probar 7 días gratis</a>
         <a class="btn btn-ghost" href="#suscribirme">Suscribirme</a>
-        <a class="btn btn-ghost btn-demo" href="/demo.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Ver la demo de 1 minuto</a>
+        <a class="btn btn-ghost btn-demo" href="/demo.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Ver la demo de 45 segundos</a>
       </div>
       <div class="plataformas reveal" style="--d:.25s">
         <span>Probala 7 días gratis en</span>
@@ -416,8 +416,8 @@
 <div class="salas">
   <p>Lee tus manos de</p>
   <div class="cinta">
-    <ul><li>PokerStars</li><li>GGPoker</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
-    <ul aria-hidden="true"><li>PokerStars</li><li>GGPoker</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
+    <ul><li>PokerStars</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
+    <ul aria-hidden="true"><li>PokerStars</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
   </div>
 </div>
 
@@ -433,7 +433,7 @@
         <div class="step-text reveal">
           <span class="num" aria-hidden="true">01</span>
           <h3>Diagnóstico sobre tus manos reales</h3>
-          <p class="muted">Importa tus hand histories de PokerStars, Winamax, 888, GGPoker y más. Compara cada decisión contra rangos de referencia y te lista los errores que <strong>repetís</strong>, del que más se repite al que menos, y te marca cuál conviene corregir primero.</p>
+          <p class="muted">Importa tus hand histories de PokerStars, Winamax, 888 y más. Compara tus decisiones contra rangos de referencia y te lista los errores que <strong>repetís</strong>, del que más se repite al que menos, y te marca cuál conviene corregir primero.</p>
         </div>
         <img class="frame reveal" style="--d:.1s" src="img/diagnostico.webp" width="1280" height="720" alt="Tabla de diagnóstico con los errores ordenados por cuántas veces se repiten" loading="lazy">
       </div>
@@ -468,13 +468,13 @@
 <!-- PLAN DE ESTUDIO (2026-10-27): el sitio contaba el estudio sólo como accesorio
      del diagnóstico. Acá va corto; el detalle vive en estudio.html. Las cifras salen
      del producto, contadas el 2026-11-27: 30 módulos (theory-curriculum MODULES sin welcome-orientation, que es la bienvenida),
-     234 preguntas (quizQuestions de esos 30), 1.796 spots (TrainerSpotGenerator.getPool(), con los pasos de mano completa). Las capturas las saca
+     244 preguntas (quizQuestions de esos 30, recontadas el 2026-12-15), 1.796 spots (TrainerSpotGenerator.getPool(), con los pasos de mano completa). Las capturas las saca
      e2e/capturas-estudio.spec.js. -->
 <div class="banda" aria-label="El plan de estudio en cifras">
   <div class="wrap">
     <div class="cifras">
       <div class="cifra reveal"><b data-n="30">30</b><span>módulos de teoría</span></div>
-      <div class="cifra reveal" style="--d:.06s"><b data-n="234">234</b><span>preguntas de repaso</span></div>
+      <div class="cifra reveal" style="--d:.06s"><b data-n="240" data-pre="+">+240</b><span>preguntas de repaso</span></div>
       <div class="cifra reveal" style="--d:.12s"><b data-n="1700" data-pre="+">+1.700</b><span>spots de práctica</span></div>
       <div class="cifra reveal" style="--d:.18s"><b data-n="4">4</b><span>etapas, de Recreational a Professional</span></div>
     </div>
@@ -506,7 +506,7 @@
       <div class="card wide nash reveal">
         <div>
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-          <h3>Push/fold anclado en Nash</h3><p>Con 12bb o menos, el chart es el equilibrio: ni "abrir chico" ni "esperar una mejor".</p>
+          <h3>Push/fold anclado en Nash</h3><p>Con 12bb o menos, all in o fold según el equilibrio de Nash: ni "abrir chico" ni "esperar una mejor".</p>
         </div>
         <div>
           <div class="chart" role="img" aria-label="Chart de push/fold desde el botón con 10 ciegas: 91 de 169 manos van all in"><i class="p" style="--k:0"></i><i class="p" style="--k:1"></i><i class="p" style="--k:2"></i><i class="p" style="--k:3"></i><i class="p" style="--k:4"></i><i class="p" style="--k:5"></i><i class="p" style="--k:6"></i><i class="p" style="--k:7"></i><i class="p" style="--k:8"></i><i class="p" style="--k:9"></i><i class="p" style="--k:10"></i><i class="p" style="--k:11"></i><i class="p" style="--k:12"></i><i class="p" style="--k:13"></i><i class="p" style="--k:14"></i><i class="p" style="--k:15"></i><i class="p" style="--k:16"></i><i class="p" style="--k:17"></i><i class="p" style="--k:18"></i><i class="p" style="--k:19"></i><i class="p" style="--k:20"></i><i class="p" style="--k:21"></i><i class="p" style="--k:22"></i><i class="p" style="--k:23"></i><i class="p" style="--k:24"></i><i class="p" style="--k:25"></i><i class="p" style="--k:26"></i><i class="p" style="--k:27"></i><i class="p" style="--k:28"></i><i class="p" style="--k:29"></i><i class="p" style="--k:30"></i><i class="p" style="--k:31"></i><i class="p" style="--k:32"></i><i class="p" style="--k:33"></i><i class="p" style="--k:34"></i><i class="p" style="--k:35"></i><i class="p" style="--k:36"></i><i class="p" style="--k:37"></i><i style="--k:38"></i><i class="p" style="--k:39"></i><i class="p" style="--k:40"></i><i class="p" style="--k:41"></i><i class="p" style="--k:42"></i><i class="p" style="--k:43"></i><i class="p" style="--k:44"></i><i class="p" style="--k:45"></i><i class="p" style="--k:46"></i><i class="p" style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i class="p" style="--k:52"></i><i class="p" style="--k:53"></i><i class="p" style="--k:54"></i><i class="p" style="--k:55"></i><i class="p" style="--k:56"></i><i class="p" style="--k:57"></i><i class="p" style="--k:58"></i><i class="p" style="--k:59"></i><i class="p" style="--k:60"></i><i style="--k:61"></i><i style="--k:62"></i><i style="--k:63"></i><i style="--k:64"></i><i class="p" style="--k:65"></i><i class="p" style="--k:66"></i><i class="p" style="--k:67"></i><i class="p" style="--k:68"></i><i class="p" style="--k:69"></i><i class="p" style="--k:70"></i><i class="p" style="--k:71"></i><i class="p" style="--k:72"></i><i class="p" style="--k:73"></i><i style="--k:74"></i><i style="--k:75"></i><i style="--k:76"></i><i style="--k:77"></i><i class="p" style="--k:78"></i><i class="p" style="--k:79"></i><i style="--k:80"></i><i style="--k:81"></i><i style="--k:82"></i><i style="--k:83"></i><i class="p" style="--k:84"></i><i class="p" style="--k:85"></i><i class="p" style="--k:86"></i><i class="p" style="--k:87"></i><i style="--k:88"></i><i style="--k:89"></i><i style="--k:90"></i><i class="p" style="--k:91"></i><i class="p" style="--k:92"></i><i style="--k:93"></i><i style="--k:94"></i><i style="--k:95"></i><i style="--k:96"></i><i style="--k:97"></i><i class="p" style="--k:98"></i><i class="p" style="--k:99"></i><i class="p" style="--k:100"></i><i style="--k:101"></i><i style="--k:102"></i><i style="--k:103"></i><i class="p" style="--k:104"></i><i class="p" style="--k:105"></i><i style="--k:106"></i><i style="--k:107"></i><i style="--k:108"></i><i style="--k:109"></i><i style="--k:110"></i><i style="--k:111"></i><i class="p" style="--k:112"></i><i class="p" style="--k:113"></i><i class="p" style="--k:114"></i><i style="--k:115"></i><i style="--k:116"></i><i class="p" style="--k:117"></i><i class="p" style="--k:118"></i><i style="--k:119"></i><i style="--k:120"></i><i style="--k:121"></i><i style="--k:122"></i><i style="--k:123"></i><i style="--k:124"></i><i style="--k:125"></i><i class="p" style="--k:126"></i><i class="p" style="--k:127"></i><i style="--k:128"></i><i style="--k:129"></i><i class="p" style="--k:130"></i><i style="--k:131"></i><i style="--k:132"></i><i style="--k:133"></i><i style="--k:134"></i><i style="--k:135"></i><i style="--k:136"></i><i style="--k:137"></i><i style="--k:138"></i><i style="--k:139"></i><i class="p" style="--k:140"></i><i style="--k:141"></i><i style="--k:142"></i><i class="p" style="--k:143"></i><i style="--k:144"></i><i style="--k:145"></i><i style="--k:146"></i><i style="--k:147"></i><i style="--k:148"></i><i style="--k:149"></i><i style="--k:150"></i><i style="--k:151"></i><i style="--k:152"></i><i style="--k:153"></i><i class="p" style="--k:154"></i><i style="--k:155"></i><i class="p" style="--k:156"></i><i style="--k:157"></i><i style="--k:158"></i><i style="--k:159"></i><i style="--k:160"></i><i style="--k:161"></i><i style="--k:162"></i><i style="--k:163"></i><i style="--k:164"></i><i style="--k:165"></i><i style="--k:166"></i><i style="--k:167"></i><i class="p" style="--k:168"></i></div>
@@ -541,7 +541,7 @@
       <div class="pills">
         <span class="pill">Windows 10 / 11</span><span class="pill">macOS 13.5 o posterior</span>
         <span class="pill">PokerStars</span><span class="pill">Winamax</span><span class="pill">888poker</span>
-        <span class="pill">GGPoker</span><span class="pill">iPoker</span><span class="pill">CoinPoker (export)</span>
+        <span class="pill">iPoker</span><span class="pill">CoinPoker (export)</span>
         <span class="pill">PokerTracker 4 (opcional)</span>
       </div>
     </div>
@@ -614,7 +614,7 @@
     <details><summary>¿Sirve si todavía no tengo manos cargadas?</summary><p>Sí. El plan de estudio, la teoría, las preguntas, el simulador y los drills funcionan desde el primer día. El diagnóstico y el calentamiento necesitan tus manos: cuando las analizás, el plan se ordena por los errores que más repetís en los spots que más pesan.</p></details>
     <details><summary>¿Necesito PokerTracker o Hold'em Manager?</summary><p>No. Lee las manos directo de las carpetas donde tu sala las guarda. Si ya usás PokerTracker 4, podés analizar desde su base en vez de importar; es opcional.</p></details>
     <details><summary>¿Sirve para cash games?</summary><p>No. Está hecho para torneos: stacks cortos, push/fold, ICM en burbuja y mesa final, bounties. Un rango de cash a 100bb no es lo que vas a jugar en un torneo.</p></details>
-    <details><summary>¿De dónde salen los rangos?</summary><p>De rangos de referencia por posición y stack (chip-EV, Nash para push/fold), ajustados por ICM y bounty, y contrastados contra cómo juega el field real. Podés ver el chart que juzgó cada mano, y editarlo si seguís otra escuela.</p></details>
+    <details><summary>¿De dónde salen los rangos?</summary><p>De rangos de referencia por posición y stack (chip-EV, Nash para push/fold), ajustados por ICM y bounty, y contrastados contra cómo juega el field real. En el replay ves contra qué se comparó cada error, y podés editar los rangos preflop si seguís otra escuela.</p></details>
     <details><summary>¿Cómo recibo el programa?</summary><p>Desde la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a>, o en Mac <a href="/mac.html">desde acá</a>: el link te llega en el mail de bienvenida apenas se confirma el pago. Las versiones nuevas se instalan solas.</p></details>
     <details><summary>¿Funciona en Mac?</summary><p>Sí, en macOS 13.5 o posterior. Como no se publica en la App Store, la primera vez macOS muestra un aviso de que no pudo verificar el instalador: en <a href="/mac.html">la página de Mac</a> está cómo pasarlo, es un minuto y una sola vez. Después se actualiza sola cada vez que la abrís.</p></details>
     <details><summary>¿Puedo probarla antes de pagar?</summary><p>Sí: 7 días gratis, sin tarjeta. La bajás de la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (en Mac, <a href="/mac.html">desde acá</a>), elegís "Probar 7 días gratis", ponés tu mail y pegás el código que te llega. Es la app completa, con tus manos. Hay una prueba por persona y por computadora.</p></details>
@@ -622,7 +622,7 @@
     <details><summary>¿Necesito internet durante la prueba?</summary><p>Sí. Mientras dura la prueba, la app confirma cada tanto los días que te quedan; si pasa medio día sin poder confirmarlo, te pide conectarte. Con la suscripción, en cambio, funciona hasta 30 días sin conexión.</p></details>
     <details><summary>¿Qué pasa si cancelo?</summary><p>La cancelás sin escribirnos: desde tu cuenta de Mercado Pago, o, si pagás en dólares, desde el link del mail de bienvenida o desde <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">el portal de clientes de Paddle</a> (entrás con tu mail). Cuando termina el mes que ya pagaste, la app deja de analizar; tus manos y tu progreso quedan en tu PC, y si volvés a suscribirte seguís donde estabas.</p></details>
     <details><summary>¿Qué pasa si se corta internet?</summary><p>Con la suscripción, la app sigue funcionando hasta 30 días sin conexión. Después pide conectarse una vez para confirmar que la suscripción está al día. Durante la prueba gratis, en cambio, necesita conectarse al menos cada 12 horas.</p></details>
-    <details><summary>¿Qué pasa con mis manos?</summary><p>Se quedan en tu PC, en una base local. No subimos manos a ningún servidor ni hay cuenta ni login: lo único que viaja es tu mail y un código de tu equipo, para validar la suscripción.</p></details>
+    <details><summary>¿Qué pasa con mis manos?</summary><p>Se quedan en tu PC, en una base local. No subimos manos a ningún servidor ni hay cuenta ni login: viajan tu mail y un código de tu equipo, para validar la suscripción, y lo que vos elijas mandarnos si nos dejás un comentario desde la app.</p></details>
     </div>
   </div>
 </section>

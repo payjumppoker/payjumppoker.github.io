@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- COMO BAJAR TUS MANOS (2026-12-11). Se comparte por DM; cada sala tiene su ancla
-     (manos.html#ggpoker) y el link la abre sola. De donde sale cada paso:
+     (manos.html#winamax) y el link la abre sola. De donde sale cada paso:
      - carpetas: services/HandHistoryLocator.js (directoriosPorDefecto). La de ACR: guias de
        ICMIZER y Hand2Note.
      - menus: guias de PokerTracker 4 (docs.pokertracker.com), ICMIZER y SharkScope, y la ayuda
        de PokerStars para el pedido por mail. Leidos el 2026-12-11, no probados en cada cliente.
      - "en ingles": el parser no lee un archivo de PokerStars en otro idioma.
      Solo van las salas que el parser lee y de las que hay pasos con fuente. iPoker, partypoker
-     y Chico caen en "Mi sala no esta". -->
+     y Chico caen en "Mi sala no esta". GGPoker se saco el 2026-12-15: su Security & Ecology Policy
+     (7.2 y 7.3, version 20261029) no permite importar sus manos con programas de terceros ni compartirlas. -->
 <title>Cómo bajar tus manos de cada sala de poker · Payjump</title>
-<meta name="description" content="Paso a paso para bajar el archivo de manos de un torneo en PokerStars, GGPoker, Winamax, 888poker, CoinPoker y Americas Cardroom. Sin necesidad de un tracker.">
+<meta name="description" content="Paso a paso para bajar el archivo de manos de un torneo en PokerStars, Winamax, 888poker, CoinPoker y Americas Cardroom. Sin necesidad de un tracker.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="canonical" href="https://payjumppoker.com/manos.html">
 <meta property="og:site_name" content="Payjump">
 <meta property="og:locale" content="es_AR">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cómo bajar tus manos, sala por sala">
-<meta property="og:description" content="PokerStars, GGPoker, Winamax, 888poker, CoinPoker y Americas Cardroom. No hace falta ningún programa.">
+<meta property="og:description" content="PokerStars, Winamax, 888poker, CoinPoker y Americas Cardroom. No hace falta ningún programa.">
 <meta property="og:url" content="https://payjumppoker.com/manos.html">
 <meta property="og:image" content="https://payjumppoker.com/img/diagnostico.png">
 <style>
@@ -86,20 +87,6 @@
         <li>En <strong>Tournament Summaries</strong>, marcá <strong>Save My Tournament Summaries</strong> y <strong>Save in English</strong>.</li>
       </ol>
       <p class="soft">Tiene que estar en inglés: en otro idioma no lo podemos leer.</p>
-    </div>
-  </details>
-
-  <details id="ggpoker">
-    <summary>GGPoker</summary>
-    <div>
-      <p>GGPoker no deja archivos en tu computadora: se bajan de PokerCraft. <strong>Tenés hasta 90 días después de jugar.</strong></p>
-      <ol>
-        <li>Abrí GGPoker y tocá <strong>PokerCraft</strong>, en la barra de abajo. Se abre en el navegador.</li>
-        <li>En el menú de la izquierda, entrá a <strong>My Tournaments</strong>.</li>
-        <li>Marcá el torneo y tocá <strong>Download</strong>.</li>
-        <li>Hay otro botón <strong>Download</strong> para el resumen del torneo (<strong>tournament summaries</strong>). Bajalo también: trae tu puesto y la cantidad de jugadores.</li>
-        <li>Si lo que baja es un <strong>.zip</strong>, mandalo así como está.</li>
-      </ol>
     </div>
   </details>
 
@@ -174,6 +161,7 @@
 
   <h2>Cómo mandarlo</h2>
   <div class="card">
+    <p><strong>Si el torneo es de GGPoker, no lo mandes:</strong> las reglas de GGPoker no permiten compartir tus manos.</p>
     <p>Instagram no deja adjuntar estos archivos, así que va por mail:</p>
     <ol>
       <li>Adjuntá el archivo a <a href="mailto:support@payjumppoker.com?subject=Mis%20manos">support@payjumppoker.com</a>. También podés subirlo a Drive y pasarnos el link.</li>
@@ -186,13 +174,13 @@
 
   <h2>Si la carpeta está vacía</h2>
   <ul>
-    <li><strong>El guardado estaba apagado.</strong> Activalo para el próximo torneo. El que ya jugaste lo podés pedir en PokerStars, GGPoker y CoinPoker; en las demás, escribinos.</li>
+    <li><strong>El guardado estaba apagado.</strong> Activalo para el próximo torneo. El que ya jugaste lo podés pedir en PokerStars y CoinPoker; en las demás, escribinos.</li>
     <li><strong>Usás un tracker.</strong> Puede haber movido los archivos a otra carpeta. No hace falta buscarlos: <a href="/manos-tracker.html">exportá el torneo desde el tracker</a>.</li>
   </ul>
   <p class="soft">Los menús figuran en inglés y pueden cambiar con cada versión. Si algo no coincide con lo que ves, mandanos una captura por <a href="https://ig.me/m/payjumppoker" rel="noopener">Instagram</a>. <a href="/">Ir a Payjump</a>.</p>
 </div>
 <script>
-  // El link de una sala (manos.html#ggpoker) llega con esa sala abierta.
+  // El link de una sala (manos.html#winamax) llega con esa sala abierta.
   function abrirSala() {
     const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
