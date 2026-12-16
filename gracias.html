@@ -32,8 +32,9 @@
 <body>
 <div class="wrap">
   <div class="brand">Pay<b>jump</b></div>
-  <h1 id="titulo">Tu suscripción está activa. Gracias.</h1>
-  <p id="lead">Te mandamos un mail con el link para bajar Payjump. No hace falta esperarlo: ya la podés instalar.</p>
+  <h1 id="titulo">Gracias por suscribirte.</h1>
+  <p id="lead">Apenas se confirma el pago te mandamos un mail con el link para bajar Payjump. No hace falta esperarlo: ya la podés instalar.</p>
+  <p id="yaInstalada"><strong>¿Ya la tenés instalada por la prueba gratis?</strong> No bajes nada: abrila, tocá "Ya me suscribí" en la franja de arriba y activá con el mail con el que pagaste.</p>
   <a class="btn" id="btnStore" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Bajar Payjump de la Microsoft Store</a>
   <p class="soft" id="otraMac" style="margin-top:10px;">¿Usás Mac? <a href="/mac.html">Bajala desde acá</a>.</p>
 
@@ -51,7 +52,9 @@
 </div>
 <script>
   const q = new URLSearchParams(location.search);
-  const tipo = q.get('tipo') || (q.get('preapproval_id') ? 'suscripcion' : 'pago');
+  // Sin tipo, el pago unico viejo se reconoce por lo que agrega Mercado Pago; cualquier otra llegada
+  // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
+  const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
   const estado = q.get('estado') || q.get('status') || q.get('collection_status') || '';
   // MAC (2026-11-15): la Store no le sirve; el boton y el primer paso van a la
   // pagina de Mac. El iPad tambien dice "Macintosh": se distingue por lo tactil.
@@ -65,7 +68,7 @@
   if (tipo !== 'suscripcion') {
     // Pago unico (checkout viejo, ya no se linkea): el instalador y la clave van a mano.
     const op = q.get('payment_id') || q.get('collection_id') || q.get('merchant_order_id') || '';
-    document.getElementById('btnStore').style.display = 'none'; document.getElementById('otraMac').style.display = 'none';
+    document.getElementById('btnStore').style.display = 'none'; document.getElementById('otraMac').style.display = 'none'; document.getElementById('yaInstalada').style.display = 'none';
     document.getElementById('titulo').textContent = 'Recibimos tu pago. Gracias.';
     document.getElementById('lead').innerHTML = 'Dentro de las próximas <strong>24 horas hábiles</strong> te llega el instalador al mail de tu cuenta de Mercado Pago.';
     document.getElementById('pasos').children[2].textContent = 'La app te muestra un código de equipo; nos lo mandás y te respondemos con tu clave. Tu compra incluye hasta dos computadoras.';
@@ -78,19 +81,43 @@
       document.getElementById('lead').innerHTML = 'No se te cobró nada. Podés intentar de nuevo desde <a href="/#precio">la página de compra</a> o escribirnos si el problema sigue.';
     }
   } else if (estado === 'rejected' || estado === 'failure' || estado === 'cancelled') {
-    document.getElementById('btnStore').style.display = 'none'; document.getElementById('otraMac').style.display = 'none';
+    document.getElementById('btnStore').style.display = 'none'; document.getElementById('otraMac').style.display = 'none'; document.getElementById('yaInstalada').style.display = 'none';
     document.getElementById('titulo').textContent = 'La suscripción no se pudo completar.';
     document.getElementById('lead').innerHTML = 'No se te cobró nada. Podés intentar de nuevo desde <a href="/#precio">la página de compra</a> o escribirnos si el problema sigue.';
   } else {
+    // Pendiente no es activa (2026-12-14): antes mostraba "Tu suscripción está activa" y contaba la vuelta.
+    const pendiente = estado === 'pending' || estado === 'pendiente' || estado === 'in_process';
+    if (pendiente) {
+      document.getElementById('titulo').textContent = 'Estamos verificando tu pago.';
+      document.getElementById('lead').textContent = 'Todavía no está confirmado. Cuando se acredite te llega un mail y ya podés activar: no hace falta que pagues de nuevo. Mientras tanto podés ir instalando Payjump.';
+    }
+    // CELULAR: la Store y el instalador no sirven en el telefono. El boton manda a la compu el link
+    // de esta misma pagina (con pc=1, para que abrirla alla no cuente otra vuelta).
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      const LINK_PC = location.origin + '/gracias.html?tipo=suscripcion&pc=1' + (q.get('medio') === 'paddle' ? '&medio=paddle' : '');
+      const b = document.getElementById('btnStore');
+      b.textContent = 'Mandarme el link a la compu';
+      document.getElementById('otraMac').textContent = 'Payjump se instala en tu compu (Windows o Mac). Abrí ese link ahí y seguí los pasos.';
+      b.addEventListener('click', async (e) => {
+        e.preventDefault();
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Payjump', text: 'Payjump: instalarla y activar mi suscripción', url: LINK_PC }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(LINK_PC); b.textContent = 'Link copiado'; }
+        catch (_) { b.textContent = 'Abrí payjumppoker.com en tu compu'; }
+      });
+    }
     if (q.get('medio') === 'paddle') {
       document.getElementById('pasos').children[2].textContent = 'Ponés el mail que usaste al pagar, te llega un código de 6 dígitos, lo pegás y listo. Funciona en una computadora a la vez: si cambiás de PC, la activás en la nueva.';
       document.getElementById('pie').innerHTML = 'Si el mail no te llega en unos minutos, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> desde el mail con el que te suscribiste. Podés cancelar cuando quieras desde el link del mail de bienvenida, o desde <a href=\"https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht\" rel=\"noopener\">el portal de clientes de Paddle</a> entrando con tu mail.';
     }
     // Embudo (2026-10-23, ver index.html): una suscripcion que volvio de
     // Mercado Pago, atribuida al origen guardado. Una vez por pestaña, para
-    // que recargar no cuente dos.
+    // que recargar no cuente dos. Es una VUELTA, no un cobro: el titulo tampoco
+    // afirma que la suscripcion este activa, porque la pagina no puede saberlo.
     try {
-      if (!sessionStorage.getItem('pj_contada')) {
+      if (!pendiente && !q.has('pc') && !localStorage.getItem('pj_interno') && !sessionStorage.getItem('pj_contada')) {
         const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
         const o = prev && Date.now() - prev.t < 7 * 864e5 ? prev.o : 'directo';
         navigator.sendBeacon('https://payjump-avisos.scheinka.workers.dev/v', JSON.stringify({ p: '/gracias', o }));

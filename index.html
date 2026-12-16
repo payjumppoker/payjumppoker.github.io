@@ -341,6 +341,9 @@
   footer { padding: 40px 0 48px; border-top: 1px solid var(--border); color: var(--text-soft); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
   footer a { color: var(--text-2); }
+  footer .botones { display: flex; flex-wrap: wrap; gap: 10px; flex-basis: 100%; }
+  footer .botones a { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; text-decoration: none; }
+  footer .botones a:hover { border-color: var(--text-2); }
 
   /* CTA fijo en celular: aparece tras el hero y se va donde ya hay un CTA dorado */
   .barra-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
@@ -561,7 +564,7 @@
         <div class="eyebrow">Probalo primero</div>
         <h2>7 días gratis, sin tarjeta</h2>
         <ol class="pasos">
-          <li><span>Bajá Payjump de la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (es gratis). En Mac, <a href="/mac.html">desde acá</a>.</span></li>
+          <li><span id="paso-bajar">Bajá Payjump de la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (es gratis). En Mac, <a href="/mac.html">desde acá</a>.</span></li>
           <li><span>Al abrirlo, elegí <strong>"Probar 7 días gratis"</strong> y poné tu mail.</span></li>
           <li><span>Pegá el código que te llega y listo: la app completa, con tus manos.</span></li>
         </ol>
@@ -573,22 +576,22 @@
         </ul>
         <div class="empuja">
           <a class="btn btn-gold btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Probar 7 días gratis</a>
-          <p class="soft solo-celu" hidden style="margin-top:14px;">Payjump corre en tu compu, Windows o Mac. Mandate el link y seguí desde ahí: tus manos están en la PC.</p>
+          <p class="soft solo-celu" hidden style="margin-top:14px;">Payjump corre en tu compu, Windows o Mac. Mandate el link y seguí desde ahí: tus manos están en la PC. O abrí <strong>payjumppoker.com</strong> en tu compu.</p>
           <p class="soft" style="margin-top:14px;">Una prueba por persona y por computadora. Mientras dura, la app necesita internet. Cuando termina deja de analizar hasta que te suscribas, y tu progreso queda en tu PC.</p>
         </div>
       </div>
       <div class="plan compra reveal" id="suscribirme" style="--d:.08s">
         <div class="eyebrow">Precio de lanzamiento</div>
         <div class="price" id="precio-valor">ARS 15.000 <span>/ mes</span></div>
-        <div class="muted">Suscripción mensual. Cancelás cuando quieras, desde tu cuenta de Mercado Pago.</div>
+        <div class="muted">Suscripción mensual, se renueva sola. Cancelás cuando quieras, sin escribirnos.</div>
         <div class="muted" id="precio-usd" style="margin-top:6px;">Fuera de Argentina: <strong>USD 13 / mes</strong>, impuestos incluidos, con tarjeta internacional o PayPal.</div>
         <ul class="checks">
           <li><span>Licencia personal, una computadora a la vez. Si cambiás de PC, la activás en la nueva con tu mail.</span></li>
           <li><span><strong>Todas las versiones nuevas incluidas</strong> mientras estés suscripto.</span></li>
           <li><span>Se instala desde la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a>, sin carteles de seguridad y con actualizaciones automáticas. En Mac, con <a href="/mac.html">su instalador</a>, que también se actualiza solo. Se activa con tu mail, sin claves.</span></li>
+          <li><span>Si no te sirve, te devolvemos el primer pago completo dentro de los 14 días. <a href="reembolsos.html">Cómo pedirlo</a>.</span></li>
           <li><span>Soporte por mail.</span></li>
         </ul>
-        <p class="soft">Es el precio de lanzamiento: va a subir cuando salga la versión siguiente. Quien se suscribe ahora conserva este precio mientras no cancele.</p>
         <div class="pagos">
           <a class="btn btn-gold" id="btn-pagar" href="#" aria-disabled="true">Suscribirme con Mercado Pago</a>
           <a class="btn btn-ghost" id="btn-pagar-usd" href="#" aria-disabled="true">Pagar en dólares (USD 13)</a>
@@ -644,6 +647,7 @@
 
 <footer>
   <div class="wrap">
+    <div class="botones"><a href="baja.html#arrepentimiento">Botón de arrepentimiento</a><a href="baja.html#baja">Botón de baja de servicio</a></div>
     <div>© <span id="anio"></span> Payjump. Hecho en Argentina.</div>
     <div><a href="demo.html">Demo</a> · <a id="mail-footer" href="#">Contacto</a> · <a href="terminos.html">Términos</a> · <a href="reembolsos.html">Reembolsos</a> · <a href="privacidad.html">Privacidad</a> · <a id="ig-link" href="#" rel="noopener">Instagram</a></div>
   </div>
@@ -687,8 +691,11 @@
   // Sin cookies ni datos personales: el origen se recuerda 7 dias en este
   // navegador solo para atribuir la suscripcion cuando vuelve de Mercado Pago.
   const CONTADOR = 'https://payjump-avisos.scheinka.workers.dev/v';
+  // INTERNO (2026-12-14): abrir una vez payjumppoker.com/?desde=interno deja ESTE navegador afuera del
+  // conteo (el 68% de las visitas del mes eran "directo", y ahi adentro estaban las del dueño y sus pruebas).
+  try { if (new URLSearchParams(location.search).get('desde') === 'interno') localStorage.setItem('pj_interno', '1'); } catch (_) {}
   function contar(p, o) { if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; // probar en local no cuenta visitas
-    try { navigator.sendBeacon(CONTADOR, JSON.stringify({ p, o })); } catch (_) {} }
+    try { if (localStorage.getItem('pj_interno')) return; navigator.sendBeacon(CONTADOR, JSON.stringify({ p, o })); } catch (_) {} }
   const origen = (function () {
     const desde = new URLSearchParams(location.search).get('desde');
     const ref = document.referrer || '';
@@ -729,8 +736,16 @@
     for (const b of document.querySelectorAll('.btn-prueba')) b.addEventListener('click', () => contar(esMac ? '/prueba-mac' : '/prueba', origenGuardado));
     // Un listener por acceso: hasta el 14/12 el de Windows tenia dos y contaba doble.
     for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
+    // Los links de texto (paso 1, precio, preguntas) tambien llevan a bajarla: hasta el 14/12 no se contaban.
+    for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]:not(.btn-prueba):not(.plat)')) a.addEventListener('click', () => contar('/prueba', origenGuardado));
+    for (const a of document.querySelectorAll('a[href="/mac.html"]:not(.btn-prueba):not(.plat)')) a.addEventListener('click', () => contar('/prueba-mac', origenGuardado));
   } else {
-    const LINK_PC = 'https://payjumppoker.com/?desde=celu';
+    // El link aterriza en la seccion de la prueba, no arriba de todo: en la compu no hay que decidir de nuevo.
+    const LINK_PC = 'https://payjumppoker.com/?desde=celu#prueba';
+    // Los links de texto a la Store (paso 1, precio, preguntas) seguian abriendola en el telefono: el paso 1
+    // dice que se instala en la compu, y el resto lleva a la seccion donde esta el boton que manda el link.
+    document.getElementById('paso-bajar').innerHTML = 'Payjump se instala en tu compu (Windows o Mac). Mandate el link con el botón de abajo y abrilo ahí.';
+    for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]:not(.btn-prueba):not(.plat)')) { a.href = '#prueba'; a.removeAttribute('target'); }
     // Los accesos Windows/Mac del hero tambien mandan el link: la Store y el instalador no sirven en el
     // telefono, y en la compu la pagina ya elige la plataforma sola. Conservan su texto (dice que corre en las dos).
     // Los "Probar gratis" que llevan a #prueba quedan como estan (decision del usuario, 14/12): el que llega
@@ -782,13 +797,14 @@
     pagarUsd.removeAttribute('aria-disabled');
     pagarUsd.addEventListener('click', async (e) => {
       e.preventDefault();
-      contar('/checkout', origenGuardado);
       try {
         await cargarPaddle();
         Paddle.Checkout.open({
           items: [{ priceId: PADDLE_PRICE, quantity: 1 }],
           settings: { displayMode: 'overlay', locale: 'es', successUrl: location.origin + '/gracias.html?tipo=suscripcion&medio=paddle' }
         });
+        // Cuenta el checkout que ABRIO (antes contaba el clic aunque Paddle no cargara) y aparte del de Mercado Pago.
+        contar('/checkout-usd', origenGuardado);
       } catch (_) {
         pagarUsd.textContent = 'No se pudo abrir el pago. Probá de nuevo';
       }
