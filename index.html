@@ -12,7 +12,7 @@
      robots.txt y sitemap.xml viven en la raiz; al sumar una pagina, va al sitemap.
      El VideoObject de la demo vive en demo.html desde el 2026-11-27 (su pagina de visualizacion). -->
 <title>Payjump Poker: analizá tus manos de poker y entrená para torneos</title>
-<meta name="description" content="Analizá tus manos de torneos de poker (MTT y PKO): qué errores repetís, la mano exacta y la teoría que lo corrige. Para Windows y Mac. 7 días gratis, sin tarjeta.">
+<meta name="description" content="Analizá tus manos de torneos de poker (MTT y PKO): qué errores repetís y la teoría que los corrige. En Windows y Mac, y seguís en el celular. 7 días gratis.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <!-- Google Search Console (2026-10-31): verifica la propiedad https://payjumppoker.com/. NO BORRAR:
      sin esta etiqueta Google retira la verificacion. Va en las dos home. -->
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="Payjump Poker">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Payjump — los errores que más repetís en tus torneos">
-<meta property="og:description" content="Diagnóstico de tus torneos online, mano por mano. Sin PokerTracker. Tus manos quedan en tu PC. 7 días gratis, sin tarjeta.">
+<meta property="og:description" content="Diagnóstico de tus torneos online, mano por mano, en Windows y Mac, y seguís en el celular. Sin PokerTracker. Tus manos quedan en tu PC. 7 días gratis, sin tarjeta.">
 <meta property="og:image" content="https://payjumppoker.com/img/diagnostico.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -308,6 +308,7 @@
   .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
     background: var(--gold); color: var(--ink); font-weight: 800; font-family: var(--display); }
   .plan .btn { width: 100%; text-align: center; }
+  #celuApp { scroll-margin-top: 120px; } /* barra (65) + animación de .reveal (24): el link del encabezado lo dejaba tapado */
   .price { font-family: var(--display); font-size: clamp(46px, 6vw, 72px); font-weight: 700; color: var(--text); line-height: .95; margin: 6px 0 10px; letter-spacing: -0.04em; }
   .price span { white-space: nowrap; font-size: .34em; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
   .checks { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 12px; color: var(--text-2); }
@@ -390,9 +391,9 @@
       <div class="carta c1" aria-hidden="true"><b>A<small>&#9824;</small></b><span>&#9824;</span></div>
       <div class="carta c2 roja" aria-hidden="true"><b>K<small>&#9829;</small></b><span>&#9829;</span></div>
       <div class="badge-prueba reveal"><i aria-hidden="true"></i>7 días gratis · sin tarjeta</div>
-      <div class="eyebrow reveal" style="--d:.05s">Torneos de poker online · MTT y PKO · Windows y Mac</div>
+      <div class="eyebrow reveal" style="--d:.05s">Torneos de poker online · MTT y PKO · Windows y Mac · Estudio en el celular</div>
       <h1 class="reveal" style="--d:.1s">Encontrá <span class="gold-text shine">los errores que más repetís</span> en tus torneos de poker.</h1>
-      <p class="lead reveal" style="--d:.15s">Lee tus manos reales directo de la carpeta de tu sala, te muestra qué errores repetís y cuál conviene corregir primero, y te lleva de esa mano a la teoría y al trainer que lo corrige. Sin PokerTracker, sin cuenta: tus manos no salen de tu compu.</p>
+      <p class="lead reveal" style="--d:.15s">Lee tus manos reales directo de la carpeta de tu sala, te muestra qué errores repetís y cuál conviene corregir primero, y te lleva de esa mano a la teoría y al trainer que lo corrige. Sin PokerTracker, y tus manos no salen de tu compu.</p>
       <div class="cta-row reveal" style="--d:.2s">
         <a class="btn btn-gold" href="#prueba">Probar 7 días gratis</a>
         <a class="btn btn-ghost" href="#suscribirme">Suscribirme</a>
@@ -466,6 +467,7 @@
         <img class="frame reveal" style="--d:.1s" src="img/trainer.webp" width="1100" height="932" alt="Trainer con el veredicto de un spot" loading="lazy">
       </div>
     </div>
+    <p class="lead reveal" style="margin: clamp(48px, 6vw, 80px) auto 0; text-align: center;">Analizás en la compu y seguís el plan en el celular, con el mismo avance.</p>
   </div>
 </section>
 
@@ -573,6 +575,7 @@
           <li><span id="paso-bajar">Bajá Payjump de la <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (es gratis). En Mac, <a href="/mac.html">desde acá</a>.</span></li>
           <li><span>Al abrirlo, elegí <strong>"Probar 7 días gratis"</strong> y poné tu mail.</span></li>
           <li><span>Pegá el código que te llega y listo: la app completa, con tus manos.</span></li>
+          <li id="paso-celu"><span>Para seguir en el celular, entrá en <strong>app.payjumppoker.com</strong> con el mismo mail. Es la misma prueba y termina el mismo día.</span></li>
         </ol>
         <ul class="checks">
           <li><span>La app completa, con tus manos.</span></li>
@@ -585,7 +588,7 @@
           <a class="btn btn-gold btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Probar 7 días gratis</a>
           <p class="soft solo-celu" hidden style="margin-top:14px;">El análisis de tus manos corre en tu compu, Windows o Mac. Mandate el link y seguí desde ahí: tus manos están en la PC. O abrí <strong>payjumppoker.com</strong> en tu compu.</p>
           <p class="solo-celu" hidden style="margin-top:18px;"><a id="celuApp" class="btn btn-ghost" href="https://app.payjumppoker.com/entrar">Empezar en este celular</a></p>
-          <p class="soft solo-celu" hidden style="margin-top:10px;">Estudiás con el plan recomendado y sumás tus manos cuando la instales en la compu. Los 7 días corren desde hoy, también para la compu.</p>
+          <p class="soft solo-celu" hidden style="margin-top:10px;">Estudiás con el plan recomendado y sumás tus manos cuando la instales en la compu con el mismo mail. Los 7 días corren desde hoy, también para la compu.</p>
           <p class="after-pay">Una prueba por persona y por computadora. Mientras dura, la app necesita internet. Cuando termina deja de analizar hasta que te suscribas, y tu progreso queda en tu PC.</p>
         </div>
       </div>
@@ -759,6 +762,7 @@
     // Los links de texto a la Store (paso 1, precio, preguntas) seguian abriendola en el telefono: el paso 1
     // dice que se instala en la compu, y el resto lleva a la seccion donde esta el boton que manda el link.
     document.getElementById('paso-bajar').innerHTML = 'Payjump se instala en tu compu (Windows o Mac). Mandate el link con el botón de abajo y abrilo ahí.';
+    document.getElementById('paso-celu').remove(); // en el celular está el botón "Empezar en este celular"
     for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]:not(.btn-prueba):not(.plat)')) { a.href = '#prueba'; a.removeAttribute('target'); }
     // Los accesos Windows/Mac del hero tambien mandan el link: la Store y el instalador no sirven en el
     // telefono, y en la compu la pagina ya elige la plataforma sola. Conservan su texto (dice que corre en las dos).
@@ -785,6 +789,8 @@
     // Empezar en el celular (mobile, etapa 4, 2026-12-18): se cuenta el toque para decidir si pasa a ser el botón principal.
     document.getElementById('celuApp').addEventListener('click', () => contar('/celu-app', origenGuardado));
   }
+  // Los links de la app y de los mails de la prueba son para pagar: en el celular, #precio muestra antes "7 días gratis".
+  if ((origen === 'app' || origen === 'mail') && location.hash === '#precio') location.replace('#suscribirme');
   // Sacar ?desde= de la barra: si alguien copia el link y lo comparte, la
   // visita del otro no tiene que contar como Instagram.
   if (new URLSearchParams(location.search).has('desde')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {} }
