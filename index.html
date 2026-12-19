@@ -308,6 +308,7 @@
   .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
     background: var(--gold); color: var(--ink); font-weight: 800; font-family: var(--display); }
   .plan .btn { width: 100%; text-align: center; }
+  .plan h2 + #prueba-opciones { margin-top: 20px; }
   #celuApp { scroll-margin-top: 120px; } /* barra (65) + animación de .reveal (24): el link del encabezado lo dejaba tapado */
   .price { font-family: var(--display); font-size: clamp(46px, 6vw, 72px); font-weight: 700; color: var(--text); line-height: .95; margin: 6px 0 10px; letter-spacing: -0.04em; }
   .price span { white-space: nowrap; font-size: .34em; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
@@ -400,7 +401,7 @@
         <a class="btn btn-ghost btn-demo" href="/demo.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Ver la demo de 45 segundos</a>
       </div>
       <div class="plataformas reveal" style="--d:.25s">
-        <span>Probala 7 días gratis en</span>
+        <span id="plat-titulo">Probala 7 días gratis en</span>
         <a class="plat plat-win" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Windows <small>Microsoft Store</small></a>
         <a class="plat" href="/mac.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.4 4.6 9.9c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.2 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>Mac <small>instalador</small></a>
       </div>
@@ -585,10 +586,12 @@
         </ul>
         </div>
         <div>
+          <div id="prueba-opciones">
           <a class="btn btn-gold btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Probar 7 días gratis</a>
-          <p class="soft solo-celu" hidden style="margin-top:14px;">El análisis de tus manos corre en tu compu, Windows o Mac. Mandate el link y seguí desde ahí: tus manos están en la PC. O abrí <strong>payjumppoker.com</strong> en tu compu.</p>
+          <p class="soft solo-celu" hidden style="margin-top:10px;">En la compu, Windows o Mac, la app lee tus manos y te muestra tus errores. También podés abrir <strong>payjumppoker.com</strong> ahí.</p>
           <p class="solo-celu" hidden style="margin-top:18px;"><a id="celuApp" class="btn btn-ghost" href="https://app.payjumppoker.com/entrar">Empezar en este celular</a></p>
           <p class="soft solo-celu" hidden style="margin-top:10px;">Estudiás con el plan recomendado y sumás tus manos cuando la instales en la compu con el mismo mail. Los 7 días corren desde hoy, también para la compu.</p>
+          </div>
           <p class="after-pay">Una prueba por persona y por computadora. Mientras dura, la app necesita internet. Cuando termina deja de analizar hasta que te suscribas, y tu progreso queda en tu PC.</p>
         </div>
       </div>
@@ -739,7 +742,9 @@
   // Volver a la portada desde otra pagina del sitio (demo, estudio, Mac) no es otra llegada:
   // hasta el 14/12 sumaba una visita "directo" por cada vuelta.
   const vueltaInterna = origen === 'directo' && (document.referrer || '').indexOf(location.host) >= 0;
-  if (!vueltaInterna) contar('/', origen);
+  // La visita usa el mismo origen que los clics (2026-12-19): con el del momento, el que volvía tipeando la dirección
+  // sumaba la visita a "directo" y el clic a su origen ("celu: 0 visitas, 5 clics").
+  if (!vueltaInterna) contar('/', origenGuardado);
   pagar.addEventListener('click', () => contar('/checkout', origenGuardado));
   // MAC (2026-11-15): la Store no le sirve; los botones de la prueba van a la página de Mac.
   // El iPad tambien dice "Macintosh": se distingue por la pantalla tactil.
@@ -750,6 +755,8 @@
   // Clics por plataforma: '/prueba' es Windows (Store), '/prueba-mac' el instalador, '/compu' el envio desde el celu.
   if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = '/mac.html'; b.removeAttribute('target'); }
   if (!esCelu) {
+    // cid: Partner Center muestra cuántos de los que salen de acá ven la ficha e instalan (2026-12-19).
+    for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]')) a.href += '?cid=sitio';
     for (const b of document.querySelectorAll('.btn-prueba')) b.addEventListener('click', () => contar(esMac ? '/prueba-mac' : '/prueba', origenGuardado));
     // Un listener por acceso: hasta el 14/12 el de Windows tenia dos y contaba doble.
     for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
@@ -761,16 +768,19 @@
     const LINK_PC = 'https://payjumppoker.com/?desde=celu#prueba';
     // Los links de texto a la Store (paso 1, precio, preguntas) seguian abriendola en el telefono: el paso 1
     // dice que se instala en la compu, y el resto lleva a la seccion donde esta el boton que manda el link.
-    document.getElementById('paso-bajar').innerHTML = 'Payjump se instala en tu compu (Windows o Mac). Mandate el link con el botón de abajo y abrilo ahí.';
+    document.getElementById('paso-bajar').innerHTML = 'En la compu, abrí el link y bajá Payjump (Windows o Mac).';
+    // Los dos botones van antes que los pasos: quedaban una pantalla abajo del salto a #prueba (2026-12-19).
+    document.querySelector('#prueba h2').after(document.getElementById('prueba-opciones'));
     document.getElementById('paso-celu').remove(); // en el celular está el botón "Empezar en este celular"
     for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]:not(.btn-prueba):not(.plat)')) { a.href = '#prueba'; a.removeAttribute('target'); }
-    // Los accesos Windows/Mac del hero tambien mandan el link: la Store y el instalador no sirven en el
-    // telefono, y en la compu la pagina ya elige la plataforma sola. Conservan su texto (dice que corre en las dos).
+    // Los accesos Windows/Mac del hero llevan a la tarjeta con los dos botones: la Store y el instalador no sirven
+    // en el telefono, y hasta el 19/12 abrian el menu de compartir sin avisar.
+    document.getElementById('plat-titulo').textContent = 'Se instala en tu compu';
+    for (const a of document.querySelectorAll('.plataformas .plat')) { a.href = '#prueba'; a.removeAttribute('target'); }
     // Los "Probar gratis" que llevan a #prueba quedan como estan (decision del usuario, 14/12): el que llega
     // ve primero los 7 dias sin tarjeta, y ahi el boton dice "Mandarme el link a la compu".
-    const ctas = [...document.querySelectorAll('.btn-prueba, .plataformas .plat')];
-    for (const b of ctas) {
-      if (!b.classList.contains('plat')) b.textContent = b.classList.contains('btn-sm') ? 'Pasarlo a la compu' : 'Mandarme el link a la compu';
+    for (const b of document.querySelectorAll('.btn-prueba')) {
+      b.textContent = 'Mandarme el link a la compu';
       b.removeAttribute('target');
       b.addEventListener('click', async (e) => {
         e.preventDefault();
@@ -779,10 +789,8 @@
           try { await navigator.share({ title: 'Payjump', text: 'Payjump para la compu (Windows o Mac), 7 días gratis:', url: LINK_PC }); contar('/compu', origenGuardado); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
-        // En los accesos Windows/Mac el aviso va en el subtitulo: el texto principal es el icono y la plataforma.
-        const aviso = b.querySelector('small') || b;
-        try { await navigator.clipboard.writeText(LINK_PC); aviso.textContent = 'Link copiado'; contar('/compu', origenGuardado); }
-        catch (_) { aviso.textContent = 'Abrí payjumppoker.com en tu compu'; }
+        try { await navigator.clipboard.writeText(LINK_PC); b.textContent = 'Link copiado'; contar('/compu', origenGuardado); }
+        catch (_) { b.textContent = 'Abrí payjumppoker.com en tu compu'; }
       });
     }
     for (const p of document.querySelectorAll('.solo-celu')) p.hidden = false;

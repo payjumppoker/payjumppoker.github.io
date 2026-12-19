@@ -24,6 +24,7 @@
   .card strong, p strong { color: var(--text); }
   a { color: var(--gold); }
   .btn { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
+  .btn[hidden] { display: none; }
   .btn.sec { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; font-size: 15px; }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
@@ -32,8 +33,9 @@
 <div class="wrap">
   <div class="brand"><a href="/">Pay<b>jump</b> Poker</a></div>
   <h1>Payjump para Mac</h1>
-  <p>Bajás el instalador y le das doble clic. La primera vez macOS te frena con un aviso: abajo está cómo pasarlo, es una sola vez. Necesitás macOS 13.5 (Ventura) o posterior.</p>
+  <p><strong>7 días gratis, sin tarjeta.</strong> Bajás el instalador y le das doble clic. La primera vez macOS te frena con un aviso: abajo está cómo pasarlo, es una sola vez. Necesitás macOS 13.5 (Ventura) o posterior.</p>
   <a class="btn" id="btnPkg" href="https://github.com/payjumppoker/payjumppoker.github.io/releases/download/mac-pkg/Payjump.pkg">Bajar Payjump para Mac</a>
+  <p id="enCelu" hidden>Esto se instala en la Mac. Abrí <strong>payjumppoker.com/mac.html</strong> ahí.</p>
 
   <div class="card">
     <strong>Paso a paso</strong>
@@ -55,6 +57,11 @@
   <p class="soft">Cualquier cosa, escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. <a href="/">Volver a Payjump</a>.</p>
 </div>
 <script>
+  // En un telefono el .pkg no sirve. El iPad tambien dice "Macintosh": se distingue por la pantalla tactil.
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+    document.getElementById('btnPkg').hidden = true;
+    document.getElementById('enCelu').hidden = false;
+  }
   // Embudo (2026-12-14, ver index.html): hasta aca se contaba llegar a esta pagina, no bajar el instalador.
   document.getElementById('btnPkg').addEventListener('click', () => {
     if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
