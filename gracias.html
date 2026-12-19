@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="robots" content="noindex">
-<title>Payjump — gracias</title>
+<title>Payjump Poker — gracias</title>
 <!-- Pagina de vuelta de Mercado Pago.
      Suscripcion (marketing/mercadopago/crear_suscripcion.js, 2026-10-22): el plan
      vuelve a /gracias.html?tipo=suscripcion y MP puede agregar preapproval_id.
@@ -31,7 +31,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="brand">Pay<b>jump</b></div>
+  <div class="brand">Pay<b>jump</b> Poker</div>
   <h1 id="titulo">Gracias por suscribirte.</h1>
   <p id="lead">Apenas se confirma el pago te mandamos un mail con el link para bajar Payjump. No hace falta esperarlo: ya la podés instalar.</p>
   <p id="yaInstalada"><strong>¿Ya la tenés instalada por la prueba gratis?</strong> No bajes nada: abrila, tocá "Ya me suscribí" en la franja de arriba y activá con el mail con el que pagaste.</p>
@@ -43,7 +43,7 @@
     <ol id="pasos">
       <li>En la Microsoft Store tocá "Obtener" y después "Abrir". Es gratis y se actualiza sola.</li>
       <li>La app te pide activarla con tu suscripción.</li>
-      <li>Ponés el mail de tu cuenta de Mercado Pago, te llega un código de 6 dígitos, lo pegás y listo. Funciona en una computadora a la vez: si cambiás de PC, la activás en la nueva.</li>
+      <li>Ponés el mail de tu cuenta de Mercado Pago, te llega un código de 6 dígitos, lo pegás y listo. Vale para una computadora y un celular: en el celular entrás desde app.payjumppoker.com con el mismo mail.</li>
     </ol>
   </div>
 
@@ -97,7 +97,7 @@
       const LINK_PC = location.origin + '/gracias.html?tipo=suscripcion&pc=1' + (q.get('medio') === 'paddle' ? '&medio=paddle' : '');
       const b = document.getElementById('btnStore');
       b.textContent = 'Mandarme el link a la compu';
-      document.getElementById('otraMac').textContent = 'Payjump se instala en tu compu (Windows o Mac). Abrí ese link ahí y seguí los pasos.';
+      document.getElementById('otraMac').innerHTML = 'Payjump se instala en tu compu (Windows o Mac). Abrí ese link ahí y seguí los pasos. También podés entrar ya desde este celular: <a href="https://app.payjumppoker.com">app.payjumppoker.com</a>.';
       b.addEventListener('click', async (e) => {
         e.preventDefault();
         if (navigator.share) {
@@ -109,7 +109,7 @@
       });
     }
     if (q.get('medio') === 'paddle') {
-      document.getElementById('pasos').children[2].textContent = 'Ponés el mail que usaste al pagar, te llega un código de 6 dígitos, lo pegás y listo. Funciona en una computadora a la vez: si cambiás de PC, la activás en la nueva.';
+      document.getElementById('pasos').children[2].textContent = 'Ponés el mail que usaste al pagar, te llega un código de 6 dígitos, lo pegás y listo. Vale para una computadora y un celular: en el celular entrás desde app.payjumppoker.com con el mismo mail.';
       document.getElementById('pie').innerHTML = 'Si el mail no te llega en unos minutos, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> desde el mail con el que te suscribiste. Podés cancelar cuando quieras desde el link del mail de bienvenida, o desde <a href=\"https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht\" rel=\"noopener\">el portal de clientes de Paddle</a> entrando con tu mail.';
     }
     // Embudo (2026-10-23, ver index.html): una suscripcion que volvio de
