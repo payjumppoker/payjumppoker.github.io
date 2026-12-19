@@ -301,19 +301,20 @@
   .plan.compra { background: linear-gradient(165deg, rgba(251,191,36,.22), rgba(27,32,48,.92) 48%); border: 2px solid var(--gold);
     box-shadow: 0 40px 110px -30px rgba(251,191,36,.5); }
   .plan h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 0 0 6px; }
-  .plan .empuja { margin-top: auto; }
+  /* dos filas compartidas (texto y botones): los botones dorados quedan a la misma altura aunque una tarjeta tenga menos texto */
+  @media (min-width: 940px) { .plan { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; } }
   .pasos { counter-reset: paso; list-style: none; margin: 22px 0 28px; padding: 0; display: grid; gap: 14px; }
   .pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--text-2); font-size: 16.5px; }
   .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
     background: var(--gold); color: var(--ink); font-weight: 800; font-family: var(--display); }
-  .plan .btn { width: 100%; }
-  .price { font-family: var(--display); font-size: clamp(50px, 6vw, 72px); font-weight: 700; color: var(--text); line-height: .95; margin: 6px 0 10px; letter-spacing: -0.04em; }
-  .price span { font-size: .34em; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
+  .plan .btn { width: 100%; text-align: center; }
+  .price { font-family: var(--display); font-size: clamp(46px, 6vw, 72px); font-weight: 700; color: var(--text); line-height: .95; margin: 6px 0 10px; letter-spacing: -0.04em; }
+  .price span { white-space: nowrap; font-size: .34em; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
   .checks { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 12px; color: var(--text-2); }
   .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
   .checks li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: rgba(90,185,102,.16) center/12px no-repeat
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235AB966' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
-  .pagos { display: grid; gap: 10px; margin-top: 6px; }
+  .pagos { display: grid; gap: 10px; }
   .after-pay { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
     font-size: 14px; color: var(--text-2); margin-top: 18px; }
 
@@ -565,6 +566,7 @@
       <!-- PRUEBA GRATIS (2026-10-31): la emite el Worker desde la app, una por
            persona y por computadora (marketing/avisos/CONFIGURACION.md, seccion 6). -->
       <div class="plan reveal" id="prueba">
+        <div>
         <div class="eyebrow">Probalo primero</div>
         <h2>7 días gratis, sin tarjeta</h2>
         <ol class="pasos">
@@ -578,15 +580,17 @@
           <li><span>Dos días antes del final te avisamos por mail.</span></li>
           <li><span>Si te suscribís, seguís donde estabas: tus manos y tu progreso quedan en tu PC.</span></li>
         </ul>
-        <div class="empuja">
+        </div>
+        <div>
           <a class="btn btn-gold btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Probar 7 días gratis</a>
           <p class="soft solo-celu" hidden style="margin-top:14px;">El análisis de tus manos corre en tu compu, Windows o Mac. Mandate el link y seguí desde ahí: tus manos están en la PC. O abrí <strong>payjumppoker.com</strong> en tu compu.</p>
           <p class="solo-celu" hidden style="margin-top:18px;"><a id="celuApp" class="btn btn-ghost" href="https://app.payjumppoker.com/entrar">Empezar en este celular</a></p>
           <p class="soft solo-celu" hidden style="margin-top:10px;">Estudiás con el plan recomendado y sumás tus manos cuando la instales en la compu. Los 7 días corren desde hoy, también para la compu.</p>
-          <p class="soft" style="margin-top:14px;">Una prueba por persona y por computadora. Mientras dura, la app necesita internet. Cuando termina deja de analizar hasta que te suscribas, y tu progreso queda en tu PC.</p>
+          <p class="after-pay">Una prueba por persona y por computadora. Mientras dura, la app necesita internet. Cuando termina deja de analizar hasta que te suscribas, y tu progreso queda en tu PC.</p>
         </div>
       </div>
       <div class="plan compra reveal" id="suscribirme" style="--d:.08s">
+        <div>
         <div class="eyebrow">Precio de lanzamiento</div>
         <div class="price" id="precio-valor">ARS 15.000 <span>/ mes</span></div>
         <div class="muted">Suscripción mensual, se renueva sola. Cancelás cuando quieras, sin escribirnos.</div>
@@ -598,12 +602,15 @@
           <li><span>Si no te sirve, te devolvemos el primer pago completo dentro de los 14 días. <a href="reembolsos.html">Cómo pedirlo</a>.</span></li>
           <li><span>Soporte por mail.</span></li>
         </ul>
+        </div>
+        <div>
         <div class="pagos">
           <a class="btn btn-gold" id="btn-pagar" href="#" aria-disabled="true">Suscribirme con Mercado Pago</a>
           <a class="btn btn-ghost" id="btn-pagar-usd" href="#" aria-disabled="true">Pagar en dólares (USD 13)</a>
         </div>
         <div class="after-pay">
           <strong>Después de suscribirte:</strong> te llega al instante un mail con el link de la Microsoft Store (y el de Mac). La instalás, ponés el mail con el que pagaste, pegás el código que te mandamos, y listo. Si en unos minutos no recibiste nada, revisá Spam y escribinos a <a id="mail-link" href="#">el mail de soporte</a>.
+        </div>
         </div>
       </div>
     </div>
