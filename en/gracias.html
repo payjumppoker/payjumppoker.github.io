@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- BORRADOR EN INGLÉS de /gracias.html (2026-12-19). Es una copia traducida a mano: al cambiar la página en español,
+     cambiar ésta. El script de compra y el precio NO están copiados: /sitio.js y /plan.js, los mismos del español.
+     Antes de abrir el inglés (plan.js, inglesAbierto) lo revisa un nativo que juegue torneos. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="robots" content="noindex">
+<title>Payjump Poker — thank you</title>
+<style>
+  :root { --surface: #141823; --surface-2: #1b2030; --text: #F4F5F7; --text-2: #B4C2D4; --gold: #FBBF24; --border: #232938; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 56px 16px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .brand b { color: var(--gold); }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.15; }
+  p { margin: 0 0 12px; color: var(--text-2); }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin: 22px 0; }
+  .card ol { margin: 0; padding-left: 20px; color: var(--text-2); } .card li { margin: 8px 0; }
+  .op { font-family: ui-monospace, Consolas, monospace; color: var(--text); }
+  a { color: var(--gold); }
+  .btn { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
+  .soft { font-size: 14px; color: #8593a8; }
+</style>
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Pay<b>jump</b> Poker</div>
+  <h1 id="titulo">Thanks for subscribing.</h1>
+  <p id="lead">As soon as your payment is confirmed we send you an email with the link to download Payjump. You don't need to wait for it: you can install it now.</p>
+  <p id="yaInstalada"><strong>Already installed from the free trial?</strong> Don't download anything: open it, click "I already subscribed" in the bar at the top and activate with the email you paid with.</p>
+  <a class="btn" id="btnStore" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Download Payjump from the Microsoft Store</a>
+  <p class="soft" id="otraMac" style="margin-top:10px;">On a Mac? <a href="/en/mac.html">Download it from here</a>.</p>
+
+  <div class="card">
+    <strong>What's next</strong>
+    <ol id="pasos">
+      <li>In the Microsoft Store click "Get" and then "Open". It's free and it updates itself.</li>
+      <li>The app asks you to activate it with your subscription.</li>
+      <li>Enter the email you used to pay, you get a 6-digit code, paste it and you're done. It covers one computer and one phone: on your phone you sign in at app.payjumppoker.com with the same email.</li>
+    </ol>
+  </div>
+
+  <p class="soft" id="pie">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel any time from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
+  <a class="btn" href="/en/">Back to the site</a>
+  <p class="soft" style="margin-top:18px;"><a href="/gracias.html" lang="es" data-idioma="es">Español</a></p>
+</div>
+<script>
+  // La vuelta del pago en ingles es siempre la de Paddle (successUrl de /sitio.js): no hay pago unico, pendiente ni
+  // rechazado que mostrar. Espera a /sitio.js (defer): de ahi salen esMac, esCelu, mandarLink, contar y origenGuardado.
+  addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('btnStore');
+    // MAC: la Store no le sirve; el boton y el primer paso van a la pagina de Mac.
+    if (esMac) {
+      b.href = '/en/mac.html';
+      b.textContent = 'Download Payjump for Mac';
+      document.getElementById('otraMac').style.display = 'none';
+      document.getElementById('pasos').children[0].textContent = 'Follow the steps on the Mac page: the first time, macOS shows a warning and the page explains how to get past it. After that it updates itself.';
+    }
+    // CELULAR: la Store y el instalador no sirven en el telefono. El boton manda a la compu el link
+    // de esta misma pagina (con pc=1, para que abrirla alla no cuente otra vuelta).
+    if (esCelu) {
+      b.textContent = T.mandarLink;
+      document.getElementById('otraMac').innerHTML = 'Payjump installs on your computer (Windows or Mac). Open that link there and follow the steps. To start studying right away:<br><a class="btn" href="https://app.payjumppoker.com/?lang=en">Sign in from this phone</a>';
+      b.addEventListener('click', (e) => { e.preventDefault(); mandarLink(b, 'Payjump: install it and activate my subscription', location.origin + '/en/gracias.html?tipo=suscripcion&pc=1&medio=paddle&lang=en'); });
+    }
+    // Embudo: una suscripcion que volvio del pago, atribuida al origen guardado. Una sola vez por ventana, para que
+    // recargar no cuente dos. Es una VUELTA, no un cobro.
+    try {
+      if (!new URLSearchParams(location.search).has('pc') && !sessionStorage.getItem('pj_contada')) {
+        contar('/gracias', origenGuardado);
+        sessionStorage.setItem('pj_contada', '1');
+      }
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>

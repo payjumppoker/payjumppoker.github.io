@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- BORRADOR EN INGLÉS de /estudio.html (2026-12-19). Es una copia traducida a mano: al cambiar la página en español,
+     cambiar ésta. El script de compra y el precio NO están copiados: /sitio.js y /plan.js, los mismos del español.
+     Antes de abrir el inglés (plan.js, inglesAbierto) lo revisa un nativo que juegue torneos. -->
+<!-- La línea que sigue la saca marketing/hosting/idiomas.js al publicar con el inglés abierto. No editarla. -->
+<meta name="robots" content="noindex" data-ingles-cerrado>
+<title>A poker study plan for tournaments · Payjump Poker</title>
+<meta name="description" content="A poker study plan for tournaments: 30 modules from Recreational to Professional, questions, a simulator and more than 1,700 spots. Works without your hands loaded.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:site_name" content="Payjump Poker">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Payjump — a study plan for tournaments">
+<meta property="og:description" content="30 modules, from Recreational to Professional. Theory, quiz, simulator and drills. No hands needed from day one.">
+<meta property="og:image" content="https://payjumppoker.com/en/img/estudio-modulo.png">
+<meta property="og:url" content="https://payjumppoker.com/en/estudio.html">
+<link rel="canonical" href="https://payjumppoker.com/en/estudio.html">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --surface: #141823; --surface-2: #1b2030; --surface-3: #232938;
+    --text: #F4F5F7; --text-2: #B4C2D4; --text-soft: #8593a8;
+    --gold: #FBBF24; --amber: #F59E0B; --border: #232938;
+    --raise: #F03C3C; --call: #5AB966;
+    --radius: 14px; --maxw: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--gold); }
+  img, video { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 54px); }
+  h2 { font-size: clamp(24px, 3.4vw, 34px); }
+  h3 { font-size: 19px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--text-2); }
+  .soft { color: var(--text-soft); font-size: 14px; }
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(20,24,35,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-weight: 800; letter-spacing: -0.02em; color: var(--text); text-decoration: none; font-size: 18px; }
+  .brand b { color: var(--gold); }
+  nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--text-2); text-decoration: none; font-size: 14px; }
+  nav ul a:hover { color: var(--text); }
+  @media (max-width: 640px) { nav ul li:not(:last-child) { display: none; } }
+
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 700;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer; font-size: 16px; }
+  .btn-gold { background: var(--gold); color: #141823; }
+  .btn-gold:hover { background: var(--amber); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--surface-3); }
+  .btn-ghost:hover { border-color: var(--text-soft); }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+  .hero { padding: 64px 0 40px; border-top: 0; }
+  .hero .wrap { display: grid; gap: 28px; }
+  .eyebrow { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  .lead { font-size: clamp(17px, 2vw, 21px); color: var(--text-2); max-width: 720px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .video-frame { border: 1px solid var(--surface-3); border-radius: var(--radius); overflow: hidden;
+    background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .video-frame video { width: 100%; aspect-ratio: 16/9; }
+
+  .steps { display: grid; gap: 40px; }
+  .step { display: grid; gap: 18px; align-items: center; }
+  @media (min-width: 820px) {
+    .step { grid-template-columns: 1fr 1.4fr; }
+    .step:nth-child(even) .step-text { order: 2; }
+  }
+  .step img { border: 1px solid var(--surface-3); border-radius: 10px; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--gold); color: #141823; font-weight: 800; margin-bottom: 10px; }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .card h3 { margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--text-2); font-size: 15px; }
+
+  .cifras { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 22px 0 28px; }
+  .cifra { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+  .cifra b { display: block; font-size: 30px; color: var(--gold); line-height: 1.1; }
+  .cifra span { color: var(--text-2); font-size: 14px; }
+  .shot { border: 1px solid var(--surface-3); border-radius: 10px; }
+
+  .price-card { background: var(--surface-2); border: 1px solid var(--gold); border-radius: var(--radius);
+    padding: 28px; max-width: 520px; margin: 0 auto; text-align: center; }
+  .price { font-size: 48px; font-weight: 800; color: var(--gold); line-height: 1; margin: 8px 0 4px; }
+  .price-card ul { text-align: left; margin: 18px auto; padding-left: 20px; color: var(--text-2); max-width: 380px; }
+  .price-card ul li { margin: 6px 0; }
+  .after-pay { background: var(--surface-3); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--text-2); margin-top: 16px; text-align: left; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: var(--surface-3); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+
+  details { border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; background: var(--surface-2); }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 10px 0 0; color: var(--text-2); }
+
+  footer { padding: 36px 0; border-top: 1px solid var(--border); color: var(--text-soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+</style>
+<style>
+  .cifras { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 6px 0 0; }
+  .cifra { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+  .cifra b { display: block; font-size: 30px; color: var(--gold); line-height: 1.1; }
+  .cifra span { color: var(--text-2); font-size: 14px; }
+  .shot { border: 1px solid var(--surface-3); border-radius: 10px; }
+  .etapas { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 22px 0 28px; }
+  .etapa .n { color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .modulos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 22px; }
+  .modulos ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-2); font-size: 15px; }
+  .modulos li { margin: 3px 0; }
+  .modulos h3 small { color: var(--text-soft); font-weight: 600; font-size: 14px; }
+  .steps.ancho .step { grid-template-columns: 1fr; gap: 14px; }
+  .steps.ancho .step-text { max-width: 760px; }
+  .steps.ancho .step img { justify-self: start; }
+  .steps.ancho .step:nth-child(even) .step-text { order: 0; }
+  .dos { display: grid; gap: 22px; align-items: center; }
+  @media (min-width: 820px) { .dos { grid-template-columns: 1fr 1.4fr; } }
+</style>
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Payjump</b> Poker</a>
+    <ul>
+      <li><a href="index.html#como">How it works</a></li>
+      <li><a href="#modulos">Modules</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#prueba" class="btn btn-gold" style="padding:8px 14px; font-size:14px;">Try it free</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Study plan · MTT and PKO tournaments</div>
+      <h1>Study tournaments in order, not from scattered videos.</h1>
+      <p class="lead">30 modules that go from Recreational to Professional. Each one comes with its theory, review questions, drills and a simulator that corrects you on the spot. It works from day one, without your hands loaded; once you analyze yours, the plan is reordered around your mistakes.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="index.html#prueba">Try it free for 7 days</a>
+        <a class="btn btn-ghost" href="index.html#como">How it finds your mistakes</a>
+      </div>
+    </div>
+    <div class="cifras">
+      <div class="cifra"><b>30</b><span>theory modules</span></div>
+      <div class="cifra"><b>+240</b><span>review questions</span></div>
+      <div class="cifra"><b>+1,700</b><span>practice spots</span></div>
+      <div class="cifra"><b>4</b><span>stages, from Recreational to Professional</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="etapas">
+  <div class="wrap">
+    <h2>Four stages, and what's missing for the next one</h2>
+    <p class="muted" style="max-width:760px;">The plan places you in a stage and shows you what the next one requires and which test gets you through. Knowing it is not enough: it has to show up in a real session.</p>
+    <div class="etapas">
+      <div class="card etapa"><div class="n">1</div><h3>Recreational</h3><p>Stable preflop habits: what to open from each seat, cutting out dominated calls and random aggression.</p></div>
+      <div class="card etapa"><div class="n">2</div><h3>Solid Reg</h3><p>From the memorized chart to execution: defending against opens and 3-bets, and blind-versus-blind play with clean frequencies.</p></div>
+      <div class="card etapa"><div class="n">3</div><h3>Advanced Reg</h3><p>The pressure spots: 3-bet, squeeze, moving from one stack depth to another, and a reason behind every decision.</p></div>
+      <div class="card etapa"><div class="n">4</div><h3>Professional</h3><p>A system that holds up under volume: sustained frequencies, a weekly review and format adjustments without losing the fundamentals.</p></div>
+    </div>
+    <img class="shot" src="/en/img/estudio-etapas.webp" width="1600" height="939" alt="Progression roadmap: the current stage and what the next one requires" loading="lazy">
+  </div>
+</section>
+
+<section id="modulos">
+  <div class="wrap">
+    <h2>What the 30 modules cover</h2>
+    <p class="muted" style="max-width:760px;">Preflop, postflop and what's specific to tournaments. All with the numbers from the same chart that later judges your hands.</p>
+    <div class="modulos">
+      <div class="card"><h3>Preflop fundamentals <small>· 7</small></h3><ul>
+        <li>Opening by position (RFI)</li><li>Open sizing</li><li>Big blind defense</li>
+        <li>Small blind versus big blind</li><li>BB defense against the SB</li><li>Defending against the limp, blind versus blind</li>
+        <li>Blind versus blind at low buy-ins</li></ul></div>
+      <div class="card"><h3>Preflop pressure <small>· 6</small></h3><ul>
+        <li>3-bet</li><li>Defense against the 3-bet</li><li>4-bet</li><li>Defense against the 4-bet</li>
+        <li>Squeeze</li><li>Cold call: when to call an open</li></ul></div>
+      <div class="card"><h3>Short stack <small>· 3</small></h3><ul>
+        <li>Push/fold with 12bb or less</li><li>At 15bb, before push/fold</li><li>At 25bb, the transition to short</li></ul></div>
+      <div class="card"><h3>Postflop <small>· 8</small></h3><ul>
+        <li>Flop c-bet</li><li>C-bet in 3-bet pots</li><li>Second barrel</li><li>River bet</li>
+        <li>Multiway pots</li><li>Thin value bet</li><li>Bluff-catching</li><li>Blockers</li></ul></div>
+      <div class="card"><h3>Tournament-specific <small>· 4</small></h3><ul>
+        <li>ICM on the bubble</li><li>ICM at the final table</li><li>Bounty (PKO)</li><li>Heads-up</li></ul></div>
+      <div class="card"><h3>Decision math <small>· 2</small></h3><ul>
+        <li>Pot odds and EV</li><li>EV applied to the decision</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-se-estudia">
+  <div class="wrap">
+    <h2>Each module, four ways to study it</h2>
+    <div class="steps ancho" style="margin-top:28px;">
+      <div class="step">
+        <div class="step-text">
+          <div class="num">1</div>
+          <h3>Theory</h3>
+          <p class="muted">The module's path, step by step: why it matters, how a pro thinks, the ranges by stack and by position, and the common mistakes. With the numbers from the chart, not rules learned by heart.</p>
+        </div>
+        <img src="/en/img/estudio-modulo.webp" width="1600" height="1476" alt="Push/fold module: the learning path and the standard to graduate" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text">
+          <div class="num">2</div>
+          <h3>Review questions</h3>
+          <p class="muted">Short questions to lock in the concept before playing spots. Each answer comes with its why, whether you get it right or not.</p>
+        </div>
+        <img src="/en/img/estudio-quiz.webp" width="1521" height="611" alt="An answered review question, with the explanation" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text">
+          <div class="num">3</div>
+          <h3>Simulator</h3>
+          <p class="muted">The table, your hand and the decision. The verdict comes from the chart on the spot, with the range one click away.</p>
+        </div>
+        <img src="/en/img/estudio-simulador.webp" width="1521" height="905" alt="Spot simulator with the verdict next to the table" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text">
+          <div class="num">4</div>
+          <h3>Drills</h3>
+          <p class="muted">More than 1,700 spots to practice by position, stack and spot type, in three contexts: no ICM, on the bubble and at the final table.</p>
+        </div>
+        <img src="/en/img/estudio-drills.webp" width="1600" height="776" alt="Drill catalog by position and stack, with the bubble and final table contexts" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="graduarse">
+  <div class="wrap dos">
+    <div>
+      <h2>You graduate a module by getting it right, not by reading</h2>
+      <p class="muted">To graduate a module you need to get 80% of the questions right over at least 6 attempts and 75% of the simulator spots over at least 10. Your last 20 attempts count, not the running total: what matters is how you're playing today.</p>
+      <p class="muted">If you already have it down, you take the test-out: 3 spots in a row without a miss. And the spots you miss come back later, in spaced reviews.</p>
+    </div>
+    <img class="shot" src="/en/img/estudio-graduacion.webp" width="1600" height="715" alt="Graduation checklist for a module, with the questions and the simulator halfway there" loading="lazy">
+  </div>
+</section>
+
+<section id="con-tus-manos">
+  <div class="wrap">
+    <h2>With your hands, the plan is yours</h2>
+    <p class="muted" style="max-width:760px;">Without hands, the plan starts at the beginning of the path. Once you analyze your tournaments, Payjump finds the mistakes you repeat most and takes you to the module that explains them, and before each session you get a warm-up on your own mistakes.</p>
+    <div class="cta-row" style="margin-top:22px;">
+      <a class="btn btn-gold" href="index.html#prueba">Try it free for 7 days</a>
+      <a class="btn btn-ghost" href="index.html#como">How it finds your mistakes</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="anio"></span> Payjump. Made in Argentina.</div>
+    <div><a href="mailto:support@payjumppoker.com">Contact</a> · <a href="https://www.instagram.com/payjumppoker/" target="_blank" rel="noopener">Instagram</a> · <a href="/estudio.html" lang="es" data-idioma="es">Español</a></div>
+    <div><a href="/en/terminos.html">Terms</a> · <a href="/en/reembolsos.html">Refunds</a> · <a href="/en/privacidad.html">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

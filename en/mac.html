@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- BORRADOR EN INGLÉS de /mac.html (2026-12-19). Es una copia traducida a mano: al cambiar la página en español,
+     cambiar ésta. El script de compra y el precio NO están copiados: /sitio.js y /plan.js, los mismos del español.
+     Antes de abrir el inglés (plan.js, inglesAbierto) lo revisa un nativo que juegue torneos. -->
+<!-- La línea que sigue la saca marketing/hosting/idiomas.js al publicar con el inglés abierto. No editarla. -->
+<meta name="robots" content="noindex" data-ingles-cerrado>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="canonical" href="https://payjumppoker.com/en/mac.html">
+<meta name="description" content="Install Payjump on your Mac: the installer, the macOS warning the first time and how to get past it, and the 7-day free trial.">
+<title>Payjump Poker for Mac</title>
+<style>
+  :root { --surface: #141823; --surface-2: #1b2030; --text: #F4F5F7; --text-2: #B4C2D4; --gold: #FBBF24; --border: #232938; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 56px 16px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .brand a { color: var(--text); text-decoration: none; } .brand b { color: var(--gold); }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; line-height: 1.15; }
+  p { margin: 0 0 12px; color: var(--text-2); }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin: 22px 0; }
+  .card ol { margin: 0; padding-left: 20px; color: var(--text-2); } .card li { margin: 10px 0; }
+  .card strong, p strong { color: var(--text); }
+  a { color: var(--gold); }
+  .btn { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
+  .btn[hidden] { display: none; }
+  .btn.sec { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; font-size: 15px; }
+  .soft { font-size: 14px; color: #8593a8; }
+</style>
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><a href="/en/">Pay<b>jump</b> Poker</a></div>
+  <h1>Payjump for Mac</h1>
+  <p><strong>7 days free, no card required.</strong> Download the installer and double-click it. The first time, macOS stops you with a warning: below is how to get past it, and it only happens once. You need macOS 13.5 (Ventura) or later.</p>
+  <a class="btn" id="btnPkg" href="https://github.com/payjumppoker/payjumppoker.github.io/releases/download/mac-pkg/Payjump.pkg">Download Payjump for Mac</a>
+  <p id="enCelu" hidden>This installs on a Mac. Open <strong>payjumppoker.com/en/mac.html</strong> there.</p>
+
+  <div class="card">
+    <strong>Step by step</strong>
+    <ol>
+      <li>Open <strong>Payjump.pkg</strong> from Downloads with a double-click.</li>
+      <li>macOS says it could not verify the file. Click <strong>Done</strong> (don't move it to the Trash).</li>
+      <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll to the bottom. Next to "Payjump.pkg was blocked" click <strong>Open Anyway</strong> and enter your Mac password.<br>
+        <a class="btn sec" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">Open Privacy &amp; Security</a></li>
+      <li>The installer opens: <strong>Continue → Install</strong> and your password again. It takes a few minutes because it downloads Payjump from the internet.</li>
+      <li>When it finishes, a Terminal window opens (leave it open while you use Payjump: it's the app running) along with your browser showing Payjump.</li>
+      <li>If you haven't subscribed yet, choose <strong>Try it free for 7 days</strong> and enter your email: you get a code, paste it and you're done. If you already subscribed, choose <strong>I already subscribed</strong> and enter the email you paid with.</li>
+    </ol>
+  </div>
+
+  <p><strong>To open Payjump another day:</strong> press <strong>Cmd + Space</strong>, type <strong>Payjump</strong> and press Enter.</p>
+  <p><strong>It updates itself:</strong> every time you open it, if there's a new version it installs it before starting. Your trial or subscription, your settings and your hands are kept.</p>
+  <p class="soft">Why the warning? Apple blocks anything that hasn't gone through its paid developer program. If your Mac runs a macOS earlier than Sequoia (15), right-clicking the file → Open is enough.</p>
+  <p class="soft">To uninstall it, delete <strong>Payjump</strong> from your user's Applications folder and the <strong>Payjump</strong> folder in ~/Library/Application Support (that's where your hands and settings are).</p>
+  <p class="soft">Any questions, write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. <a href="/en/">Back to Payjump</a> · <a href="/mac.html" lang="es" data-idioma="es">Español</a>.</p>
+</div>
+<script>
+  // Espera a /sitio.js (defer): de ahi salen esCelu, contar y origenGuardado, los mismos de la portada.
+  addEventListener('DOMContentLoaded', () => {
+    // En un telefono el .pkg no sirve.
+    if (esCelu) {
+      document.getElementById('btnPkg').hidden = true;
+      document.getElementById('enCelu').hidden = false;
+    }
+    // Embudo: se cuenta bajar el instalador, no llegar a esta pagina.
+    document.getElementById('btnPkg').addEventListener('click', () => contar('/mac-pkg', origenGuardado));
+  });
+</script>
+</body>
+</html>

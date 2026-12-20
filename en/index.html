@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- BORRADOR EN INGLÉS de / (2026-12-19). Es una copia traducida a mano: al cambiar la página en español,
+     cambiar ésta. El script de compra y el precio NO están copiados: /sitio.js y /plan.js, los mismos del español.
+     Antes de abrir el inglés (plan.js, inglesAbierto) lo revisa un nativo que juegue torneos. -->
+<!-- La línea que sigue la saca marketing/hosting/idiomas.js al publicar con el inglés abierto. No editarla. -->
+<meta name="robots" content="noindex" data-ingles-cerrado>
+<title>Payjump Poker: analyze your poker hands and train for MTTs</title>
+<meta name="description" content="Analyze your poker tournament hands (MTT and PKO): the mistakes you repeat and the theory that fixes them. On Windows and Mac, and on your phone. 7 days free.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="google-site-verification" content="j2hH_lO-ZNPMzXU39P64o-Iel2MzgcD8j82N7vd4uEQ" />
+<meta property="og:site_name" content="Payjump Poker">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Payjump — the mistakes you repeat most in your tournaments">
+<meta property="og:description" content="A hand-by-hand diagnosis of your online tournaments, on Windows and Mac, and you keep going on your phone. No tracker needed. Your hands stay on your PC. 7 days free, no card required.">
+<meta property="og:image" content="https://payjumppoker.com/en/img/diagnostico.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Payjump diagnosis table with the most repeated mistakes">
+<meta property="og:url" content="https://payjumppoker.com/en/">
+<link rel="canonical" href="https://payjumppoker.com/en/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://payjumppoker.com/#org",
+      "name": "Payjump Poker",
+      "url": "https://payjumppoker.com/",
+      "email": "support@payjumppoker.com",
+      "sameAs": ["https://www.instagram.com/payjumppoker/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://payjumppoker.com/en/#web",
+      "name": "Payjump Poker",
+      "url": "https://payjumppoker.com/en/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://payjumppoker.com/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Payjump Poker",
+      "url": "https://payjumppoker.com/en/",
+      "description": "Study software for poker tournaments (MTT and PKO): it analyzes your real hands, shows you which mistakes you repeat, opens the exact hand and takes you to the theory and the trainer that fix it. Your hands never leave your PC.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Windows 10, Windows 11, macOS 13.5+",
+      "inLanguage": "en",
+      "downloadUrl": "https://apps.microsoft.com/detail/9P3QQTMGZPZT",
+      "screenshot": "https://payjumppoker.com/en/img/diagnostico.png",
+      "publisher": { "@id": "https://payjumppoker.com/#org" },
+      "offers": [
+        { "@type": "Offer", "price": "13", "priceCurrency": "USD", "description": "Monthly subscription, taxes included, 7-day free trial with no card required" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+<style>
+  @font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+    font-weight: 500 700; font-display: swap; }
+  :root {
+    --surface: #0b0e15; --surface-1: #141823; --surface-2: #1b2030; --surface-3: #232938;
+    --text: #F4F5F7; --text-2: #B4C2D4; --text-soft: #8f9db2;
+    --gold: #FBBF24; --amber: #F59E0B; --gold-soft: #FDE68A; --ink: #141823;
+    --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+    --raise: #F03C3C; --call: #5AB966; --fold: #3A3F4B;
+    --glass: rgba(27,32,48,.62);
+    --radius: 20px; --maxw: 1180px;
+    --display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--surface); color: var(--text); overflow-x: hidden;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--gold); color: var(--ink);
+    padding: 10px 14px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 700; }
+  h1 { font-size: clamp(40px, 7.2vw, 92px); text-wrap: balance; }
+  h2 { font-size: clamp(32px, 5vw, 60px); text-wrap: balance; }
+  h3 { font-size: 21px; letter-spacing: -0.015em; line-height: 1.15; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--text-2); }
+  .soft { color: var(--text-soft); font-size: 14px; }
+  .gold-text { background: linear-gradient(100deg, var(--gold-soft) 0%, var(--gold) 40%, var(--amber) 70%, var(--gold-soft) 100%);
+    background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .anim .gold-text.shine { animation: brillo 6s linear infinite; }
+  @keyframes brillo { to { background-position: -200% 0; } }
+  section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
+  .section-head { max-width: 820px; margin-bottom: 48px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em; font-size: 12.5px; margin-bottom: 16px; }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+
+  nav.top { position: sticky; top: 0; z-index: 20; background: rgba(11,14,21,.7);
+    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid var(--border); }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .progreso { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--call), var(--gold), var(--raise)); }
+  @supports (animation-timeline: scroll()) { .anim .progreso { animation: leer linear both; animation-timeline: scroll(root); } }
+  @keyframes leer { to { transform: scaleX(1); } }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700;
+    letter-spacing: -0.02em; color: var(--text); text-decoration: none; font-size: 20px; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--gold), var(--amber)); color: var(--ink); font-size: 15px; }
+  nav.top ul { display: flex; gap: 26px; align-items: center; list-style: none; margin: 0; padding: 0; }
+  nav.top ul a:not(.btn) { color: var(--text-2); text-decoration: none; font-size: 14.5px; transition: color .2s; }
+  nav.top ul a:not(.btn):hover { color: var(--text); }
+  @media (max-width: 760px) { nav.top ul li:not(:last-child) { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
+    padding: 12px 28px; border-radius: 14px; font-weight: 700; font-size: 16.5px; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s, background .2s, border-color .2s; }
+  .btn-gold { background: linear-gradient(180deg, #FCD34D, var(--gold)); color: var(--ink);
+    box-shadow: 0 10px 34px rgba(251,191,36,.32), inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 44px rgba(251,191,36,.45), inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.09); transform: translateY(-2px); }
+  .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 14px; border-radius: 10px; }
+  .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+  .hero { position: relative; isolation: isolate; overflow: hidden; text-align: center;
+    padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 8vw, 110px); }
+  .aurora { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
+  .aurora i:nth-child(1) { width: 52vw; height: 52vw; max-width: 760px; max-height: 760px; left: 50%; top: -24%; margin-left: -10vw; background: radial-gradient(circle, rgba(251,191,36,.55), transparent 65%); }
+  .aurora i:nth-child(2) { width: 44vw; height: 44vw; max-width: 640px; max-height: 640px; left: -12%; top: 4%; background: radial-gradient(circle, rgba(90,185,102,.42), transparent 65%); }
+  .aurora i:nth-child(3) { width: 40vw; height: 40vw; max-width: 600px; max-height: 600px; right: -12%; top: 28%; background: radial-gradient(circle, rgba(240,60,60,.30), transparent 65%); }
+  .anim .aurora i:nth-child(1) { animation: deriva1 14s ease-in-out infinite alternate; }
+  .anim .aurora i:nth-child(2) { animation: deriva2 12s ease-in-out infinite alternate; }
+  .anim .aurora i:nth-child(3) { animation: deriva3 16s ease-in-out infinite alternate; }
+  @keyframes deriva1 { to { transform: translate(-8%, 10%) scale(1.12); } }
+  @keyframes deriva2 { to { transform: translate(14%, -6%) scale(.9); } }
+  @keyframes deriva3 { to { transform: translate(-12%, -10%) scale(1.15); } }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px; -webkit-mask-image: radial-gradient(60% 55% at 50% 30%, #000, transparent 78%);
+    mask-image: radial-gradient(60% 55% at 50% 30%, #000, transparent 78%); }
+  .hero-copy { max-width: 1000px; margin: 0 auto; position: relative; }
+  .badge-prueba { display: inline-flex; align-items: center; gap: 8px; background: rgba(251,191,36,.1);
+    border: 1px solid rgba(251,191,36,.45); color: var(--gold-soft); border-radius: 999px; padding: 6px 14px 6px 10px;
+    font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+  .badge-prueba i { width: 8px; height: 8px; border-radius: 50%; background: var(--call); box-shadow: 0 0 0 4px rgba(90,185,102,.22); }
+  .anim .badge-prueba i { animation: latido 2s ease-in-out infinite; }
+  @keyframes latido { 50% { box-shadow: 0 0 0 7px rgba(90,185,102,.06); } }
+  .hero .eyebrow { display: block; }
+  .hero .eyebrow::before { display: none; }
+  .lead { font-size: clamp(17px, 1.8vw, 21px); color: var(--text-2); max-width: 720px; margin: 0 auto 32px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero .cta-row { justify-content: center; }
+  .hero .soft { margin: 12px auto 0; max-width: 620px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 560px) { .hero .cta-row .btn { width: 100%; } }
+  .plataformas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 26px; }
+  .plataformas > span { color: var(--text-soft); font-size: 14px; width: 100%; }
+  .plat { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; border-radius: 12px; text-decoration: none;
+    color: var(--text); font-weight: 700; background: rgba(255,255,255,.04); border: 1px solid var(--border-2); transition: border-color .2s, background .2s; }
+  .plat:hover { border-color: rgba(251,191,36,.5); background: rgba(251,191,36,.07); }
+  .plat svg { width: 20px; height: 20px; }
+  .plat small { font-weight: 500; color: var(--text-soft); font-size: 13px; }
+  .carta { display: none; position: absolute; width: 112px; height: 156px; border-radius: 12px; background: linear-gradient(160deg, #fff, #e9e6df);
+    box-shadow: 0 30px 60px -10px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.08); color: #141823; font-family: var(--display); font-weight: 700; }
+  .carta b { position: absolute; top: 10px; left: 12px; font-size: 26px; line-height: 1; text-align: center; }
+  .carta b small { display: block; font-size: 22px; }
+  .carta span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; }
+  .carta.roja { color: #d8262a; }
+  .carta.c1 { left: -150px; top: 70px; transform: rotate(-16deg); }
+  .carta.c2 { right: -150px; top: 150px; transform: rotate(13deg); }
+  .anim .carta.c1 { animation: flota1 7s ease-in-out infinite alternate; }
+  .anim .carta.c2 { animation: flota2 8s ease-in-out infinite alternate; }
+  @keyframes flota1 { from { transform: rotate(-16deg) translateY(0); } to { transform: rotate(-10deg) translateY(-18px); } }
+  @keyframes flota2 { from { transform: rotate(13deg) translateY(0); } to { transform: rotate(8deg) translateY(-22px); } }
+  @media (min-width: 1320px) { .carta { display: block; } }
+  .escena { perspective: 1800px; max-width: 1040px; margin: clamp(44px, 6vw, 72px) auto 0; position: relative; }
+  .escena::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -40px; height: 120px; z-index: -1;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(251,191,36,.35), transparent 70%); filter: blur(30px); }
+  .window { position: relative; border-radius: 22px; background: var(--surface-2); text-align: left;
+    border: 1px solid rgba(255,255,255,.16); overflow: hidden; transform-origin: 50% 100%; scroll-margin-top: 90px;
+    box-shadow: 0 50px 120px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(251,191,36,.08), 0 0 100px -20px rgba(251,191,36,.25); }
+  @supports (animation-timeline: view()) {
+    .anim .window { animation: enderezar linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+  @keyframes enderezar { from { transform: rotateX(22deg) scale(.92); } to { transform: none; } }
+  .window-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-1); }
+  .window-bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .window-bar i:nth-child(1) { background: var(--raise); } .window-bar i:nth-child(2) { background: var(--amber); } .window-bar i:nth-child(3) { background: var(--call); }
+  .window-bar span { margin-left: 10px; font-size: 12.5px; color: var(--text-soft); }
+  .window video, .window img { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .demo-link { position: relative; display: block; }
+  .demo-link svg { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; padding: 20px 18px 20px 22px; border-radius: 50%; background: rgba(11,14,21,.7); color: var(--amber); transition: transform .2s; }
+  .demo-link:hover svg, .demo-link:focus-visible svg { transform: scale(1.08); }
+
+  .salas { border-block: 1px solid var(--border); background: rgba(20,24,35,.55); padding: 20px 0; overflow: hidden; }
+  .salas p { margin: 0 0 12px; text-align: center; color: var(--text-soft); font-size: 12.5px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+  .cinta { display: flex; width: max-content; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .salas .cinta { width: 100%; justify-content: center; }
+  .cinta ul { display: flex; gap: 56px; list-style: none; margin: 0; padding: 0 28px; flex: none; }
+  .cinta li { font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.2vw, 26px); color: var(--text-2); letter-spacing: -0.01em; white-space: nowrap; }
+  .cinta ul[aria-hidden] { display: none; }
+  .anim .salas .cinta { width: max-content; justify-content: flex-start; animation: cinta 32s linear infinite; }
+  .anim .cinta ul[aria-hidden] { display: flex; }
+  .salas:hover .cinta { animation-play-state: paused; }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+
+  .steps { display: grid; gap: clamp(64px, 9vw, 120px); }
+  .step { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) {
+    .step { grid-template-columns: 1fr 1.4fr; gap: 64px; }
+    .step:nth-child(even) { grid-template-columns: 1.4fr 1fr; }
+    .step:nth-child(even) .step-text { order: 2; }
+  }
+  .num { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(72px, 9vw, 128px); line-height: .85;
+    letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(251,191,36,.7); margin-bottom: 14px; }
+  .step h3 { font-size: clamp(24px, 2.6vw, 32px); }
+  .step-text p { font-size: 17.5px; }
+  .frame { border-radius: 16px; border: 1px solid var(--border-2); overflow: hidden; background: var(--surface-2);
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); transition: transform .45s var(--ease), box-shadow .45s; }
+  .frame:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 50px 100px -30px rgba(0,0,0,.85), 0 0 80px -20px rgba(251,191,36,.35); }
+
+  .banda { background: linear-gradient(120deg, #FDE68A 0%, var(--gold) 35%, var(--amber) 100%); color: var(--ink); padding: clamp(40px, 6vw, 64px) 0; position: relative; overflow: hidden; }
+  .banda::before { content: "\2660\2665\2666\2663"; position: absolute; right: -2%; top: 50%; transform: translateY(-50%); font-size: clamp(140px, 22vw, 300px);
+    letter-spacing: -.1em; color: rgba(20,24,35,.06); line-height: 1; pointer-events: none; }
+  .cifras { display: grid; gap: 28px 20px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 860px) { .cifras { grid-template-columns: repeat(4, 1fr); } }
+  .cifra b { display: block; font-family: var(--display); font-size: clamp(48px, 6.5vw, 84px); line-height: .95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .cifra span { font-weight: 600; font-size: 15.5px; color: rgba(20,24,35,.78); }
+
+  .bento { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+  @media (min-width: 980px) { .bento { grid-template-columns: repeat(3, 1fr); } .bento .wide { grid-column: span 2; } .bento .full { grid-column: 1 / -1; } }
+  .card { --x: 50%; --y: 0%; position: relative; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow: hidden; transition: border-color .25s, transform .25s var(--ease); }
+  .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--x) var(--y), rgba(251,191,36,.14), transparent 60%); }
+  .card:hover { border-color: rgba(251,191,36,.38); transform: translateY(-3px); }
+  .card:hover::before { opacity: 1; }
+  .card > * { position: relative; }
+  .card h3 { margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--text-2); font-size: 15.5px; }
+  .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 18px;
+    background: rgba(251,191,36,.09); border: 1px solid rgba(251,191,36,.28); color: var(--gold); }
+  .ico svg { width: 22px; height: 22px; }
+  .card.nash { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 640px) { .card.nash { grid-template-columns: 1fr 220px; } }
+  .chart { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; width: 100%; max-width: 220px; aspect-ratio: 1; justify-self: center;
+    padding: 6px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid var(--border); }
+  .chart i { border-radius: 2px; background: var(--fold); }
+  .chart i.p { background: var(--raise); }
+  .anim .chart:not(.in-view) i { opacity: 0; }
+  .anim .chart.in-view i { animation: celda .5s var(--ease) both; animation-delay: calc(var(--k) * 6ms); }
+  @keyframes celda { from { opacity: 0; transform: scale(.4); } }
+  .chart-pie { font-size: 12.5px; color: var(--text-soft); margin-top: 8px; text-align: center; }
+  .chart-pie b { color: var(--raise); }
+  .card.full.privado { background: linear-gradient(120deg, rgba(90,185,102,.16), rgba(27,32,48,.62) 50%); display: grid; gap: 8px 24px; align-items: center; }
+  @media (min-width: 760px) { .card.full.privado { grid-template-columns: auto 1fr; } .card.full.privado .ico { margin: 0; } }
+  .card.full.privado .ico { color: var(--call); background: rgba(90,185,102,.12); border-color: rgba(90,185,102,.35); width: 56px; height: 56px; }
+  .compat { margin-top: 52px; }
+  .compat h3 { margin-bottom: 14px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 14px; color: var(--text-2); }
+
+  .precio-grid { display: grid; gap: 22px; align-items: stretch; }
+  @media (min-width: 940px) { .precio-grid { grid-template-columns: 1fr 1fr; } }
+  .plan { position: relative; border-radius: 24px; padding: clamp(26px, 3.5vw, 40px); scroll-margin-top: 84px; display: flex; flex-direction: column;
+    background: linear-gradient(165deg, rgba(251,191,36,.13), rgba(27,32,48,.92) 42%); border: 1px solid rgba(251,191,36,.5);
+    box-shadow: 0 30px 90px -30px rgba(251,191,36,.35); }
+  .plan.compra { background: linear-gradient(165deg, rgba(251,191,36,.22), rgba(27,32,48,.92) 48%); border: 2px solid var(--gold);
+    box-shadow: 0 40px 110px -30px rgba(251,191,36,.5); }
+  .plan h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 0 0 6px; }
+  @media (min-width: 940px) { .plan { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; } }
+  .pasos { counter-reset: paso; list-style: none; margin: 22px 0 28px; padding: 0; display: grid; gap: 14px; }
+  .pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--text-2); font-size: 16.5px; }
+  .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--gold); color: var(--ink); font-weight: 800; font-family: var(--display); }
+  .plan .btn { width: 100%; text-align: center; }
+  .plan h2 + #prueba-opciones { margin-top: 20px; }
+  #celuApp { scroll-margin-top: 120px; }
+  .price { font-family: var(--display); font-size: clamp(46px, 6vw, 72px); font-weight: 700; color: var(--text); line-height: .95; margin: 6px 0 10px; letter-spacing: -0.04em; }
+  .price span { white-space: nowrap; font-size: .34em; font-weight: 500; color: var(--text-2); letter-spacing: 0; }
+  .checks { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 12px; color: var(--text-2); }
+  .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .checks li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: rgba(90,185,102,.16) center/12px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235AB966' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  .pagos { display: grid; gap: 10px; }
+  .after-pay { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    font-size: 14px; color: var(--text-2); margin-top: 18px; }
+
+  .faq-grid { display: grid; gap: 40px; }
+  @media (min-width: 980px) { .faq-grid { grid-template-columns: 1fr 1.8fr; } .faq-grid .section-head { position: sticky; top: 100px; align-self: start; } }
+  details { border: 1px solid var(--border); border-radius: 14px; background: rgba(27,32,48,.5); margin-bottom: 10px; transition: border-color .2s, background .2s; }
+  details[open] { border-color: rgba(251,191,36,.35); background: rgba(27,32,48,.85); }
+  summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 16px 20px; min-height: 54px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg) translateY(-3px); transition: transform .25s var(--ease); }
+  details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--text-2); }
+
+  .cierre .box { position: relative; isolation: isolate; border-radius: 32px; padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 64px); text-align: center; overflow: hidden;
+    background: var(--surface-1); border: 1px solid rgba(251,191,36,.35); }
+  .cierre .aurora i { opacity: .45; }
+  .cierre h2 { font-size: clamp(36px, 6vw, 76px); max-width: 900px; margin: 0 auto 16px; }
+  .cierre p { max-width: 600px; margin: 0 auto 30px; font-size: 18px; }
+  .cierre .cta-row { justify-content: center; }
+
+  footer { padding: 40px 0 48px; border-top: 1px solid var(--border); color: var(--text-soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  footer a { color: var(--text-2); }
+  footer .botones { display: flex; flex-wrap: wrap; gap: 10px; flex-basis: 100%; }
+  footer .botones a { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; text-decoration: none; }
+  footer .botones a:hover { border-color: var(--text-2); }
+
+  .barra-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
+    display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px;
+    border-radius: 16px; background: rgba(27,32,48,.9); border: 1px solid var(--border-2);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    transform: translateY(140%); transition: transform .35s var(--ease); }
+  .barra-cta span { font-size: 13.5px; color: var(--text-2); line-height: 1.3; }
+  .barra-cta.ver { transform: none; }
+  @media (max-width: 760px) { .barra-cta { display: flex; } footer { padding-bottom: 110px; } }
+
+  .anim .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+  .anim .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  }
+</style>
+<script src="/plan.js" defer onerror="document.documentElement.classList.remove('anim')"></script><script src="/sitio.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Payjump Poker, home"><span class="brand-mark" aria-hidden="true">&#9824;</span>Payjump Poker</a>
+    <ul>
+      <li><a href="#como">How it works</a></li>
+      <li><a href="#estudio">Study plan</a></li>
+      <li><a href="#que">What's included</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#prueba" class="btn btn-gold btn-sm">Try it free</a></li>
+    </ul>
+  </div>
+  <div class="progreso" aria-hidden="true"></div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="carta c1" aria-hidden="true"><b>A<small>&#9824;</small></b><span>&#9824;</span></div>
+      <div class="carta c2 roja" aria-hidden="true"><b>K<small>&#9829;</small></b><span>&#9829;</span></div>
+      <div class="badge-prueba reveal"><i aria-hidden="true"></i>7 days free · no card required</div>
+      <div class="eyebrow reveal" style="--d:.05s">Online poker tournaments · MTT and PKO · Windows and Mac · Study on your phone</div>
+      <h1 class="reveal" style="--d:.1s">Find <span class="gold-text shine">the mistakes you repeat most</span> in your poker tournaments.</h1>
+      <p class="lead reveal" style="--d:.15s">It reads your real hands straight from your poker site's folder, shows you which mistakes you repeat and which one to fix first, and takes you from that hand to the theory and the trainer that fix it. No tracker needed, and your hands never leave your computer.</p>
+      <div class="cta-row reveal" style="--d:.2s">
+        <a class="btn btn-gold" href="#prueba">Try it free for 7 days</a>
+        <a class="btn btn-ghost" href="#suscribirme">Subscribe</a>
+        <a class="btn btn-ghost btn-demo" href="/en/demo.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>Watch the 40-second demo</a>
+      </div>
+      <div class="plataformas reveal" style="--d:.25s">
+        <span id="plat-titulo">Try it free for 7 days on</span>
+        <a class="plat plat-win" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Windows <small>Microsoft Store</small></a>
+        <a class="plat" href="/en/mac.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.4 4.6 9.9c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.2 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>Mac <small>installer</small></a>
+      </div>
+      <p class="soft reveal" style="--d:.3s">When you open it, choose "Try it free for 7 days" and enter your email. No card required.</p>
+      <p class="soft solo-celu" hidden>You're on your phone: your hands are read on your computer. Send yourself the link and open it there, or <a href="#celuApp">start studying on this phone</a>.</p>
+    </div>
+    <div class="escena">
+      <div class="window" id="demo">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Payjump · demo</span></div>
+        <a class="demo-link" href="/en/demo.html" aria-label="Watch the Payjump demo"><img src="/en/demo-poster.jpg" alt="" width="1280" height="720"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="salas">
+  <p>Reads your hands from</p>
+  <div class="cinta">
+    <ul><li>PokerStars</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
+    <ul aria-hidden="true"><li>PokerStars</li><li>Winamax</li><li>888poker</li><li>iPoker</li><li>CoinPoker</li></ul>
+  </div>
+</div>
+
+<section id="como">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>Detect, understand, study, <span class="gold-text">practice</span>.</h2>
+      <p class="muted">The full loop, all on <em>your</em> hands.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>A diagnosis of your real hands</h3>
+          <p class="muted">It imports your hand histories from PokerStars, Winamax, 888 and more. It compares your decisions against reference ranges and lists the mistakes you <strong>repeat</strong>, from most to least frequent, and flags the one to fix first.</p>
+        </div>
+        <img class="frame reveal" style="--d:.1s" src="/en/img/diagnostico.webp" width="1280" height="720" alt="Diagnosis table with mistakes sorted by how often they repeat" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Replay of the exact hand</h3>
+          <p class="muted">Each mistake opens the hand where it happened: your action, what the range said for that stack and position, and why. Preflop and postflop (c-bet, barrels).</p>
+        </div>
+        <img class="frame reveal" style="--d:.1s" src="/en/img/replay.webp" width="1280" height="720" alt="Replay of a hand with the verdict and the reference range" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>The theory behind that mistake</h3>
+          <p class="muted">From the replay, one click takes you to the module that covers that spot: push/fold, blind defense, squeeze, ICM on the bubble, bounties when you cover your opponent, c-bet by board texture.</p>
+        </div>
+        <img class="frame reveal" style="--d:.1s" src="/en/img/teoria.webp" width="1280" height="720" alt="Theory module with the live chart" loading="lazy">
+      </div>
+      <div class="step">
+        <div class="step-text reveal">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Trainer and warm-up</h3>
+          <p class="muted">You practice the spots you get wrong, not random ones. An instant verdict with the range next to it, spaced repetition, and a warm-up on your own mistakes before each session.</p>
+        </div>
+        <img class="frame reveal" style="--d:.1s" src="/en/img/trainer.webp" width="1100" height="932" alt="Trainer with the verdict on a spot" loading="lazy">
+      </div>
+    </div>
+    <p class="lead reveal" style="margin: clamp(48px, 6vw, 80px) auto 0; text-align: center;">Analyze on your computer and follow the plan on your phone, with the same progress.</p>
+  </div>
+</section>
+
+<div class="banda" aria-label="The study plan in numbers">
+  <div class="wrap">
+    <div class="cifras">
+      <div class="cifra reveal"><b data-n="30">30</b><span>theory modules</span></div>
+      <div class="cifra reveal" style="--d:.06s"><b data-n="240" data-pre="+">+240</b><span>review questions</span></div>
+      <div class="cifra reveal" style="--d:.12s"><b data-n="1700" data-pre="+">+1,700</b><span>practice spots</span></div>
+      <div class="cifra reveal" style="--d:.18s"><b data-n="4">4</b><span>stages, from Recreational to Professional</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="estudio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Study plan</div>
+      <h2>A study plan, with or without your hands loaded</h2>
+      <p class="muted">You can study from day one: 30 modules ordered from Recreational to Professional, each with its theory, review questions, drills and a simulator that corrects you on the spot. Once you analyze your hands, the plan is reordered around your mistakes.</p>
+    </div>
+    <img class="frame reveal" src="/en/img/estudio-modulo.webp" width="1600" height="1476" alt="A theory module: the learning path step by step and the standard to graduate" loading="lazy">
+    <div class="cta-row" style="margin-top:28px;">
+      <a class="btn btn-ghost" href="estudio.html">See the full study plan</a>
+    </div>
+  </div>
+</section>
+
+<section id="que">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What's included</div>
+      <h2>Built for tournaments, <span class="gold-text">end to end</span>.</h2>
+    </div>
+    <div class="bento">
+      <div class="card wide nash reveal">
+        <div>
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Push/fold anchored to Nash</h3><p>With 12bb or less, all in or fold by the Nash equilibrium: no "opening small", no "waiting for a better one".</p>
+        </div>
+        <div>
+          <div class="chart" role="img" aria-label="Push/fold chart from the button with 10 big blinds: 91 of 169 hands go all in"><i class="p" style="--k:0"></i><i class="p" style="--k:1"></i><i class="p" style="--k:2"></i><i class="p" style="--k:3"></i><i class="p" style="--k:4"></i><i class="p" style="--k:5"></i><i class="p" style="--k:6"></i><i class="p" style="--k:7"></i><i class="p" style="--k:8"></i><i class="p" style="--k:9"></i><i class="p" style="--k:10"></i><i class="p" style="--k:11"></i><i class="p" style="--k:12"></i><i class="p" style="--k:13"></i><i class="p" style="--k:14"></i><i class="p" style="--k:15"></i><i class="p" style="--k:16"></i><i class="p" style="--k:17"></i><i class="p" style="--k:18"></i><i class="p" style="--k:19"></i><i class="p" style="--k:20"></i><i class="p" style="--k:21"></i><i class="p" style="--k:22"></i><i class="p" style="--k:23"></i><i class="p" style="--k:24"></i><i class="p" style="--k:25"></i><i class="p" style="--k:26"></i><i class="p" style="--k:27"></i><i class="p" style="--k:28"></i><i class="p" style="--k:29"></i><i class="p" style="--k:30"></i><i class="p" style="--k:31"></i><i class="p" style="--k:32"></i><i class="p" style="--k:33"></i><i class="p" style="--k:34"></i><i class="p" style="--k:35"></i><i class="p" style="--k:36"></i><i class="p" style="--k:37"></i><i style="--k:38"></i><i class="p" style="--k:39"></i><i class="p" style="--k:40"></i><i class="p" style="--k:41"></i><i class="p" style="--k:42"></i><i class="p" style="--k:43"></i><i class="p" style="--k:44"></i><i class="p" style="--k:45"></i><i class="p" style="--k:46"></i><i class="p" style="--k:47"></i><i style="--k:48"></i><i style="--k:49"></i><i style="--k:50"></i><i style="--k:51"></i><i class="p" style="--k:52"></i><i class="p" style="--k:53"></i><i class="p" style="--k:54"></i><i class="p" style="--k:55"></i><i class="p" style="--k:56"></i><i class="p" style="--k:57"></i><i class="p" style="--k:58"></i><i class="p" style="--k:59"></i><i class="p" style="--k:60"></i><i style="--k:61"></i><i style="--k:62"></i><i style="--k:63"></i><i style="--k:64"></i><i class="p" style="--k:65"></i><i class="p" style="--k:66"></i><i class="p" style="--k:67"></i><i class="p" style="--k:68"></i><i class="p" style="--k:69"></i><i class="p" style="--k:70"></i><i class="p" style="--k:71"></i><i class="p" style="--k:72"></i><i class="p" style="--k:73"></i><i style="--k:74"></i><i style="--k:75"></i><i style="--k:76"></i><i style="--k:77"></i><i class="p" style="--k:78"></i><i class="p" style="--k:79"></i><i style="--k:80"></i><i style="--k:81"></i><i style="--k:82"></i><i style="--k:83"></i><i class="p" style="--k:84"></i><i class="p" style="--k:85"></i><i class="p" style="--k:86"></i><i class="p" style="--k:87"></i><i style="--k:88"></i><i style="--k:89"></i><i style="--k:90"></i><i class="p" style="--k:91"></i><i class="p" style="--k:92"></i><i style="--k:93"></i><i style="--k:94"></i><i style="--k:95"></i><i style="--k:96"></i><i style="--k:97"></i><i class="p" style="--k:98"></i><i class="p" style="--k:99"></i><i class="p" style="--k:100"></i><i style="--k:101"></i><i style="--k:102"></i><i style="--k:103"></i><i class="p" style="--k:104"></i><i class="p" style="--k:105"></i><i style="--k:106"></i><i style="--k:107"></i><i style="--k:108"></i><i style="--k:109"></i><i style="--k:110"></i><i style="--k:111"></i><i class="p" style="--k:112"></i><i class="p" style="--k:113"></i><i class="p" style="--k:114"></i><i style="--k:115"></i><i style="--k:116"></i><i class="p" style="--k:117"></i><i class="p" style="--k:118"></i><i style="--k:119"></i><i style="--k:120"></i><i style="--k:121"></i><i style="--k:122"></i><i style="--k:123"></i><i style="--k:124"></i><i style="--k:125"></i><i class="p" style="--k:126"></i><i class="p" style="--k:127"></i><i style="--k:128"></i><i style="--k:129"></i><i class="p" style="--k:130"></i><i style="--k:131"></i><i style="--k:132"></i><i style="--k:133"></i><i style="--k:134"></i><i style="--k:135"></i><i style="--k:136"></i><i style="--k:137"></i><i style="--k:138"></i><i style="--k:139"></i><i class="p" style="--k:140"></i><i style="--k:141"></i><i style="--k:142"></i><i class="p" style="--k:143"></i><i style="--k:144"></i><i style="--k:145"></i><i style="--k:146"></i><i style="--k:147"></i><i style="--k:148"></i><i style="--k:149"></i><i style="--k:150"></i><i style="--k:151"></i><i style="--k:152"></i><i style="--k:153"></i><i class="p" style="--k:154"></i><i style="--k:155"></i><i class="p" style="--k:156"></i><i style="--k:157"></i><i style="--k:158"></i><i style="--k:159"></i><i style="--k:160"></i><i style="--k:161"></i><i style="--k:162"></i><i style="--k:163"></i><i style="--k:164"></i><i style="--k:165"></i><i style="--k:166"></i><i style="--k:167"></i><i class="p" style="--k:168"></i></div>
+          <div class="chart-pie">BTN · 10 bb · <b>all in</b> 91 of 169</div>
+        </div>
+      </div>
+      <div class="card reveal" style="--d:.06s">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>ICM and bounties</h3><p>On the bubble and at the final table ranges tighten; with a bounty in play and your opponent covered, they widen. The verdict takes it into account.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+        <h3>Tournaments only</h3><p>MTT and SnG, vanilla and bounty/PKO. Real stack depths, not a fixed 100bb. Cash games are not covered.</p>
+      </div>
+      <div class="card reveal" style="--d:.06s">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+        <h3>Postflop by board texture</h3><p>Flop c-bet, second barrel and river, judged by the board and who called.</p>
+      </div>
+      <div class="card reveal" style="--d:.12s">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <h3>Your level against the pool</h3><p>Your stats compared with how the field plays at your buy-in, measured on 1.6 million opponent hands.</p>
+      </div>
+      <div class="card full privado reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><h3>Your hands never leave your PC</h3><p>It does not connect to the poker site. What travels over the internet is your subscription check, once a day, and your study progress with a summary of your analysis, without hands, so you can keep going on your phone (you can turn it off). On Mac it also checks for a new version. Close it before you sit down to play.</p></div>
+      </div>
+      <div class="card full privado reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div><h3>Keep going on your phone</h3><p>The same plan and the same progress, from your phone's browser. With your subscription or your trial, with nothing to download from a store.</p></div>
+      </div>
+    </div>
+    <div class="compat reveal">
+      <h3>Compatibility</h3>
+      <div class="pills">
+        <span class="pill">Windows 10 / 11</span><span class="pill">macOS 13.5 or later</span>
+        <span class="pill">PokerStars</span><span class="pill">Winamax</span><span class="pill">888poker</span>
+        <span class="pill">iPoker</span><span class="pill">CoinPoker (export)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="precio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Try it free or <span class="gold-text">subscribe now</span>.</h2>
+    </div>
+    <div class="precio-grid">
+      <div class="plan reveal" id="prueba">
+        <div>
+        <div class="eyebrow">Try it first</div>
+        <h2>7 days free, no card required</h2>
+        <ol class="pasos">
+          <li><span id="paso-bajar">Download Payjump from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (it's free). On Mac, <a href="/en/mac.html">from here</a>.</span></li>
+          <li><span>When you open it, choose <strong>"Try it free for 7 days"</strong> and enter your email.</span></li>
+          <li><span>Paste the code we send you and that's it: the full app, with your hands.</span></li>
+          <li id="paso-celu"><span>To keep going on your phone, go to <strong>app.payjumppoker.com</strong> with the same email. It's the same trial and it ends on the same day.</span></li>
+        </ol>
+        <ul class="checks">
+          <li><span>The full app, with your hands.</span></li>
+          <li><span>We never ask for your card: nothing is charged automatically.</span></li>
+          <li><span>Two days before it ends we let you know by email.</span></li>
+          <li><span>If you subscribe, you pick up where you left off: your hands and your progress stay on your PC.</span></li>
+        </ul>
+        </div>
+        <div>
+          <div id="prueba-opciones">
+          <a class="btn btn-gold btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Try it free for 7 days</a>
+          <p class="soft solo-celu" hidden style="margin-top:10px;">On your computer, Windows or Mac, the app reads your hands and shows you your mistakes. You can also open <strong>payjumppoker.com/en</strong> there.</p>
+          <p class="solo-celu" hidden style="margin-top:18px;"><a id="celuApp" class="btn btn-ghost" href="https://app.payjumppoker.com/entrar?lang=en">Start on this phone</a></p>
+          <p class="soft solo-celu" hidden style="margin-top:10px;">You study with the recommended plan and add your hands once you install it on your computer with the same email. The 7 days start today, on your computer too.</p>
+          </div>
+          <p class="after-pay">One trial per person and per computer. While it lasts, the app needs an internet connection. When it ends it stops analyzing until you subscribe, and your progress stays on your PC.</p>
+        </div>
+      </div>
+      <div class="plan compra reveal" id="suscribirme" style="--d:.08s">
+        <div>
+        <div class="eyebrow">Launch price</div>
+        <div class="price" id="precio-valor">USD 13 <span>/ month</span></div>
+        <div class="muted">Monthly subscription, renews automatically. Cancel any time, without writing to us.</div>
+        <div class="muted" style="margin-top:6px;">Taxes included. Pay by card or PayPal.</div>
+        <ul class="checks">
+          <li><span>Personal license: one computer and one phone at a time. If you change PCs, you activate it on the new one with your email.</span></li>
+          <li><span><strong>All new versions included</strong> while you're subscribed.</span></li>
+          <li><span>It installs from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a>, with no security warnings and with automatic updates. On Mac, with <a href="/en/mac.html">its installer</a>, which also updates itself. You activate it with your email, no license keys.</span></li>
+          <li><span>If it's not for you, we refund your first payment in full within 14 days. <a href="/en/reembolsos.html">How to request it</a>.</span></li>
+          <li><span>Support by email.</span></li>
+        </ul>
+        </div>
+        <div>
+        <div class="pagos">
+          <a class="btn btn-gold" id="btn-pagar-usd" href="#" aria-disabled="true">Subscribe (USD 13 / month)</a>
+        </div>
+        <div class="after-pay">
+          <strong>After you subscribe:</strong> you instantly get an email with the Microsoft Store link (and the Mac one). Install it, enter the email you paid with, paste the code we send you, and you're done. If nothing arrives within a few minutes, check your spam folder and write to <a id="mail-link" href="#">our support email</a>.
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked questions</h2>
+      <p class="muted">Something that's not here? Write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</p>
+    </div>
+    <div>
+    <details><summary>Can it get me in trouble with my poker site?</summary><p>The app does not connect to the poker site, does not read the table live and does not modify anything: it analyzes the hand files the site already saves on your disk, after you play. Still, several sites look at which programs you have open while you play. That's why the app runs in a visible window: close it before you sit down to play.</p></details>
+    <details><summary>Is it a game or a gambling site?</summary><p>No. Payjump is study software: you don't play, you don't bet money and there are no prizes. It analyzes the hands you already played on your poker site and builds exercises to fix your mistakes.</p></details>
+    <details><summary>Is it useful if I don't have hands loaded yet?</summary><p>Yes. The study plan, the theory, the questions, the simulator and the drills work from day one. The diagnosis needs your hands, and so does a warm-up on your own mistakes (on your phone it starts anyway, with your reviews and the spots of your stage): once you analyze them, the plan is ordered by the mistakes you repeat most in the spots that matter most.</p></details>
+    <details><summary>Do I need a tracker?</summary><p>No. It reads your hands straight from the folders where your poker site saves them. If you already use a tracker, you can export your tournaments from it instead; it's optional.</p></details>
+    <details><summary>Does it work for cash games?</summary><p>No. It's built for tournaments: short stacks, push/fold, ICM on the bubble and at the final table, bounties. A 100bb cash range is not what you'll be playing in a tournament.</p></details>
+    <details><summary>Where do the ranges come from?</summary><p>From reference ranges by position and stack (chip-EV, Nash for push/fold), adjusted for ICM and bounties, and checked against how the real field plays. In the replay you see what each mistake was compared against, and you can edit the preflop ranges if you follow a different school.</p></details>
+    <details><summary>How do I get the app?</summary><p>From the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a>, or on Mac <a href="/en/mac.html">from here</a>: the link arrives in the welcome email as soon as your payment is confirmed. New versions install themselves.</p></details>
+    <details><summary>Does it work on Mac?</summary><p>Yes, on macOS 13.5 or later. Since it's not published on the App Store, the first time macOS shows a warning that it could not verify the installer: <a href="/en/mac.html">the Mac page</a> shows how to get past it; it takes a minute and only happens once. After that it updates itself every time you open it.</p></details>
+    <details><summary>Can I try it before paying?</summary><p>Yes: 7 days free, no card required. Download it from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (on Mac, <a href="/en/mac.html">from here</a>), choose "Try it free for 7 days", enter your email and paste the code we send you. It's the full app, with your hands. There is one trial per person and per computer.</p></details>
+    <details><summary>What happens when the 7 days are over?</summary><p>The app stops analyzing until you subscribe. Nothing is charged automatically: we never ask for your card. If you subscribe, you activate with the same email from "I already subscribed" and pick up where you left off; your hands and your progress stay on your PC. Two days before it ends we let you know by email.</p></details>
+    <details><summary>Do I need an internet connection during the trial?</summary><p>Yes. During the trial, the app checks every so often how many days you have left; if half a day goes by without being able to check, it asks you to connect. With a subscription, on the other hand, it works for up to 30 days offline.</p></details>
+    <details><summary>What happens if I cancel?</summary><p>You cancel without writing to us: from the link in your welcome email or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a> (you sign in with your email). When the month you already paid for ends, the app stops analyzing; your hands and your progress stay on your PC, and if you subscribe again you pick up where you left off.</p></details>
+    <details><summary>What happens if my internet goes down?</summary><p>With a subscription, the app keeps working for up to 30 days offline. After that it asks to connect once to confirm the subscription is up to date. During the free trial, on the other hand, it needs to connect at least every 12 hours.</p></details>
+    <details><summary>What happens to my hands?</summary><p>They stay on your PC, in a local database. We do not upload hands to any server. What travels is your email and a code for your device, to validate the subscription; your study progress and a summary of your analysis, without hands, so you can keep going on your phone (it can be turned off); and whatever you choose to send us if you leave a comment from the app.</p></details>
+    <details><summary>Can I use it on my phone?</summary><p>Yes. With the same subscription, or the same free trial, you sign in from your phone's browser at <a href="https://app.payjumppoker.com/?lang=en">app.payjumppoker.com</a> with your email and a code. You get the Plan, Theory, the Trainer, the Warm-up, the Drills and Mindfulness, with the same progress as on your computer. Hands are read and analyzed on your computer; the phone studies on top of that analysis. The phone needs a connection. When the trial or the subscription ends, it won't let you in until you subscribe; your progress is saved.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2>Find <span class="gold-text shine">the mistakes you repeat most</span>.</h2>
+      <p class="muted">On your real hands, with the theory and the trainer that fix them. 7 days free, no card required.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#prueba">Try it free for 7 days</a>
+        <a class="btn btn-ghost" href="#suscribirme">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="botones"><a href="baja.html#arrepentimiento">Withdraw from purchase</a><a href="baja.html#baja">Cancel subscription</a></div>
+    <div>© <span id="anio"></span> Payjump. Made in Argentina.</div>
+    <div><a href="demo.html">Demo</a> · <a id="mail-footer" href="#">Contact</a> · <a id="ig-link" href="#" rel="noopener">Instagram</a> · <a href="/" lang="es" data-idioma="es">Español</a></div>
+    <div><a href="/en/terminos.html">Terms</a> · <a href="/en/reembolsos.html">Refunds</a> · <a href="/en/privacidad.html">Privacy</a></div>
+  </div>
+</footer>
+
+<div class="barra-cta" id="barra-cta" aria-hidden="true">
+  <span><strong>7 days free</strong><br>no card required</span>
+  <a class="btn btn-gold btn-sm" href="#prueba" tabindex="-1">Try it free</a>
+</div>
+
+</body>
+</html>

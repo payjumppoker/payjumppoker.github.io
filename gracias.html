@@ -94,11 +94,11 @@
     // CELULAR: la Store y el instalador no sirven en el telefono. El boton manda a la compu el link
     // de esta misma pagina (con pc=1, para que abrirla alla no cuente otra vuelta).
     if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
-      const LINK_PC = location.origin + '/gracias.html?tipo=suscripcion&pc=1' + (q.get('medio') === 'paddle' ? '&medio=paddle' : '');
+      const LINK_PC = location.origin + '/gracias.html?tipo=suscripcion&pc=1&lang=es' + (q.get('medio') === 'paddle' ? '&medio=paddle' : '');
       const b = document.getElementById('btnStore');
       b.textContent = 'Mandarme el link a la compu';
       document.getElementById('otraMac').innerHTML = 'Payjump se instala en tu compu (Windows o Mac). Abrí ese link ahí y seguí los pasos.'
-        + (pendiente ? '' : ' Para empezar a estudiar ya:<br><a class="btn" href="https://app.payjumppoker.com">Entrar desde este celular</a>');
+        + (pendiente ? '' : ' Para empezar a estudiar ya:<br><a class="btn" href="https://app.payjumppoker.com/?lang=es">Entrar desde este celular</a>');
       b.addEventListener('click', async (e) => {
         e.preventDefault();
         if (navigator.share) {

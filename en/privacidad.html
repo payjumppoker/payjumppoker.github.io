@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TRADUCCIÓN DE CORTESÍA de /privacidad.html (2026-12-20). Vale la versión en español, y la página lo dice arriba.
+     Al cambiar la página en español, cambiar ésta y su fecha. No la revisó un asesor legal. -->
+<!-- La línea que sigue la saca marketing/hosting/idiomas.js al publicar con el inglés abierto. No editarla. -->
+<meta name="robots" content="noindex" data-ingles-cerrado>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Payjump Poker — privacy policy</title>
+<meta name="description" content="What data Payjump uses, what for, who it is shared with and how to ask for it to be deleted.">
+<link rel="canonical" href="https://payjumppoker.com/en/privacidad.html">
+<style>
+  :root { --surface: #141823; --surface-2: #1b2030; --text: #F4F5F7; --text-2: #B4C2D4; --gold: #FBBF24; --border: #232938; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 16px; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 28px; color: var(--text); text-decoration: none; display: inline-block; }
+  .brand b { color: var(--gold); }
+  h1 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; line-height: 1.15; }
+  h2 { font-size: 20px; margin: 36px 0 10px; line-height: 1.25; }
+  p, li { color: var(--text-2); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; } li { margin: 6px 0; }
+  strong { color: var(--text); }
+  code { background: #232938; border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin: 22px 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  a { color: var(--gold); }
+  .soft { font-size: 14px; color: #8593a8; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="brand" href="/en/">Pay<b>jump</b> Poker</a>
+  <h1>Privacy policy</h1>
+  <p class="soft">Last updated: December 20, 2026</p>
+  <p class="soft">This is a courtesy translation. The Spanish version prevails: if the two differ, the <a href="/privacidad.html" lang="es" data-idioma="es">Español</a> text is the one that applies.</p>
+
+  <div class="card">
+    <p><strong>In short:</strong> your hands and your PokerTracker database never leave your computer. Payjump sends out what is needed to activate and renew your license (your email and an anonymous computer code); your study progress and a summary of your last analysis, with no hands, so you can pick up on your phone where you left off on your computer (you can turn this off); and, only if you choose to, a comment you write to us from the app together with the spot you are commenting on. On Mac, it also checks for a new version when it opens, without sending any data of yours.</p>
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Payjump is training software for tournament poker, developed and operated from Argentina by Alan Demian Scheinkman. For any question about this policy or about your data, write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</p>
+
+  <h2>What stays on your computer</h2>
+  <p>The app runs locally. The following is stored only on your computer and is <strong>never sent to us or to third parties</strong>:</p>
+  <ul>
+    <li>The hand histories the app reads from your poker sites' folders, and the local database where it stores them.</li>
+    <li>The connection details of your PokerTracker database, if you use it (server, user and password), and everything read from it.</li>
+    <li>The app's settings.</li>
+    <li>The name and logo you upload to customize the reports.</li>
+  </ul>
+
+  <h2>What the app sends: the license</h2>
+  <p>To activate Payjump and check that your subscription is still active, the app talks to our license server. When you activate, you send:</p>
+  <ul>
+    <li><strong>Your email</strong>, to which we send a 6-digit code to confirm it is yours.</li>
+    <li><strong>A computer code</strong> of 8 characters (for example, <code>ABCD-2345</code>). It is computed on your computer from the identifier of your Windows or your Mac with a one-way function: it does not reveal who you are or what computer you have, it only tells one computer from another. We use it so the subscription works on one computer and one phone at a time.</li>
+  </ul>
+  <p>While the app is open, it renews the license periodically by sending the license key (which contains your email and the computer code) and the computer code.</p>
+  <p>With your email we check with Mercado Pago, or with Paddle if you paid in dollars, whether you have an active subscription. We have no access to your card or account details beyond the subscription status, the amount and the charge dates.</p>
+  <p><strong>If you request the 7-day free trial</strong>, the same data is sent: your email and the computer code. So that there is only one trial per person and per computer we keep two markers <strong>without your email in plain text</strong>: the computer code and a one-way summary (hash) of your email. The trial also works on a phone and ends on the same day: for that we keep, next to the one-way summary of your email, when it expires and which devices use it. We also keep your email for 30 days to let you know before the trial ends and to know whether you subscribed afterwards. While the trial lasts, the app asks the server from time to time how much time you have left, sending the trial key and the computer code.</p>
+  <p><strong>The language.</strong> Those requests also carry the language in which you use the app (Spanish or English). We keep it next to the one-way summary (hash) of your email, to send you emails in that language.</p>
+
+  <h2>What the app sends: your study progress</h2>
+  <p>So that you study on your computer and on your phone with a single progress, the app uploads a copy to our server while your subscription or your trial is in force, whether or not you have a phone. If the subscription or the trial ends, the copy is kept for up to 12 months without use; to delete it sooner, turn off the cloud while the license is active or write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. What travels:</p>
+  <ul>
+    <li><strong>Your study progress</strong>: answers and correct answers per module, graduated modules, stage, pending reviews, points, streak, drill history, warm-ups and "Today in 5" sessions, the intentions you write before warming up, and where you were in the theory. Also the buy-in you write down by hand in Progress (for example, "$5 PKO on GG"), with its change history.</li>
+    <li><strong>A log of your analyses</strong>: for each one, the date, the score, how many hands and how many mistakes it had, the situation with the most mistakes, how many stats were out of range, the positions you looked at, the format and the period analyzed.</li>
+    <li><strong>A summary of your last analysis</strong>: how many hands and opportunities it had (also by situation), the date, the format, your score, up to five stats the plan prioritizes and whether the small blind adjustment applies at your buy-in; and for each mistake detected, the situation, your position, what you did, what the range indicates, the stack band, the ICM context, the format, the confidence and the hand category (for example, "mid pocket pair").</li>
+  </ul>
+  <p><strong>What does not travel:</strong> your hands, your cards, the number of any hand, the names of other players, the tournament, your notes or anything from Coach mode.</p>
+  <p>The copy is stored next to a one-way summary (hash) of your email, not your email in plain text. We also keep, for 90 days, which days it was updated and from where (computer or phone), to count in aggregate how many people study on the phone and to tell the phone whether the computer already uploaded something. With the copy we also keep the time of the last 50 updates and a random identifier for each device, which does not say what device it is.</p>
+  <p><strong>You can turn it off</strong> with "Save my progress to the cloud": on the computer, in the Study plan, inside "Your progress: cloud and backup"; on the phone, in Your account. Turning it off deletes the copy, and the computer and the phone stop sharing the progress. We keep the fact that you turned it off, with the list of the last updates (time and device identifier, without your progress), so that no device uploads it again and so that turning it back on doesn't lose anything or count anything twice. A copy unused for 12 months is deleted automatically.</p>
+
+  <h2>Payjump on your phone</h2>
+  <p>On the phone, Payjump opens from app.payjumppoker.com, with your email and a 6-digit code. The phone's device code is generated at random by our server. To keep the session, that site uses technical cookies: one with your license key (which contains your email), one with the day it was last confirmed and, while you wait for the code (15 minutes), one with your email. None is used for advertising or tracking. Your progress is also stored in the phone's browser; "Sign out on this phone" deletes that and the cookies. No hands are read or analyzed on the phone.</p>
+
+  <h2>On Mac: updates</h2>
+  <p>Every time you open Payjump on a Mac, before starting it checks on GitHub which is the latest version and downloads the installer from payjumppoker.com. If there is a new version, it downloads it from GitHub and, if the engine changed, it downloads Node.js from nodejs.org. Those requests carry no data of yours: only the technical details of any connection, such as the IP address.</p>
+
+  <h2>What the app sends: your comments</h2>
+  <p>From the app you can write to us about an error, a suggestion or a question, with the <strong>Contact us</strong> button, with <strong>Comment</strong> on a spot in the Diagnosis, or with <strong>Comment</strong> on a question, a spot, a section or a drill in the study plan. It is sent only when you press Send, and the screen shows you beforehand what travels:</p>
+  <ul>
+    <li><strong>Your comment</strong>, the version of the app and of the ranges, the operating system, your computer code and the email of your subscription, to know whose comment it is and to group the ones that repeat. If your copy is not activated, the comment travels anyway: instead of the subscription email it carries a code that identifies your computer and, only if you write it, your email.</li>
+    <li><strong>The study plan item</strong>, if you comment on one: the module, which question, spot, section or drill it is, the correct answer and the one you chose. It is text from the course itself; it includes none of your hands.</li>
+    <li><strong>The spot</strong>, if you comment on one: your cards, your position, your stack, the table size, the poker site, the date, the buy-in level, the situation, what you did and what the reference range indicates, and the sequence of actions of that hand identifying each player only by their position at the table. The hand number, the names of the other players and any file on your computer are not sent.</li>
+  </ul>
+  <p>We keep those comments to answer them and improve the product. You can ask us to delete yours by writing to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</p>
+
+  <h2>What we receive when you subscribe</h2>
+  <p>If you pay in Argentine pesos, the payment is processed by <strong>Mercado Pago</strong>, under its own privacy policy. When a charge is approved, Mercado Pago notifies us and we receive the account's email, the amount, and the status of the payment and of the subscription. We use it to send you the welcome email, send you the installer and answer questions.</p>
+  <p>If you pay in dollars, the purchase is processed by <strong>Paddle.com</strong>, our reseller and Merchant of Record, under its own <a href="https://www.paddle.com/legal/privacy" rel="noopener">privacy policy</a>. Paddle receives the payment details and the country it needs to charge you and calculate taxes; we receive from Paddle the same as from Mercado Pago: your email, the amount, and the status of the payment and of the subscription.</p>
+
+  <h2>The website</h2>
+  <ul>
+    <li>On payjumppoker.com we use no cookies and no third-party analytics services.</li>
+    <li>If you press <strong>Subscribe</strong>, or open a Paddle payment link that leads to the site, only then is the Paddle checkout loaded, which is governed by its own privacy policy and may use its cookies to process the payment.</li>
+    <li>We count in aggregate, by day and by source (Instagram, Google, direct access, the link you send yourself from your phone to your computer, the app or the free trial email, or other): visits to the home page, taps on the buttons to try, download, subscribe or open Payjump on the phone, and returns to the thank-you page. That count includes no personal data.</li>
+    <li>To attribute that source, your browser stores locally (in <code>localStorage</code>) where you came from and when. With each count, only what was counted (the page or the button), that category (for example, "Instagram") and, on the English version, the language of the page leave your browser, with nothing that identifies you; you can delete it by clearing the site's data.</li>
+    <li>If you choose a language, your browser stores it locally (<code>payjump.idioma</code>) to open the site and the app in that language. It does not leave your browser.</li>
+  </ul>
+
+  <h2>Who the data is shared with</h2>
+  <p>We do not sell or hand over your data. Only the providers we need in order to operate are involved, each for its function:</p>
+  <ul>
+    <li><strong>Mercado Pago</strong>: charging the subscription in Argentine pesos.</li>
+    <li><strong>Paddle</strong>: charging the subscription in dollars, as reseller and Merchant of Record.</li>
+    <li><strong>Cloudflare</strong>: hosts this site, the license server, the visit counter, the phone version and the copy of your progress.</li>
+    <li><strong>Resend</strong>: sending the emails (activation code, welcome, start and end of the free trial, notices).</li>
+    <li><strong>Porkbun and Google</strong>: receiving the emails you write to us and the charge notices.</li>
+    <li><strong>GitHub</strong>: on Mac, hosts the installer and the updates.</li>
+    <li><strong>OpenJS Foundation (nodejs.org)</strong>, on Mac: Node.js, the engine the app runs on, is downloaded from there.</li>
+    <li><strong>Microsoft</strong>, if you install Payjump from the Microsoft Store: the download and the installation are governed by Microsoft's privacy policy.</li>
+  </ul>
+  <p>Like any internet service, these providers may log technical connection data, such as the IP address, under their own policies.</p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>The activation code sent by email: 15 minutes, or until you use it.</li>
+    <li>The active computer code of your subscription: while the subscription exists, or until you ask us to delete it.</li>
+    <li>The copy of your progress: until you turn off "Save my progress to the cloud", or 12 months without use. Which days it was updated: 90 days. The marker that you turned it off, with the list of the last updates: until you turn it back on.</li>
+    <li>If you used the free trial: your email, 30 days; the markers that the computer and the email already used it (the computer code and the hash of the email), while the service exists, because they are what prevents repeating it. You can ask us to delete them, and in that case you will not be distinguishable from someone who never tried it.</li>
+    <li>The language of your emails: while the service exists, or until you ask us to delete it.</li>
+    <li>The records of which payment notices were already processed: up to 2 years.</li>
+    <li>The aggregate visit counts: 400 days.</li>
+    <li>The emails we exchange with you and the charge notices: for as long as they are needed to assist you and for the legal obligations that apply.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>You can ask us for access to your data, to correct it or to delete it, by writing to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. If we delete the data of an active subscription, the license can no longer be renewed.</p>
+  <p>To delete what is on your computer, uninstalling the app is enough (the Microsoft Store version deletes its data when uninstalled; the traditional installer asks whether you want to delete it). On Mac it is deleted by hand, as explained on <a href="/en/mac.html">the Mac page</a>.</p>
+  <p>Uninstalling does not delete the copy of your progress in the cloud: for that, turn off "Save my progress to the cloud" first, or write to us and we delete it.</p>
+  <p class="soft">The owner of personal data has the right to access it free of charge at intervals of no less than six months, unless a legitimate interest is shown, as established in article 14, paragraph 3 of Argentine Law No. 25,326. The Agencia de Acceso a la Informacion Publica (Agency for Access to Public Information), as the supervisory authority of Law No. 25,326, has the power to handle the complaints and claims filed by those whose rights are affected by a breach of the personal data protection rules in force.</p>
+
+  <h2>Minors</h2>
+  <p>Payjump is intended for people aged 18 or over. We do not knowingly collect data from minors.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If what we do with your data changes, we update this page and the date above. If the change is significant, we let you know by email.</p>
+
+  <p class="soft" style="margin-top:40px"><a href="/en/terminos.html">Terms and conditions</a> · <a href="/en/reembolsos.html">Refund policy</a> · <a href="/en/">Back to Payjump</a></p>
+</main>
+</body>
+</html>
