@@ -289,10 +289,11 @@ function portada() {
       pagarUsd.textContent = textoUsd;
       try {
         await cargarPaddle();
-        // Fuera del español, el idioma viaja también en la transacción (custom_data.idioma): el Worker de avisos lo
-        // lee del aviso firmado y manda la bienvenida en ese idioma. En español el pedido es el de siempre.
+        // El idioma viaja también en la transacción (custom_data.idioma): el Worker de avisos lo lee del aviso firmado y
+        // manda la bienvenida en ese idioma. También en español (2026-12-20): sin él, quien había probado en inglés y
+        // pagaba en castellano recibía la bienvenida en inglés.
         Paddle.Checkout.open(Object.assign({ items: [{ priceId: PLAN.paddlePrice, quantity: 1 }], settings: AJUSTES_PADDLE },
-          IDIOMA === 'es' ? {} : { customData: { idioma: IDIOMA } }));
+          { customData: { idioma: IDIOMA } }));
         // Cuenta el checkout que ABRIO (antes contaba el clic aunque Paddle no cargara) y aparte del de Mercado Pago.
         contar('/checkout-usd', origenGuardado);
         // El segundo clic de un doble clic llega antes de que el overlay tape el botón: abría otro checkout y contaba dos.

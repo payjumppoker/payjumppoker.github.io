@@ -59,11 +59,25 @@ ultima_version() {
     { curl -fsSI --max-time 15 "$RELEASES/latest" || true; } | tr -d '\r' | sed -n 's#^[Ll]ocation: .*/tag/##p' | tail -1
 }
 
+# Los mensajes en el idioma de la Mac (auditoria multidioma 2026-12-20), con la
+# misma regla que start.sh: el primero de sus idiomas que la app tiene abierto
+# (es, en); si ninguno, espanol. PAYJUMP_IDIOMA lo fuerza (pruebas).
+idioma_del_sistema() {
+    local l
+    for l in ${PAYJUMP_IDIOMA:-} $(defaults read -g AppleLanguages 2>/dev/null | tr -d ' ",()') ${LC_ALL:-} ${LANG:-}; do
+        case "$l" in es*|ES*) echo es; return ;; en*|EN*) echo en; return ;; esac
+    done
+    echo es
+}
+IDIOMA="$(idioma_del_sistema)"
+# t "<espanol>" "<english>": el texto en el idioma de la Mac.
+t() { if [ "$IDIOMA" = "en" ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
+
 decir() { printf '%s\n' "$*"; }
 fallar() {
     printf '\n[X] %s\n' "$1" >&2
     if [ -n "${2:-}" ]; then printf '    %s\n' "$2" >&2; fi
-    printf '\n    Si no lo podes resolver, escribinos a support@payjumppoker.com\n    con este mensaje.\n\n' >&2
+    printf '\n    %s\n    %s\n\n' "$(t 'Si no lo podes resolver, escribinos a support@payjumppoker.com' 'If you cannot fix it, write to us at support@payjumppoker.com')" "$(t 'con este mensaje.' 'with this message.')" >&2
     exit 1
 }
 
@@ -78,17 +92,17 @@ arquitectura_node() {
     case "$m" in
         arm64) echo "darwin-arm64" ;;
         x86_64) echo "darwin-x64" ;;
-        *) fallar "No reconozco el procesador de esta Mac ($m)." ;;
+        *) fallar "$(t "No reconozco el procesador de esta Mac ($m)." "I don't recognize this Mac's processor ($m).")" ;;
     esac
 }
 
 main() {
     if [ "$(uname -s)" != "Darwin" ]; then
-        fallar "Este instalador es para Mac." \
-            "En Windows, Payjump se baja de la Microsoft Store."
+        fallar "$(t "Este instalador es para Mac." "This installer is for Mac.")" \
+            "$(t "En Windows, Payjump se baja de la Microsoft Store." "On Windows, get Payjump from the Microsoft Store.")"
     fi
-    command -v curl >/dev/null 2>&1 || fallar "No encuentro curl, que viene con macOS."
-    command -v shasum >/dev/null 2>&1 || fallar "No encuentro shasum, que viene con macOS."
+    command -v curl >/dev/null 2>&1 || fallar "$(t "No encuentro curl, que viene con macOS." "I can't find curl, which comes with macOS.")"
+    command -v shasum >/dev/null 2>&1 || fallar "$(t "No encuentro shasum, que viene con macOS." "I can't find shasum, which comes with macOS.")"
 
     local paquete_url node_mirror dest apps arch tmp version
     node_mirror="${PAYJUMP_NODE_MIRROR:-https://nodejs.org/dist}"
@@ -99,17 +113,17 @@ main() {
     version="${PAYJUMP_VERSION:-}"
     if [ -z "$version" ] && [ -z "${PAYJUMP_PAQUETE_URL:-}" ]; then version="$(ultima_version)"; fi
     if [ "${PAYJUMP_ACTUALIZAR:-}" = "1" ]; then
-        if [ -z "$version" ]; then decir "No pude consultar si hay una version nueva."; return 1; fi
+        if [ -z "$version" ]; then decir "$(t "No pude consultar si hay una version nueva." "I couldn't check whether there is a new version.")"; return 1; fi
         if [ "$version" = "$(cat "$dest/version.txt" 2>/dev/null || true)" ]; then
-            decir "Payjump esta al dia ($version)."
+            decir "$(t "Payjump esta al dia ($version)." "Payjump is up to date ($version).")"
             return 0
         fi
-        decir "Hay una version nueva de Payjump ($version). Actualizando..."
+        decir "$(t "Hay una version nueva de Payjump ($version). Actualizando..." "There is a new version of Payjump ($version). Updating...")"
     fi
     if [ -n "${PAYJUMP_PAQUETE_URL:-}" ]; then
         paquete_url="$PAYJUMP_PAQUETE_URL"
     else
-        [ -n "$version" ] || fallar "No pude consultar cual es la ultima version de Payjump." "Revisa tu conexion a internet y volve a probar."
+        [ -n "$version" ] || fallar "$(t "No pude consultar cual es la ultima version de Payjump." "I couldn't check which is the latest version of Payjump.")" "$(t "Revisa tu conexion a internet y volve a probar." "Check your internet connection and try again.")"
         paquete_url="$RELEASES/download/$version/payjump-mac.tar.gz"
     fi
 
@@ -119,25 +133,25 @@ main() {
 
     decir ""
     decir "============================================"
-    decir "  Instalando Payjump"
+    decir "$(t "  Instalando Payjump" "  Installing Payjump")"
     decir "============================================"
     decir ""
 
     # --- 1. El paquete -------------------------------------------------------
-    decir "1/4  Bajando Payjump..."
+    decir "$(t "1/4  Bajando Payjump..." "1/4  Downloading Payjump...")"
     curl -fL --progress-bar "$paquete_url" -o "$tmp/payjump.tar.gz" \
-        || fallar "No pude bajar el paquete de Payjump." "Revisa tu conexion a internet y volve a correr el comando."
+        || fallar "$(t "No pude bajar el paquete de Payjump." "I couldn't download the Payjump package.")" "$(t "Revisa tu conexion a internet y volve a correr el comando." "Check your internet connection and run the command again.")"
     mkdir "$tmp/nuevo"
     tar -xzf "$tmp/payjump.tar.gz" -C "$tmp/nuevo" \
-        || fallar "El paquete bajado esta dañado." "Volve a correr el comando."
-    [ -f "$tmp/nuevo/dist/index.js" ] || fallar "El paquete bajado esta incompleto (falta dist/index.js)."
-    [ -f "$tmp/nuevo/node-version.txt" ] || fallar "El paquete bajado esta incompleto (falta node-version.txt)."
+        || fallar "$(t "El paquete bajado esta dañado." "The downloaded package is damaged.")" "$(t "Volve a correr el comando." "Run the command again.")"
+    [ -f "$tmp/nuevo/dist/index.js" ] || fallar "$(t "El paquete bajado esta incompleto (falta dist/index.js)." "The downloaded package is incomplete (dist/index.js is missing).")"
+    [ -f "$tmp/nuevo/node-version.txt" ] || fallar "$(t "El paquete bajado esta incompleto (falta node-version.txt)." "The downloaded package is incomplete (node-version.txt is missing).")"
 
     local node_version
     node_version="$(tr -d ' \r\n' < "$tmp/nuevo/node-version.txt")"
     case "$node_version" in
         v[0-9]*.[0-9]*.[0-9]*) ;;
-        *) fallar "El paquete trae una version de Node que no entiendo: '$node_version'." ;;
+        *) fallar "$(t "El paquete trae una version de Node que no entiendo: '$node_version'." "The package comes with a Node version I don't understand: '$node_version'.")" ;;
     esac
 
     # --- 2. Node -------------------------------------------------------------
@@ -147,34 +161,34 @@ main() {
     fi
     local node_nuevo=""
     if [ "$node_actual" = "$node_version" ]; then
-        decir "2/4  Node $node_version ya esta instalado."
+        decir "$(t "2/4  Node $node_version ya esta instalado." "2/4  Node $node_version is already installed.")"
     else
-        decir "2/4  Bajando el motor (Node $node_version, de nodejs.org)..."
+        decir "$(t "2/4  Bajando el motor (Node $node_version, de nodejs.org)..." "2/4  Downloading the engine (Node $node_version, from nodejs.org)...")"
         local base="node-$node_version-$arch"
         curl -fsSL "$node_mirror/$node_version/SHASUMS256.txt" -o "$tmp/SHASUMS256.txt" \
-            || fallar "No pude bajar la lista de verificacion de Node." "Revisa tu conexion a internet."
+            || fallar "$(t "No pude bajar la lista de verificacion de Node." "I couldn't download Node's checksum list.")" "$(t "Revisa tu conexion a internet." "Check your internet connection.")"
         curl -fL --progress-bar "$node_mirror/$node_version/$base.tar.gz" -o "$tmp/$base.tar.gz" \
-            || fallar "No pude bajar Node." "Revisa tu conexion a internet y volve a correr el comando."
+            || fallar "$(t "No pude bajar Node." "I couldn't download Node.")" "$(t "Revisa tu conexion a internet y volve a correr el comando." "Check your internet connection and run the command again.")"
         local esperado obtenido
         # `|| true`: con set -e + pipefail, un grep sin resultado mataria el
         # script EN SILENCIO; asi llega al chequeo de abajo, que dice por que.
         esperado="$(grep " $base.tar.gz\$" "$tmp/SHASUMS256.txt" | awk '{print $1}' || true)"
         obtenido="$(shasum -a 256 "$tmp/$base.tar.gz" | awk '{print $1}')"
-        [ -n "$esperado" ] || fallar "nodejs.org no publica $base.tar.gz."
+        [ -n "$esperado" ] || fallar "$(t "nodejs.org no publica $base.tar.gz." "nodejs.org does not publish $base.tar.gz.")"
         [ "$esperado" = "$obtenido" ] \
-            || fallar "El Node bajado no coincide con el que publica nodejs.org." "Puede ser una descarga cortada: volve a correr el comando."
+            || fallar "$(t "El Node bajado no coincide con el que publica nodejs.org." "The downloaded Node doesn't match the one nodejs.org publishes.")" "$(t "Puede ser una descarga cortada: volve a correr el comando." "The download may have been cut off: run the command again.")"
         tar -xzf "$tmp/$base.tar.gz" -C "$tmp" "$base/bin/node" \
-            || fallar "No pude descomprimir Node."
+            || fallar "$(t "No pude descomprimir Node." "I couldn't unpack Node.")"
         node_nuevo="$tmp/$base/bin/node"
         chmod +x "$node_nuevo"
         "$node_nuevo" --version >/dev/null 2>&1 \
-            || fallar "Node no arranca en esta Mac." "Puede que tu macOS sea muy viejo para esta version: actualiza macOS y volve a probar."
+            || fallar "$(t "Node no arranca en esta Mac." "Node doesn't start on this Mac.")" "$(t "Puede que tu macOS sea muy viejo para esta version: actualiza macOS y volve a probar." "Your macOS may be too old for this version: update macOS and try again.")"
         "$node_nuevo" -e "require('node:sqlite')" >/dev/null 2>&1 \
-            || fallar "Este Node no puede abrir la biblioteca de manos (node:sqlite)."
+            || fallar "$(t "Este Node no puede abrir la biblioteca de manos (node:sqlite)." "This Node can't open the hand library (node:sqlite).")"
     fi
 
     # --- 3. Instalar ---------------------------------------------------------
-    decir "3/4  Instalando en: $dest"
+    decir "$(t "3/4  Instalando en: $dest" "3/4  Installing in: $dest")"
     mkdir -p "$dest"
     # dist/ se reemplaza ENTERO (un archivo que la version nueva ya no trae no
     # tiene que quedar dando vueltas). Lo demas se copia ENCIMA: config.txt,
@@ -204,14 +218,17 @@ set -o pipefail   # sin esto, un curl sin red "anda": el pipe devuelve lo de bas
 cd "$(dirname "$0")" || exit 1
 curl -fsSL --max-time 20 https://payjumppoker.com/mac.sh \
     | PAYJUMP_ACTUALIZAR=1 PAYJUMP_NO_ABRIR=1 PAYJUMP_DIR="$(pwd)" bash \
-    || echo "No pude buscar actualizaciones: arranco la version instalada."
+    || case "$(defaults read -g AppleLanguages 2>/dev/null | tr -d ' ",()' | grep -m1 -E '^(es|en)')" in
+        en*) echo "I couldn't check for updates: starting the installed version." ;;
+        *) echo "No pude buscar actualizaciones: arranco la version instalada." ;;
+    esac
 exec ./start.sh
 }
 COMANDO
     chmod +x "$dest/Payjump.command"
 
     # --- 4. Payjump.app ------------------------------------------------------
-    decir "4/4  Creando Payjump en Aplicaciones..."
+    decir "$(t "4/4  Creando Payjump en Aplicaciones..." "4/4  Adding Payjump to Applications...")"
     local app="$apps/Payjump.app"
     rm -rf "$app"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
@@ -244,29 +261,29 @@ PLIST
     touch "$app"
 
     if [ "${PAYJUMP_ACTUALIZAR:-}" = "1" ]; then
-        decir "Listo: Payjump actualizado a la version $version."
+        decir "$(t "Listo: Payjump actualizado a la version $version." "Done: Payjump updated to version $version.")"
         return 0
     fi
 
     decir ""
     decir "============================================"
-    decir "  Listo. Payjump quedo instalado."
+    decir "$(t "  Listo. Payjump quedo instalado." "  Done. Payjump is installed.")"
     decir "============================================"
     decir ""
-    decir "Para abrirlo: buscalo como \"Payjump\" en Spotlight (Cmd+Espacio) o en"
-    decir "Launchpad. Se abre una ventana de Terminal con el servidor y despues el"
-    decir "navegador: deja esa ventana abierta mientras lo uses."
+    decir "$(t "Para abrirlo: buscalo como \"Payjump\" en Spotlight (Cmd+Espacio) o en" "To open it: search for \"Payjump\" in Spotlight (Cmd+Space) or in")"
+    decir "$(t "Launchpad. Se abre una ventana de Terminal con el servidor y despues el" "Launchpad. A Terminal window opens with the server, and then your")"
+    decir "$(t "navegador: deja esa ventana abierta mientras lo uses." "browser: keep that window open while you use it.")"
     decir ""
-    decir "Si Payjump ya estaba abierto, cerra su ventana de Terminal y volvelo a"
-    decir "abrir para usar la version nueva."
+    decir "$(t "Si Payjump ya estaba abierto, cerra su ventana de Terminal y volvelo a" "If Payjump was already open, close its Terminal window and open it")"
+    decir "$(t "abrir para usar la version nueva." "again to use the new version.")"
     decir ""
-    decir "Se actualiza sola: cada vez que lo abris, si hay una version nueva la"
-    decir "instala. Tu configuracion, tu licencia y tus manos se conservan."
+    decir "$(t "Se actualiza sola: cada vez que lo abris, si hay una version nueva la" "It updates itself: each time you open it, if there is a new version it")"
+    decir "$(t "instala. Tu configuracion, tu licencia y tus manos se conservan." "installs it. Your settings, your license and your hands are kept.")"
     decir ""
 
     if [ "${PAYJUMP_NO_ABRIR:-}" != "1" ]; then
         open "$app" 2>/dev/null \
-            || decir "No pude abrirlo solo. Abrilo desde Spotlight, o corre: open $(printf '%q' "$dest/Payjump.command")"
+            || decir "$(t "No pude abrirlo solo. Abrilo desde Spotlight, o corre:" "I couldn't open it myself. Open it from Spotlight, or run:") open $(printf '%q' "$dest/Payjump.command")"
     fi
 }
 
