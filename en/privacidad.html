@@ -29,14 +29,16 @@
   a { color: var(--gold); }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 <main class="wrap">
-  <nav class="idioma" aria-label="Language" style="float:right;margin:4px 0 0;font-size:14px"><a href="/privacidad.html?lang=es" lang="es" data-idioma="es" aria-label="Español">ES</a> · <span aria-current="true">EN</span></nav>
+  <!--selector-idioma-->
   <a class="brand" href="/en/">Pay<b>jump</b> Poker</a>
   <h1>Privacy policy</h1>
   <p class="soft">Last updated: December 20, 2026</p>
-  <p class="soft">This is a courtesy translation. The Spanish version prevails: if the two differ, the <a href="/privacidad.html" lang="es" data-idioma="es">Español</a> text is the one that applies.</p>
+  <p class="soft">This is a courtesy translation. The Spanish version prevails: if the two differ, the Spanish text (<a href="/privacidad.html" lang="es" data-idioma="es">Español</a>) is the one that applies.</p>
 
   <div class="card">
     <p><strong>In short:</strong> your hands and your PokerTracker database never leave your computer. Payjump sends out what is needed to activate and renew your license (your email and an anonymous computer code); your study progress and a summary of your last analysis, with no hands, so you can pick up on your phone where you left off on your computer (you can turn this off); and, only if you choose to, a comment you write to us from the app together with the spot you are commenting on. On Mac, it also checks for a new version when it opens, without sending any data of yours.</p>
@@ -66,13 +68,13 @@
   <p><strong>The language.</strong> Those requests also carry the language in which you use the app (Spanish or English). We keep it next to the one-way summary (hash) of your email, to send you emails in that language.</p>
 
   <h2>What the app sends: your study progress</h2>
-  <p>So that you study on your computer and on your phone with a single progress, the app uploads a copy to our server while your subscription or your trial is in force, whether or not you have a phone. If the subscription or the trial ends, the copy is kept for up to 12 months without use; to delete it sooner, turn off the cloud while the license is active or write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. What travels:</p>
+  <p>So that you can study on your computer and on your phone with the same progress, the app uploads a copy to our server while your subscription or your trial is active, whether or not you have a phone. If the subscription or the trial ends, the copy is kept for up to 12 months without use; to delete it sooner, turn off the cloud while the license is active or write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. What is sent:</p>
   <ul>
     <li><strong>Your study progress</strong>: answers and correct answers per module, graduated modules, stage, pending reviews, points, streak, drill history, warm-ups and "Today in 5" sessions, the intentions you write before warming up, and where you were in the theory. Also the buy-in you write down by hand in Progress (for example, "$5 PKO on GG"), with its change history.</li>
     <li><strong>A log of your analyses</strong>: for each one, the date, the score, how many hands and how many mistakes it had, the situation with the most mistakes, how many stats were out of range, the positions you looked at, the format and the period analyzed.</li>
     <li><strong>A summary of your last analysis</strong>: how many hands and opportunities it had (also by situation), the date, the format, your score, up to five stats the plan prioritizes and whether the small blind adjustment applies at your buy-in; and for each mistake detected, the situation, your position, what you did, what the range indicates, the stack band, the ICM context, the format, the confidence and the hand category (for example, "mid pocket pair").</li>
   </ul>
-  <p><strong>What does not travel:</strong> your hands, your cards, the number of any hand, the names of other players, the tournament, your notes or anything from Coach mode.</p>
+  <p><strong>What is not sent:</strong> your hands, your cards, the number of any hand, the names of other players, the tournament, your notes or anything from Coach mode.</p>
   <p>The copy is stored next to a one-way summary (hash) of your email, not your email in plain text. We also keep, for 90 days, which days it was updated and from where (computer or phone), to count in aggregate how many people study on the phone and to tell the phone whether the computer already uploaded something. With the copy we also keep the time of the last 50 updates and a random identifier for each device, which does not say what device it is.</p>
   <p><strong>You can turn it off</strong> with "Save my progress to the cloud": on the computer, in the Study plan, inside "Your progress: cloud and backup"; on the phone, in Your account. Turning it off deletes the copy, and the computer and the phone stop sharing the progress. We keep the fact that you turned it off, with the list of the last updates (time and device identifier, without your progress), so that no device uploads it again and so that turning it back on doesn't lose anything or count anything twice. A copy unused for 12 months is deleted automatically.</p>
 
@@ -80,12 +82,12 @@
   <p>On the phone, Payjump opens from app.payjumppoker.com, with your email and a 6-digit code. The phone's device code is generated at random by our server. To keep the session, that site uses technical cookies: one with your license key (which contains your email), one with the day it was last confirmed and, while you wait for the code (15 minutes), one with your email. None is used for advertising or tracking. Your progress is also stored in the phone's browser; "Sign out on this phone" deletes that and the cookies. No hands are read or analyzed on the phone.</p>
 
   <h2>On Mac: updates</h2>
-  <p>Every time you open Payjump on a Mac, before starting it checks on GitHub which is the latest version and downloads the installer from payjumppoker.com. If there is a new version, it downloads it from GitHub and, if the engine changed, it downloads Node.js from nodejs.org. Those requests carry no data of yours: only the technical details of any connection, such as the IP address.</p>
+  <p>Every time you open Payjump on a Mac, before starting, it checks GitHub for the latest version and downloads the installer from payjumppoker.com. If there is a new version, it downloads it from GitHub and, if the engine changed, it downloads Node.js from nodejs.org. Those requests carry no data of yours: only the technical details of any connection, such as the IP address.</p>
 
   <h2>What the app sends: your comments</h2>
-  <p>From the app you can write to us about an error, a suggestion or a question, with the <strong>Contact us</strong> button, with <strong>Comment</strong> on a spot in the Diagnosis, or with <strong>Comment</strong> on a question, a spot, a section or a drill in the study plan. It is sent only when you press Send, and the screen shows you beforehand what travels:</p>
+  <p>From the app you can write to us about an error, a suggestion or a question, with the <strong>Contact us</strong> button, with <strong>Comment</strong> on a spot in the Diagnosis, or with <strong>Comment</strong> on a question, a spot, a section or a drill in the study plan. It is sent only when you press Send, and the screen shows you beforehand what is sent:</p>
   <ul>
-    <li><strong>Your comment</strong>, the version of the app and of the ranges, the operating system, your computer code and the email of your subscription, to know whose comment it is and to group the ones that repeat. If your copy is not activated, the comment travels anyway: instead of the subscription email it carries a code that identifies your computer and, only if you write it, your email.</li>
+    <li><strong>Your comment</strong>, the version of the app and of the ranges, the operating system, your computer code and the email of your subscription, to know whose comment it is and to group the ones that repeat. If your copy is not activated, the comment is sent anyway: instead of the subscription email it carries a code that identifies your computer and, only if you write it, your email.</li>
     <li><strong>The study plan item</strong>, if you comment on one: the module, which question, spot, section or drill it is, the correct answer and the one you chose. It is text from the course itself; it includes none of your hands.</li>
     <li><strong>The spot</strong>, if you comment on one: your cards, your position, your stack, the table size, the poker site, the date, the buy-in level, the situation, what you did and what the reference range indicates, and the sequence of actions of that hand identifying each player only by their position at the table. The hand number, the names of the other players and any file on your computer are not sent.</li>
   </ul>
@@ -134,7 +136,7 @@
   <p>You can ask us for access to your data, to correct it or to delete it, by writing to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>. If we delete the data of an active subscription, the license can no longer be renewed.</p>
   <p>To delete what is on your computer, uninstalling the app is enough (the Microsoft Store version deletes its data when uninstalled; the traditional installer asks whether you want to delete it). On Mac it is deleted by hand, as explained on <a href="/en/mac.html">the Mac page</a>.</p>
   <p>Uninstalling does not delete the copy of your progress in the cloud: for that, turn off "Save my progress to the cloud" first, or write to us and we delete it.</p>
-  <p class="soft">The owner of personal data has the right to access it free of charge at intervals of no less than six months, unless a legitimate interest is shown, as established in article 14, paragraph 3 of Argentine Law No. 25,326. The Agencia de Acceso a la Informacion Publica (Agency for Access to Public Information), as the supervisory authority of Law No. 25,326, has the power to handle the complaints and claims filed by those whose rights are affected by a breach of the personal data protection rules in force.</p>
+  <p class="soft">The owner of personal data has the right to access it free of charge at intervals of no less than six months, unless a legitimate interest is shown, as established in article 14, paragraph 3 of Argentine Law No. 25,326. The <span lang="es">Agencia de Acceso a la Información Pública</span> (Agency for Access to Public Information), as the supervisory authority of Law No. 25,326, has the power to handle the complaints and claims filed by those whose rights are affected by a breach of the personal data protection rules in force.</p>
 
   <h2>Minors</h2>
   <p>Payjump is intended for people aged 18 or over. We do not knowingly collect data from minors.</p>

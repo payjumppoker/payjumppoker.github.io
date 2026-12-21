@@ -28,6 +28,8 @@
   .btn.sec { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; font-size: 15px; }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -64,15 +66,8 @@
     document.getElementById('enCelu').hidden = false;
   }
   // Embudo (2026-12-14, ver index.html): hasta aca se contaba llegar a esta pagina, no bajar el instalador.
-  document.getElementById('btnPkg').addEventListener('click', () => {
-    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-    try {
-      if (localStorage.getItem('pj_interno')) return;
-      const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
-      const o = prev && Date.now() - prev.t < 7 * 864e5 ? prev.o : 'directo';
-      navigator.sendBeacon('https://payjump-avisos.scheinka.workers.dev/v', JSON.stringify({ p: '/mac-pkg', o }));
-    } catch (_) {}
-  });
+  // El conteo es el de /sitio.js (defer), como en la de inglés.
+  addEventListener('DOMContentLoaded', () => document.getElementById('btnPkg').addEventListener('click', () => contar('/mac-pkg', origenGuardado)));
 </script>
 </body>
 </html>

@@ -28,6 +28,8 @@
   .btn { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -53,13 +55,6 @@
 </div>
 <script>
   const q = new URLSearchParams(location.search);
-  // La de inglés es sólo la de Paddle: a quien pagó con Mercado Pago le mostraría cómo cancelar en Paddle. El selector
-  // lo pone el armado, sólo con el inglés abierto.
-  if (q.get('medio') === 'paddle' && document.getElementById('idioma-gracias')) {
-    const enIngles = new URLSearchParams(q); enIngles.set('lang', 'en');
-    document.querySelector('#idioma-gracias a').href = '/en/gracias.html?' + enIngles + location.hash;
-    document.getElementById('idioma-gracias').hidden = false;
-  }
   // Sin tipo, el pago unico viejo se reconoce por lo que agrega Mercado Pago; cualquier otra llegada
   // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
   const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
@@ -125,14 +120,15 @@
     // Mercado Pago, atribuida al origen guardado. Una vez por pestaña, para
     // que recargar no cuente dos. Es una VUELTA, no un cobro: el titulo tampoco
     // afirma que la suscripcion este activa, porque la pagina no puede saberlo.
-    try {
-      if (!pendiente && !q.has('pc') && !localStorage.getItem('pj_interno') && !sessionStorage.getItem('pj_contada')) {
-        const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
-        const o = prev && Date.now() - prev.t < 7 * 864e5 ? prev.o : 'directo';
-        navigator.sendBeacon('https://payjump-avisos.scheinka.workers.dev/v', JSON.stringify({ p: '/gracias', o }));
-        sessionStorage.setItem('pj_contada', '1');
-      }
-    } catch (_) {}
+    // El conteo y el origen son los de /sitio.js (defer), como en la de inglés; la que salta a la otra versión no cuenta.
+    addEventListener('DOMContentLoaded', () => {
+      try {
+        if (!seVa && !pendiente && !q.has('pc') && !sessionStorage.getItem('pj_contada')) {
+          contar('/gracias', origenGuardado);
+          sessionStorage.setItem('pj_contada', '1');
+        }
+      } catch (_) {}
+    });
   }
 </script>
 </body>

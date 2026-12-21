@@ -146,6 +146,8 @@
   .dos { display: grid; gap: 22px; align-items: center; }
   @media (min-width: 820px) { .dos { grid-template-columns: 1fr 1.4fr; } }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 
@@ -231,7 +233,7 @@
           <h3>Teoría</h3>
           <p class="muted">El camino del módulo, paso por paso: por qué importa, cómo piensa un pro, los rangos por stack y por posición, y los errores comunes. Con los números del chart, no con reglas de memoria.</p>
         </div>
-        <img src="img/estudio-modulo.webp" width="1600" height="1023" alt="Módulo de push/fold: el camino de aprendizaje y el estándar para graduarse" loading="lazy">
+        <img src="img/estudio-modulo.webp" width="1600" height="1534" alt="Módulo de push/fold: el camino de aprendizaje y el estándar para graduarse" loading="lazy">
       </div>
       <div class="step">
         <div class="step-text">
@@ -255,7 +257,7 @@
           <h3>Drills</h3>
           <p class="muted">Más de 1.700 spots para practicar por posición, stack y tipo de spot, en tres contextos: sin ICM, en la burbuja y en mesa final.</p>
         </div>
-        <img src="img/estudio-drills.webp" width="1600" height="753" alt="Catálogo de drills por posición y stack, con los contextos de burbuja y mesa final" loading="lazy">
+        <img src="img/estudio-drills.webp" width="1600" height="794" alt="Catálogo de drills por posición y stack, con los contextos de burbuja y mesa final" loading="lazy">
       </div>
     </div>
   </div>
@@ -297,22 +299,6 @@
   document.getElementById('mail-footer').href = 'mailto:' + MAIL;
   const ig = document.getElementById('ig-link'); ig.href = IG_URL; ig.target = '_blank';
 
-  // ORIGEN (mismo criterio que index.html): esta pagina no cuenta visitas
-  // (el Worker acepta solo /, /checkout y /gracias), pero si alguien llega aca
-  // desde Instagram y despues se suscribe desde la home, la suscripcion tiene
-  // que atribuirse a Instagram. Solo se guarda en este navegador, 7 dias.
-  try {
-    const desde = new URLSearchParams(location.search).get('desde');
-    const ref = document.referrer || '';
-    let origen = 'directo';
-    if (desde === 'instagram' || /instagram\./i.test(ref)) origen = 'instagram';
-    else if (/google\./i.test(ref)) origen = 'google';
-    else if (ref && ref.indexOf(location.host) < 0) origen = 'otro';
-    const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
-    const vigente = prev && Date.now() - prev.t < 7 * 864e5;
-    if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
-    if (desde) history.replaceState(null, '', location.pathname + location.hash);
-  } catch (_) {}
 </script>
 </body>
 </html>

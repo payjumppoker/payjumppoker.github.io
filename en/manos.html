@@ -45,13 +45,14 @@
   .soft { font-size: 14px; color: #8593a8; }
 </style>
 <script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
+<link rel="stylesheet" href="/idioma.css">
 </head>
 <body>
 <div class="wrap">
-  <nav class="idioma" aria-label="Language" style="float:right;margin:4px 0 0;font-size:14px"><a href="/manos.html?lang=es" lang="es" data-idioma="es" aria-label="Español">ES</a> · <span aria-current="true">EN</span></nav>
+  <!--selector-idioma-->
   <div class="brand"><a href="/en/">Pay<b>jump</b> Poker</a></div>
   <h1>How to download your hands, site by site</h1>
-  <p>To review a tournament you need the hand history file, a text file your poker site generates. <strong>You don't need a tracker or any other software.</strong> If you already use one, <a href="/en/manos-tracker.html">export the tournament from there</a>.</p>
+  <p>This guide is for the <a href="#revision">free tournament review</a> you ask for on Instagram: you need the hand history file, a text file your poker site generates. <strong>You don't need a tracker or any other software.</strong> If you already use one, <a href="/en/manos-tracker.html">export the tournament from there</a>.</p>
   <p>Open this page on the computer you play on: <strong>payjumppoker.com/en/manos.html</strong></p>
 
   <h2>Choose your poker site</h2>
@@ -60,22 +61,22 @@
     <summary>PokerStars</summary>
     <div>
       <h3>Option 1: request the tournament by email</h3>
-      <p>Works even if you never saved your hands.</p>
+      <p>Works even if you've never saved your hands.</p>
       <ol>
         <li>In the lobby, open <strong>Tools → History &amp; Stats → Get Hand History</strong>.</li>
-        <li>Choose to request all the hands of a tournament and enter the <strong>tournament number</strong>. If you don't know it, you can see it under <strong>Tools → History &amp; Stats → Get Tournament History</strong>.</li>
+        <li>Choose to request all hands from a tournament and enter the <strong>tournament number</strong>. If you don't know it, you can see it under <strong>Tools → History &amp; Stats → Get Tournament History</strong>.</li>
         <li>Choose <strong>English</strong> as the language and click <strong>Submit</strong>.</li>
-        <li>You get an email with the hands as text. Forward it to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</li>
+        <li>You'll get an email with the hands in plain text. Forward it to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> with <a href="#revision">what the email needs to say</a>.</li>
       </ol>
       <p><strong>From your phone:</strong> your account icon → <strong>History → Hand History</strong> → all the hands of a tournament.</p>
       <p class="soft">PokerStars does not archive freerolls or play money.</p>
 
       <h3>Option 2: find the file on your computer</h3>
-      <p>Works if saving was already turned on. On Windows, paste this into the address bar at the top of File Explorer and press Enter:</p>
+      <p>Works if hand history saving was already turned on. On Windows, paste this into the address bar at the top of File Explorer and press Enter:</p>
       <div class="ruta"><code>%LOCALAPPDATA%\PokerStars\HandHistory</code><button type="button">Copy</button></div>
       <p>On Mac, open Finder, press <strong>Cmd + Shift + G</strong> and paste:</p>
       <div class="ruta"><code>~/Library/Application Support/PokerStars/HandHistory</code><button type="button">Copy</button></div>
-      <p>Open the folder with your screen name and look for the file with the tournament number. Next to <strong>HandHistory</strong> there is <strong>TournSummary</strong>, with the summary: if you find it, send both.</p>
+      <p>Open the folder with your screen name and look for the file with the tournament number. Next to <strong>HandHistory</strong> is <strong>TournSummary</strong>, with the tournament summary: if you find it, send both.</p>
 
       <h3>Leave it on for next time</h3>
       <ol>
@@ -83,7 +84,7 @@
         <li>Check <strong>Save My Hand History</strong> and <strong>Save in English</strong>. <strong>Where To Save</strong> shows the folder.</li>
         <li>Under <strong>Tournament Summaries</strong>, check <strong>Save My Tournament Summaries</strong> and <strong>Save in English</strong>.</li>
       </ol>
-      <p class="soft">It has to be in English: we can't read it in another language.</p>
+      <p class="soft">It has to be in English: we can't read other languages.</p>
     </div>
   </details>
 
@@ -96,7 +97,7 @@
           <div class="ruta"><code>%APPDATA%\winamax\documents\accounts</code><button type="button">Copy</button></div>
           On Mac, open Finder, press <strong>Cmd + Shift + G</strong> and paste:
           <div class="ruta"><code>~/Library/Application Support/winamax/documents/accounts</code><button type="button">Copy</button></div></li>
-        <li>Open the folder with your screen name and then <strong>history</strong>.</li>
+        <li>Open the folder with your screen name, then <strong>history</strong>.</li>
         <li>Look for the files with your tournament's name. If there's one ending in <strong>_summary</strong>, that's the summary: send both.</li>
       </ol>
       <p class="soft">Not there? In the client, <strong>Menu → Options → Tracker</strong> shows the folder it uses.</p>
@@ -150,34 +151,34 @@
   <details id="otra">
     <summary>My poker site is not on the list</summary>
     <div>
-      <p>Message us on Instagram with the <strong>name of your poker site</strong> and whether you play on a computer or a phone, and we'll work out together how to download your hands.</p>
+      <p>Message us on Instagram with the <strong>name of your poker site</strong> and whether you play on a computer or a phone, and we'll figure out together how to download your hands.</p>
       <a class="btn" href="https://ig.me/m/payjumppoker" rel="noopener">Message us on Instagram</a>
-      <p class="soft">We can't read the files from every poker site. If yours is one of those, we'll tell you before you go looking for anything.</p>
+      <p class="soft">We can't read files from every poker site. If yours is one we can't read, we'll let you know before you go looking for anything.</p>
     </div>
   </details>
 
   <h2>What to do with the file</h2>
   <div class="card">
-    <p><strong>With Payjump, on your computer:</strong> open Payjump, go to <strong>Import hands</strong> and add the folder where the file ended up. It analyzes it right there: your hands never leave your computer.</p>
+    <p><strong>With Payjump, on your computer:</strong> open Payjump, go to <strong>Import hands</strong> and add the folder where the file is saved. It analyzes it right there: your hands never leave your computer.</p>
     <p>Don't have it yet? <a href="/en/#prueba">Try it free for 7 days, no card required</a>.</p>
   </div>
 
-  <h2>If you asked for a review on Instagram</h2>
+  <h2 id="revision">If you asked for a review on Instagram</h2>
   <div class="card">
     <p><strong>If the tournament is from GGPoker, don't send it:</strong> GGPoker's rules don't allow sharing your hands.</p>
-    <p>Instagram doesn't let you attach these files, so it goes by email:</p>
+    <p>Instagram doesn't let you attach these files, so send it by email:</p>
     <ol>
       <li>Attach the file to <a href="mailto:support@payjumppoker.com?subject=My%20hands">support@payjumppoker.com</a>. You can also upload it to Drive and send us the link.</li>
       <li>In the email, include your <strong>poker site</strong>, your <strong>screen name</strong> and <strong>which tournament</strong> you want reviewed.</li>
       <li>Let us know on Instagram that you sent it.</li>
     </ol>
-    <p>Not sure which file is the tournament's? Zip the folder with your screen name and send the whole thing.</p>
-    <p class="soft">We use your file only to review your tournament and then we delete it.</p>
+    <p>Not sure which file is the right one? Zip the folder with your screen name and send the whole thing.</p>
+    <p class="soft">We only use your file to review your tournament, and then we delete it.</p>
   </div>
 
   <h2>If the folder is empty</h2>
   <ul>
-    <li><strong>Saving was turned off.</strong> Turn it on for your next tournament. The one you already played can be requested on PokerStars and CoinPoker; for the others, write to us.</li>
+    <li><strong>Saving was turned off.</strong> Turn it on for your next tournament. On PokerStars and CoinPoker you can still request the one you already played; for other sites, write to us.</li>
     <li><strong>You use a tracker.</strong> It may have moved the files to another folder. No need to look for them: <a href="/en/manos-tracker.html">export the tournament from the tracker</a>.</li>
   </ul>
   <p class="soft">Menus can change with each version. If something doesn't match what you see, send us a screenshot on <a href="https://ig.me/m/payjumppoker" rel="noopener">Instagram</a>. <a href="/en/">Go to Payjump</a> · <a href="/manos.html" lang="es" data-idioma="es">Español</a>.</p>

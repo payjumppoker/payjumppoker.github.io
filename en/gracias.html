@@ -25,27 +25,28 @@
   .soft { font-size: 14px; color: #8593a8; }
 </style>
 <script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
+<link rel="stylesheet" href="/idioma.css">
 </head>
 <body>
 <div class="wrap">
-  <nav class="idioma" aria-label="Language" style="float:right;margin:4px 0 0;font-size:14px"><a href="/gracias.html?lang=es" lang="es" data-idioma="es" aria-label="Español">ES</a> · <span aria-current="true">EN</span></nav>
+  <!--selector-idioma-->
   <div class="brand">Pay<b>jump</b> Poker</div>
   <h1 id="titulo">Thanks for subscribing.</h1>
-  <p id="lead">As soon as your payment is confirmed we send you an email with the link to download Payjump. You don't need to wait for it: you can install it now.</p>
+  <p id="lead">As soon as your payment is confirmed, we'll email you the link to download Payjump. No need to wait for it: you can install it now.</p>
   <p id="yaInstalada"><strong>Already installed from the free trial?</strong> Don't download anything: open it, click "I already subscribed" in the bar at the top and activate with the email you paid with.</p>
   <a class="btn" id="btnStore" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Download Payjump from the Microsoft Store</a>
-  <p class="soft" id="otraMac" style="margin-top:10px;">On a Mac? <a href="/en/mac.html">Download it from here</a>.</p>
+  <p class="soft" id="otraMac" style="margin-top:10px;">On a Mac? <a href="/en/mac.html">Download it here</a>.</p>
 
   <div class="card">
     <strong>What's next</strong>
     <ol id="pasos">
       <li>In the Microsoft Store click "Get" and then "Open". It's free and it updates itself.</li>
       <li>The app asks you to activate it with your subscription.</li>
-      <li>Enter the email you used to pay, you get a 6-digit code, paste it and you're done. It covers one computer and one phone: on your phone you sign in at app.payjumppoker.com with the same email.</li>
+      <li>Enter the email you paid with and you'll get a 6-digit code: paste it and you're done. It covers one computer and one phone: on your phone, sign in at app.payjumppoker.com with the same email.</li>
     </ol>
   </div>
 
-  <p class="soft" id="pie">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel any time from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
+  <p class="soft" id="pie">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel anytime from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
   <a class="btn" href="/en/">Back to the site</a>
   <p class="soft" style="margin-top:18px;"><a href="/gracias.html" lang="es" data-idioma="es">Español</a></p>
 </div>
@@ -71,7 +72,7 @@
     // Embudo: una suscripcion que volvio del pago, atribuida al origen guardado. Una sola vez por ventana, para que
     // recargar no cuente dos. Es una VUELTA, no un cobro.
     try {
-      if (!new URLSearchParams(location.search).has('pc') && !sessionStorage.getItem('pj_contada')) {
+      if (!seVa && !new URLSearchParams(location.search).has('pc') && !sessionStorage.getItem('pj_contada')) {
         contar('/gracias', origenGuardado);
         sessionStorage.setItem('pj_contada', '1');
       }

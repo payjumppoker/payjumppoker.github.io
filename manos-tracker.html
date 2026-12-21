@@ -42,13 +42,15 @@
   .btn { display: inline-block; margin: 4px 8px 4px 0; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <!--selector-idioma-->
   <div class="brand"><a href="/">Pay<b>jump</b> Poker</a></div>
   <h1>Cómo exportar un torneo de tu tracker</h1>
-  <p>Si usás un tracker, tus manos ya están ahí: se exporta el torneo a un archivo de texto y listo.</p>
+  <p>Esta guía es para la <a href="#revision">revisión gratis de un torneo</a> que pedís por Instagram. Si usás un tracker, tus manos ya están ahí: se exporta el torneo a un archivo de texto y listo.</p>
   <p>Abrí esta página en la computadora donde tenés el tracker: <strong>payjumppoker.com/manos-tracker.html</strong></p>
   <p>¿No usás un tracker? <a href="/manos.html">Bajá las manos directo de tu sala</a>.</p>
 
@@ -107,7 +109,7 @@
     <p>¿Todavía no lo tenés? <a href="/#prueba">Probalo 7 días gratis, sin tarjeta</a>.</p>
   </div>
 
-  <h2>Si pediste una revisión por Instagram</h2>
+  <h2 id="revision">Si pediste una revisión por Instagram</h2>
   <div class="card">
     <p><strong>Si el torneo es de GGPoker, no lo mandes:</strong> las reglas de GGPoker no permiten compartir tus manos.</p>
     <p>Instagram no deja adjuntar estos archivos, así que va por mail:</p>
@@ -129,18 +131,6 @@
   }
   abrirTracker(); addEventListener('hashchange', abrirTracker);
 
-  // ORIGEN (mismo criterio que index.html y estudio.html): no cuenta visitas, pero
-  // el que llega desde Instagram y despues se suscribe se atribuye a Instagram.
-  try {
-    const ref = document.referrer || '';
-    let origen = 'directo';
-    if (/instagram\./i.test(ref)) origen = 'instagram';
-    else if (/google\./i.test(ref)) origen = 'google';
-    else if (ref && ref.indexOf(location.host) < 0) origen = 'otro';
-    const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
-    const vigente = prev && Date.now() - prev.t < 7 * 864e5;
-    if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
-  } catch (_) {}
 </script>
 </body>
 </html>

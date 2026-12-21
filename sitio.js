@@ -1,7 +1,7 @@
 // El script del sitio, UNO para los dos idiomas (2026-12-19). Hasta ese día vivía dentro de index.html; se sacó a
 // un archivo para que la portada en inglés (/en/) no lleve una copia de la compra, la prueba y el embudo.
-// Lo cargan, después de plan.js y con defer: las dos portadas y las páginas de /en/. Las demás páginas en español
-// siguen con su script propio, sin cambios.
+// Lo cargan, después de plan.js y con defer, las 22 páginas de los dos idiomas (desde 2026-12-20: hasta ahí las páginas
+// en español que no eran la portada no lo cargaban, y volver desde ellas no guardaba el idioma elegido).
 //   - precio, plazo de prueba e IDs de cobro: plan.js (PLAN). Acá no se escribe ninguno.
 //   - lo que cambia con el idioma: T, y RAIZ para las direcciones (/ o /en/).
 //   - lo de arriba de portada() corre en toda página que cargue el archivo; portada(), sólo donde hay tarjeta de precio.
@@ -94,33 +94,77 @@ async function mandarLink(b, text, url) {
 // misma clave que el producto) y desde ahí el navegador va a la versión elegida. La preferencia del navegador NO
 // redirige: Google lee las páginas con un navegador en inglés y vería la raíz en español redirigida a /en/. Al que
 // busca en inglés lo lleva el hreflang del sitemap.
+// Desde 2026-12-20 lo cargan las 22 páginas: el selector de una página que no lo cargaba (las legales) no guardaba la
+// elección, y la portada volvía al idioma anterior.
 let seVa = false;   // se fue a la versión en el otro idioma: esta página no cuenta la visita ni arma la compra
+const GEMELA = IDIOMA === 'en' ? location.pathname.replace(/^\/en(\/|$)/, '/') : '/en' + location.pathname;
+// gracias en español atiende a los dos medios; la de inglés es sólo la de Paddle: a quien pagó con Mercado Pago le
+// mostraría cómo cancelar en Paddle. Esa página no tiene gemela ni salta a ella.
+const sinGemela = IDIOMA === 'es' && /\/gracias(\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('medio') !== 'paddle';
+function guardarIdioma(i) { try { localStorage.setItem('payjump.idioma', i); } catch (_) {} }
 if (PLAN.inglesAbierto) {
+  // Volver con Atrás a la página del otro idioma no la hace saltar de nuevo: lo que se ve pasa a ser lo elegido. Sin
+  // esto, Atrás rebotaba a la gemela (location.replace) y no había forma de volver.
+  const deVuelta = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) === 'back_forward';
+  addEventListener('pageshow', (e) => { if (e.persisted) guardarIdioma(IDIOMA); });
   try {
     const q = new URLSearchParams(location.search);
     if (q.get('lang') === 'es' || q.get('lang') === 'en') localStorage.setItem('payjump.idioma', q.get('lang'));
+    if (deVuelta) localStorage.setItem('payjump.idioma', IDIOMA);
     const elegido = localStorage.getItem('payjump.idioma');
-    if ((elegido === 'es' || elegido === 'en') && elegido !== IDIOMA) {
+    if ((elegido === 'es' || elegido === 'en') && elegido !== IDIOMA && !sinGemela) {
       // ?desde= viaja: la otra versión cuenta la visita con su origen y, si viene de la app o de un mail, baja al pago.
       q.delete('lang');
-      const gemela = IDIOMA === 'en' ? location.pathname.replace(/^\/en(\/|$)/, '/') : '/en' + location.pathname;
       seVa = true;
-      location.replace(gemela + (q.toString() ? '?' + q : '') + location.hash);
+      location.replace(GEMELA + (q.toString() ? '?' + q : '') + location.hash);
       // Allá la referencia es esta misma página: sin la marca, la portada la tomaría por una vuelta interna y no la contaría.
       if (document.getElementById('precio-valor')) sessionStorage.setItem('pj_cambio', '1');
     }
   } catch (_) {}
-  // Las páginas en inglés traen su link "Español" escrito; la portada en español recibe el suyo recién acá.
+  // Las páginas en inglés traen su link "Español" escrito; las páginas en español con pie reciben el suyo recién acá.
   const pie = IDIOMA === 'es' && document.querySelector('footer .wrap > div:last-child');
-  if (pie) pie.insertAdjacentHTML('beforeend', ' · <a href="/en/" lang="en" data-idioma="en">English</a>');
+  if (pie) pie.insertAdjacentHTML('beforeend', ` · <a href="${GEMELA}" lang="en" data-idioma="en">English</a>`);
+  const arriba = document.getElementById('idioma-gracias');
+  if (arriba && !sinGemela) arriba.hidden = false;
+}
+// Sacar ?desde= de la barra: la llegada ya se atribuyó, y si alguien copia el link y lo comparte, la visita del otro no
+// tiene que contar como Instagram. Sólo ese parámetro: _ptxn (Paddle), tipo y medio (gracias) siguen haciendo falta.
+if (!seVa && new URLSearchParams(location.search).has('desde')) {
+  try {
+    const q = new URLSearchParams(location.search); q.delete('desde');
+    history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  } catch (_) {}
+}
+
+// AL OTRO IDIOMA (auditoría del sitio, 2026-12-20). El destino conserva la consulta funcional y la sección del momento.
+// Se arma al pintar (copiar el link, abrirlo en otra pestaña) y otra vez al tocarlo o enfocarlo: un ancla tomada
+// después de cargar (#suscribirme) o la sección a la que se bajó con el dedo se perdían. Lleva el lang del destino:
+// sin el click nadie guarda la elección y la gemela volvería al idioma recordado (auditoría 40e864d, 04).
+// No viajan: desde (la llegada ya se contó acá; allá sería una visita más) ni el lang de esta página.
+const NO_VIAJAN = ['desde', 'lang'];
+function seccionActual() {
+  if (location.hash.length > 1) return location.hash;
+  // Sin ancla: la última sección que la página enlaza (o un <section>, o una sala abierta) con el borde de arriba en
+  // el primer tercio de la pantalla. Las gemelas tienen los mismos id (testSITIOIdiomasLasGemelasTienenLasMismasSecciones).
+  const enlazadas = new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)));
+  let actual = '';
+  for (const el of document.querySelectorAll('[id]')) {
+    if (el.tagName === 'MAIN' || !(el.matches('section, details[open]') || enlazadas.has(el.id))) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.top <= innerHeight / 3 && r.bottom > 0) actual = '#' + el.id;
+  }
+  return actual;
+}
+function aLaGemela(a) {
+  const q = new URLSearchParams(location.search);
+  for (const k of NO_VIAJAN) q.delete(k);
+  q.set('lang', a.dataset.idioma);
+  a.href = a.getAttribute('href').split(/[?#]/)[0] + '?' + q + seccionActual();
 }
 for (const a of document.querySelectorAll('a[data-idioma]')) {
-  // A la gemela con la misma consulta y ancla: en gracias, sin medio=paddle el español mandaba a Mercado Pago. Se arma al
-  // pintar, no en el click (el botón central, otra pestaña o copiar el link no lo corren), y por eso lleva el lang del
-  // destino: sin el click nadie guarda la elección y la gemela volvería al idioma recordado (auditoría 40e864d, 04).
-  const q = new URLSearchParams(location.search); q.set('lang', a.dataset.idioma);
-  a.href = a.getAttribute('href').split(/[?#]/)[0] + '?' + q + location.hash;
-  a.addEventListener('click', () => { try { localStorage.setItem('payjump.idioma', a.dataset.idioma); } catch (_) {} });
+  aLaGemela(a);
+  for (const ev of ['pointerdown', 'focus']) a.addEventListener(ev, () => aLaGemela(a));
+  a.addEventListener('click', () => { aLaGemela(a); guardarIdioma(a.dataset.idioma); });
 }
 
 function portada() {
@@ -197,44 +241,67 @@ function portada() {
   }
   // Los links de la app y de los mails de la prueba son para pagar: en el celular, #precio muestra antes "7 días gratis".
   if ((origen === 'app' || origen === 'mail') && location.hash === '#precio') location.replace('#suscribirme');
-  // Sacar ?desde= de la barra: si alguien copia el link y lo comparte, la
-  // visita del otro no tiene que contar como Instagram.
-  if (new URLSearchParams(location.search).has('desde')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {} }
 
   // PAGO EN DOLARES (Paddle, 2026-10-25). Paddle.js se carga SOLO al tocar el
   // boton o cuando se llega con un link de pago de Paddle (?_ptxn=..., que es
   // el "default payment link" del panel apuntando a esta pagina): la politica
   // de privacidad dice que el sitio no carga terceros en una visita comun.
   // El token y el precio (mensual, impuestos incluidos) estan en plan.js.
+  // El pago se abre en el idioma de la página y vuelve a la página de gracias de ese idioma. Van también como ajustes
+  // por defecto de Initialize: el checkout que abre Paddle solo con un link ?_ptxn= los toma de ahí.
+  const AJUSTES_PADDLE = { displayMode: 'overlay', locale: IDIOMA, successUrl: location.origin + RAIZ + 'gracias.html?tipo=suscripcion&medio=paddle' };
+  // Un fallo (el script que no baja, Initialize que tira) no queda guardado: hasta el 2026-12-20 la promesa rechazada
+  // se reusaba y el botón no volvía a abrir el pago sin recargar. Initialize va una sola vez por página (lo dice
+  // Paddle): si el script ya está, se reintenta sólo lo que falló.
   let paddleListo = null;
   function cargarPaddle() {
-    if (!paddleListo) paddleListo = new Promise((ok, mal) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
-      s.onload = () => { try { Paddle.Initialize({ token: PLAN.paddleToken }); ok(); } catch (e) { mal(e); } };
-      s.onerror = () => { paddleListo = null; mal(new Error('paddle.js')); };
-      document.head.appendChild(s);
-    });
+    if (!paddleListo) {
+      paddleListo = new Promise((ok, mal) => {
+        const iniciar = () => {
+          try {
+            if (!window.Paddle) throw new Error('paddle.js sin Paddle');
+            if (!Paddle.Initialized) Paddle.Initialize({ token: PLAN.paddleToken, checkout: { settings: AJUSTES_PADDLE } });
+            ok();
+          } catch (e) { mal(e); }
+        };
+        if (window.Paddle) return iniciar();
+        const s = document.createElement('script');
+        s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        const tope = setTimeout(() => { s.remove(); mal(new Error('paddle.js no respondió')); }, 20000);
+        s.onload = () => { clearTimeout(tope); iniciar(); };
+        s.onerror = () => { clearTimeout(tope); s.remove(); mal(new Error('paddle.js')); };
+        document.head.appendChild(s);
+      });
+      paddleListo.catch(() => { paddleListo = null; });
+    }
     return paddleListo;
   }
   const pagarUsd = document.getElementById('btn-pagar-usd');
   if (PLAN.paddleToken) {
     pagarUsd.removeAttribute('aria-disabled');
+    const textoUsd = pagarUsd.textContent;
+    let abriendo = false;   // doble clic, o un clic mientras baja el script: un solo checkout
     pagarUsd.addEventListener('click', async (e) => {
       e.preventDefault();
+      if (abriendo) return;
+      abriendo = true;
+      pagarUsd.setAttribute('aria-busy', 'true');
+      pagarUsd.textContent = textoUsd;
       try {
         await cargarPaddle();
-        // El pago se abre en el idioma de la página y vuelve a la página de gracias de ese idioma.
         // Fuera del español, el idioma viaja también en la transacción (custom_data.idioma): el Worker de avisos lo
         // lee del aviso firmado y manda la bienvenida en ese idioma. En español el pedido es el de siempre.
-        Paddle.Checkout.open(Object.assign({
-          items: [{ priceId: PLAN.paddlePrice, quantity: 1 }],
-          settings: { displayMode: 'overlay', locale: IDIOMA, successUrl: location.origin + RAIZ + 'gracias.html?tipo=suscripcion&medio=paddle' }
-        }, IDIOMA === 'es' ? {} : { customData: { idioma: IDIOMA } }));
+        Paddle.Checkout.open(Object.assign({ items: [{ priceId: PLAN.paddlePrice, quantity: 1 }], settings: AJUSTES_PADDLE },
+          IDIOMA === 'es' ? {} : { customData: { idioma: IDIOMA } }));
         // Cuenta el checkout que ABRIO (antes contaba el clic aunque Paddle no cargara) y aparte del de Mercado Pago.
         contar('/checkout-usd', origenGuardado);
+        // El segundo clic de un doble clic llega antes de que el overlay tape el botón: abría otro checkout y contaba dos.
+        setTimeout(() => { abriendo = false; }, 1500);
       } catch (_) {
         pagarUsd.textContent = T.pagoFallo;
+        abriendo = false;
+      } finally {
+        pagarUsd.removeAttribute('aria-busy');
       }
     });
     if (new URLSearchParams(location.search).has('_ptxn')) cargarPaddle().catch(() => {});
@@ -273,13 +340,21 @@ function portada() {
     // La barra aparece pasado el hero y se esconde donde ya hay un CTA dorado a la vista.
     const barra = document.getElementById('barra-cta');
     if (barra && hayIO) {
-      const tapan = [document.querySelector('.hero'), document.getElementById('prueba'), document.querySelector('.cierre')];
+      // La tarjeta de pago también (2026-12-20): la barra tapaba "Pagar en dólares" y el link de reembolsos.
+      const tapan = [document.querySelector('.hero'), document.getElementById('prueba'), document.getElementById('suscribirme'), document.querySelector('.cierre')];
       const visibles = new Set();
       const bo = new IntersectionObserver((es) => {
         for (const e of es) e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target);
         barra.classList.toggle('ver', visibles.size === 0);
       });
       tapan.forEach(el => el && bo.observe(el));
+      // Lo enfocado con Tab no queda abajo de la barra: se sube lo justo para que se vea entero. El scroll-padding del
+      // CSS cubre las anclas; esto, el foco, que no todos los navegadores acomodan con él.
+      document.addEventListener('focusin', (e) => {
+        if (!barra.classList.contains('ver') || barra.contains(e.target)) return;
+        const r = e.target.getBoundingClientRect(), tope = barra.getBoundingClientRect().top - 8;
+        if (r.height && r.bottom > tope) scrollBy(0, r.bottom - tope);
+      });
     }
   })();
 }

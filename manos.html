@@ -49,13 +49,15 @@
   .btn { display: inline-block; margin: 4px 8px 4px 0; padding: 12px 20px; border-radius: 10px; background: var(--gold); color: #141823; font-weight: 700; text-decoration: none; }
   .soft { font-size: 14px; color: #8593a8; }
 </style>
+<link rel="stylesheet" href="/idioma.css">
+<script src="/plan.js" defer></script><script src="/sitio.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <!--selector-idioma-->
   <div class="brand"><a href="/">Pay<b>jump</b> Poker</a></div>
   <h1>Cómo bajar tus manos, sala por sala</h1>
-  <p>Para revisar un torneo hace falta el archivo de manos, un texto que genera tu sala. <strong>No necesitás un tracker ni ningún otro programa.</strong> Si ya usás uno, <a href="/manos-tracker.html">exportá el torneo desde ahí</a>.</p>
+  <p>Esta guía es para la <a href="#revision">revisión gratis de un torneo</a> que pedís por Instagram: hace falta el archivo de manos, un texto que genera tu sala. <strong>No necesitás un tracker ni ningún otro programa.</strong> Si ya usás uno, <a href="/manos-tracker.html">exportá el torneo desde ahí</a>.</p>
   <p>Abrí esta página en la computadora donde jugás: <strong>payjumppoker.com/manos.html</strong></p>
 
   <h2>Elegí tu sala</h2>
@@ -69,7 +71,7 @@
         <li>En el lobby, abrí <strong>Tools → History &amp; Stats → Get Hand History</strong>.</li>
         <li>Elegí pedir todas las manos de un torneo y poné el <strong>número del torneo</strong>. Si no lo sabés, lo ves en <strong>Tools → History &amp; Stats → Get Tournament History</strong>.</li>
         <li>Elegí idioma <strong>inglés</strong> y tocá <strong>Submit</strong>.</li>
-        <li>Te llega un mail con las manos en texto. Reenvialo a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</li>
+        <li>Te llega un mail con las manos en texto. Reenvialo a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> con <a href="#revision">lo que tiene que decir el mail</a>.</li>
       </ol>
       <p><strong>Desde el celular:</strong> ícono de tu cuenta → <strong>History → Hand History</strong> → todas las manos de un torneo.</p>
       <p class="soft">PokerStars no archiva los freerolls ni el dinero ficticio.</p>
@@ -166,7 +168,7 @@
     <p>¿Todavía no lo tenés? <a href="/#prueba">Probalo 7 días gratis, sin tarjeta</a>.</p>
   </div>
 
-  <h2>Si pediste una revisión por Instagram</h2>
+  <h2 id="revision">Si pediste una revisión por Instagram</h2>
   <div class="card">
     <p><strong>Si el torneo es de GGPoker, no lo mandes:</strong> las reglas de GGPoker no permiten compartir tus manos.</p>
     <p>Instagram no deja adjuntar estos archivos, así que va por mail:</p>
@@ -201,18 +203,6 @@
     setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
   });
 
-  // ORIGEN (mismo criterio que index.html y estudio.html): no cuenta visitas, pero
-  // el que llega desde Instagram y despues se suscribe se atribuye a Instagram.
-  try {
-    const ref = document.referrer || '';
-    let origen = 'directo';
-    if (/instagram\./i.test(ref)) origen = 'instagram';
-    else if (/google\./i.test(ref)) origen = 'google';
-    else if (ref && ref.indexOf(location.host) < 0) origen = 'otro';
-    const prev = JSON.parse(localStorage.getItem('pj_origen') || 'null');
-    const vigente = prev && Date.now() - prev.t < 7 * 864e5;
-    if (origen !== 'directo' || !vigente) localStorage.setItem('pj_origen', JSON.stringify({ o: origen, t: Date.now() }));
-  } catch (_) {}
 </script>
 </body>
 </html>
