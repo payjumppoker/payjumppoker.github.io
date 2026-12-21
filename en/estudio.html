@@ -49,10 +49,12 @@
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
   .brand { font-weight: 800; letter-spacing: -0.02em; color: var(--text); text-decoration: none; font-size: 18px; }
   .brand b { color: var(--gold); }
-  nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  nav ul { display: flex; align-items: center; gap: 18px; list-style: none; margin: 0; padding: 0; }
   nav ul a { color: var(--text-2); text-decoration: none; font-size: 14px; }
   nav ul a:hover { color: var(--text); }
-  @media (max-width: 640px) { nav ul li:not(:last-child) { display: none; } }
+  @media (max-width: 640px) { nav ul li:not(:last-child):not(.idioma) { display: none; } nav ul { gap: 12px; } }
+  nav .brand, nav .idioma, nav .btn { white-space: nowrap; }
+  nav .idioma { font-size: 14px; color: var(--text); }
 
   .btn { display: inline-block; padding: 13px 22px; border-radius: 10px; font-weight: 700;
     text-decoration: none; border: 1px solid transparent; cursor: pointer; font-size: 16px; }
@@ -139,6 +141,7 @@
       <li><a href="index.html#como">How it works</a></li>
       <li><a href="#modulos">Modules</a></li>
       <li><a href="index.html#faq">FAQ</a></li>
+      <li class="idioma"><a href="/estudio.html?lang=es" lang="es" data-idioma="es" aria-label="Español">ES</a> · <span aria-current="true">EN</span></li>
       <li><a href="index.html#prueba" class="btn btn-gold" style="padding:8px 14px; font-size:14px;">Try it free</a></li>
     </ul>
   </div>

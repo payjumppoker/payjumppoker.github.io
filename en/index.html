@@ -121,7 +121,11 @@
   nav.top ul { display: flex; gap: 26px; align-items: center; list-style: none; margin: 0; padding: 0; }
   nav.top ul a:not(.btn) { color: var(--text-2); text-decoration: none; font-size: 14.5px; transition: color .2s; }
   nav.top ul a:not(.btn):hover { color: var(--text); }
-  @media (max-width: 760px) { nav.top ul li:not(:last-child) { display: none; } }
+  @media (max-width: 760px) { nav.top ul li:not(:last-child):not(.idioma) { display: none; } nav.top ul { gap: 14px; } }
+  nav.top .brand, nav.top .idioma, nav.top .btn { white-space: nowrap; }
+  nav.top .idioma { font-size: 14.5px; color: var(--text); }
+  @media (max-width: 400px) { nav.top .brand { font-size: 16px; gap: 8px; } nav.top ul { gap: 10px; } nav.top .btn-sm { padding: 8px 12px; } }
+  @media (max-width: 340px) { nav.top .brand { white-space: normal; } }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
     padding: 12px 28px; border-radius: 14px; font-weight: 700; font-size: 16.5px; text-decoration: none;
@@ -354,6 +358,7 @@
       <li><a href="#estudio">Study plan</a></li>
       <li><a href="#que">What's included</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li class="idioma"><a href="/?lang=es" lang="es" data-idioma="es" aria-label="Español">ES</a> · <span aria-current="true">EN</span></li>
       <li><a href="#prueba" class="btn btn-gold btn-sm">Try it free</a></li>
     </ul>
   </div>

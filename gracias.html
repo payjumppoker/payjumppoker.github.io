@@ -31,6 +31,7 @@
 </head>
 <body>
 <div class="wrap">
+  <!--selector-idioma gracias-->
   <div class="brand">Pay<b>jump</b> Poker</div>
   <h1 id="titulo">Gracias por suscribirte.</h1>
   <p id="lead">Apenas se confirma el pago te mandamos un mail con el link para bajar Payjump. No hace falta esperarlo: ya la podés instalar.</p>
@@ -52,6 +53,13 @@
 </div>
 <script>
   const q = new URLSearchParams(location.search);
+  // La de inglés es sólo la de Paddle: a quien pagó con Mercado Pago le mostraría cómo cancelar en Paddle. El selector
+  // lo pone el armado, sólo con el inglés abierto.
+  if (q.get('medio') === 'paddle' && document.getElementById('idioma-gracias')) {
+    const enIngles = new URLSearchParams(q); enIngles.set('lang', 'en');
+    document.querySelector('#idioma-gracias a').href = '/en/gracias.html?' + enIngles + location.hash;
+    document.getElementById('idioma-gracias').hidden = false;
+  }
   // Sin tipo, el pago unico viejo se reconoce por lo que agrega Mercado Pago; cualquier otra llegada
   // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
   const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
