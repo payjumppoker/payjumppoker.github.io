@@ -203,7 +203,8 @@ function portada() {
   if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = RAIZ + 'mac.html'; b.removeAttribute('target'); }
   if (!esCelu) {
     // cid: Partner Center muestra cuántos de los que salen de acá ven la ficha e instalan (2026-12-19).
-    for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]')) a.href += '?cid=sitio';
+    // hl: la ficha en el idioma de la página; sin él, Microsoft la abre en el del navegador (2026-12-21).
+    for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]')) a.href += '?cid=sitio&hl=' + (IDIOMA === 'en' ? 'en-us' : 'es-es');
     for (const b of document.querySelectorAll('.btn-prueba')) b.addEventListener('click', () => contar(esMac ? '/prueba-mac' : '/prueba', origenGuardado));
     // Un listener por acceso: hasta el 14/12 el de Windows tenia dos y contaba doble.
     for (const b of document.querySelectorAll('.plataformas .plat')) b.addEventListener('click', () => contar(b.classList.contains('plat-win') ? '/prueba' : '/prueba-mac', origenGuardado));
