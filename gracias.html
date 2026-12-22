@@ -71,13 +71,14 @@
       <li data-ver="activa" data-medio="mp">Ponés el mail de tu cuenta de Mercado Pago, te llega un código de 6 dígitos, lo pegás y listo. Vale para una computadora y un celular: en el celular entrás desde app.payjumppoker.com con el mismo mail.</li>
       <li data-ver="activa" data-medio="paddle" hidden>Ponés el mail que usaste al pagar, te llega un código de 6 dígitos, lo pegás y listo. Vale para una computadora y un celular: en el celular entrás desde app.payjumppoker.com con el mismo mail.</li>
       <li data-ver="pendiente" hidden>Esperá el mail que confirma el pago. Recién ahí se puede activar.</li>
-      <li data-ver="pendiente" hidden>No pagues de nuevo mientras tanto. Si en un día hábil no te llegó nada, escribinos.</li>
+      <li data-ver="pendiente" hidden>No pagues de nuevo mientras tanto.</li>
       <li data-ver="pago-activa pago-pendiente" hidden>Cuando te llegue el instalador, abrilo y seguí los pasos.</li>
       <li data-ver="pago-activa pago-pendiente" hidden>La app te muestra un código de equipo; nos lo mandás y te respondemos con tu clave. Tu compra incluye hasta dos computadoras.</li>
     </ol>
   </div>
 
-  <p class="soft" data-ver="activa pendiente">Si el mail no te llega en unos minutos, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> desde el mail con el que te suscribiste. <span data-medio="mp">Podés cancelar cuando quieras desde tu cuenta de Mercado Pago, en Suscripciones.</span><span data-medio="paddle" hidden>Podés cancelar cuando quieras desde el link del mail de bienvenida, o desde <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">el portal de clientes de Paddle</a> entrando con tu mail.</span></p>
+  <p class="soft" data-ver="pendiente" hidden>Si en un día hábil no te llegó el mail, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> desde el mail con el que te suscribiste.</p>
+  <p class="soft" data-ver="activa">Si el mail no te llega en unos minutos, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> desde el mail con el que te suscribiste. <span data-medio="mp">Podés cancelar cuando quieras desde tu cuenta de Mercado Pago, en Suscripciones.</span><span data-medio="paddle" hidden>Podés cancelar cuando quieras desde el link del mail de bienvenida, o desde <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">el portal de clientes de Paddle</a> entrando con tu mail.</span></p>
   <p class="soft" data-ver="pago-activa pago-pendiente pago-fallida" hidden>Operación <span class="op" id="operacion">sin número</span>. Si pasaron 24 horas hábiles y no te llegó nada, revisá Spam y escribinos a <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> con ese número.</p>
   <a class="btn" href="/">Volver al sitio</a>
 </div>
@@ -89,9 +90,13 @@
   // Sin tipo, el pago unico viejo se reconoce por lo que agrega el medio de pago; cualquier otra llegada
   // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
   const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
-  const ESTADOS = { pending: 'pendiente', pendiente: 'pendiente', in_process: 'pendiente', rejected: 'fallida', failure: 'fallida', cancelled: 'fallida' };
-  const crudo = q.get('estado') || q.get('status') || q.get('collection_status') || '';
-  const estado = Object.hasOwn(ESTADOS, crudo) ? ESTADOS[crudo] : 'activa';
+  // Sin ningun estado es la vuelta normal (las direcciones de vuelta de los dos cobros no lo traen). Uno que no conocemos, o dos que se
+  // contradicen, no se agradecen: se muestran como pendientes, con soporte, sin pedir activar ni pagar de nuevo (2026-12-22).
+  const ESTADOS = { approved: 'activa', authorized: 'activa', pending: 'pendiente', pendiente: 'pendiente', in_process: 'pendiente',
+    rejected: 'fallida', failure: 'fallida', failed: 'fallida', cancelled: 'fallida', canceled: 'fallida', fallida: 'fallida' };
+  const dichos = ['estado', 'status', 'collection_status'].flatMap((k) => q.getAll(k)).map((x) => x.trim().toLowerCase()).filter(Boolean)
+    .map((x) => (Object.hasOwn(ESTADOS, x) ? ESTADOS[x] : 'pendiente'));
+  const estado = new Set(dichos).size > 1 ? 'pendiente' : dichos[0] || 'activa';
   const vista = (tipo === 'suscripcion' ? '' : 'pago-') + estado, medio = INGLES || q.get('medio') === 'paddle' ? 'paddle' : 'mp';
   for (const e of document.querySelectorAll('[data-ver], [data-medio]')) {
     e.hidden = !!((e.dataset.ver && !e.dataset.ver.split(' ').includes(vista)) || (e.dataset.medio && e.dataset.medio !== medio));
@@ -107,6 +112,9 @@
   const LINK_PC = 'https://payjumppoker.com' + (INGLES ? '/en' : '') + '/gracias.html?tipo=suscripcion&pc=1&lang=' + (INGLES ? 'en' : 'es')
     + (medio === 'paddle' ? '&medio=paddle' : '') + (estado === 'pendiente' ? '&estado=pendiente' : '');
   document.querySelector('#enlace textarea').value = LINK_PC;
+  // Lo unico que /sitio.js lleva a la pagina del otro idioma: lo mismo, sin los identificadores que haya traido el pago.
+  raiz.dataset.consulta = new URLSearchParams(Object.entries({ tipo: tipo === 'suscripcion' ? tipo : 'pago', medio: q.get('medio') === 'paddle' || INGLES ? 'paddle' : '', pc: q.has('pc') ? '1' : '',
+    estado: estado === 'activa' ? '' : estado }).filter(([, v]) => v)).toString();
   addEventListener('DOMContentLoaded', () => {
     if (!window.sitioListo) return;   // falto un archivo: queda el enlace para copiar a mano, y no se cuenta nada
     armarEnvio(document.getElementById('mandarLink'), document.getElementById('mandarLink').dataset.texto, LINK_PC);

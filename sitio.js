@@ -10,8 +10,11 @@
 // El idioma de la página lo dice su <html lang>: "es-AR" en la raíz, "en" bajo /en/.
 const IDIOMA = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'es';
 const RAIZ = IDIOMA === 'en' ? '/en/' : '/';
+// Sin plan.js (no bajó) no hay precio, ni pagos, ni se inventan: queda lo escrito en la página, con su aviso de que la compra no
+// está disponible (sinSitio, en la portada). Lo demás de este archivo anda igual y no tira ningún error (2026-12-22).
+const plan = typeof PLAN === 'undefined' ? null : PLAN;
 const T = IDIOMA === 'en' ? {
-  precio: 'USD ' + PLAN.usd,
+  precio: plan && 'USD ' + plan.usd,
   numeros: 'en-US',
   pasoBajar: 'On your computer, open the link and download Payjump (Windows or Mac).',
   platTitulo: 'It installs on your computer',
@@ -26,7 +29,7 @@ const T = IDIOMA === 'en' ? {
   pagoFallo: 'The checkout did not open. Try again',
   usdPronto: 'Subscribe (coming soon)'
 } : {
-  precio: 'ARS ' + String(PLAN.ars).replace(/\B(?=(\d{3})+$)/g, '.'),   // lo que muestra la tarjeta de precio (el "/ mes" queda en el HTML)
+  precio: plan && 'ARS ' + String(plan.ars).replace(/\B(?=(\d{3})+$)/g, '.'),   // lo que muestra la tarjeta de precio (el "/ mes" queda en el HTML)
   numeros: 'es-AR',
   pasoBajar: 'En la compu, abrí el link y bajá Payjump (Windows o Mac).',
   platTitulo: 'Se instala en tu compu',
@@ -57,9 +60,9 @@ function contar(p, o) { if (location.protocol === 'file:' || /^(localhost|127\.0
 const origen = (function () {
   const desde = new URLSearchParams(location.search).get('desde');
   const ref = document.referrer || '';
-  // TikTok (2026-12-22): su enlace lo dice (/tiktok, o ?desde=tiktok); si no, la referencia, cuando la manda. El idioma no
+  // TikTok y YouTube (2026-12-22): su enlace lo dice (/tiktok, /youtube, o ?desde=); si no, la referencia, cuando la manda. El idioma no
   // dice nada del origen: sin una de las dos señales queda como estaba.
-  if (desde === 'tiktok') return 'tiktok';
+  if (desde === 'tiktok' || desde === 'youtube') return desde;
   if (desde === 'instagram' || /instagram\./i.test(ref)) return 'instagram';
   // Prueba gratis (2026-10-31): el link de la app (franja, prueba vencida) y el
   // del mail de aviso. Es el embudo de conversion de la prueba.
@@ -68,6 +71,8 @@ const origen = (function () {
   // Link que el celular se manda a la compu (2026-12-14): mide si el que llega del celu sigue en la PC.
   if (desde === 'celu') return 'celu';
   if (/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com([/:?#]|$)/i.test(ref)) return 'tiktok';
+  // Antes que Google: la app de YouTube en Android manda android-app://com.google.android.youtube/, que dice "google.".
+  if (/^(https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)|android-app:\/\/com\.google\.android\.youtube)([/:?#]|$)/i.test(ref)) return 'youtube';
   if (/google\./i.test(ref)) return 'google';
   if (ref && ref.indexOf(location.host) < 0) return 'otro';
   return 'directo';
@@ -141,8 +146,11 @@ const GEMELA = IDIOMA === 'en' ? location.pathname.replace(/^\/en(\/|$)/, '/') :
 // gracias en español atiende a los dos medios; la de inglés es sólo la de Paddle: a quien pagó con Mercado Pago le
 // mostraría cómo cancelar en Paddle. Esa página no tiene gemela ni salta a ella.
 const sinGemela = IDIOMA === 'es' && /\/gracias(\.html)?$/.test(location.pathname) && new URLSearchParams(location.search).get('medio') !== 'paddle';
+// La consulta que viaja a la otra versión. Las gracias dejan escrita la suya, sin los identificadores del pago.
+const consulta = () => new URLSearchParams(document.documentElement.dataset && document.documentElement.dataset.consulta !== undefined ? document.documentElement.dataset.consulta : location.search);
 function guardarIdioma(i) { try { localStorage.setItem('payjump.idioma', i); } catch (_) {} }
-if (PLAN.inglesAbierto) {
+// Sin plan.js, abierto si la página ofrece el otro idioma: el selector lo escribe el armado sólo con el inglés abierto.
+if (plan ? plan.inglesAbierto : document.querySelector('a[data-idioma]')) {
   // Volver con Atrás a la página del otro idioma no la hace saltar de nuevo: lo que se ve pasa a ser lo elegido. Sin
   // esto, Atrás rebotaba a la gemela (location.replace) y no había forma de volver.
   const deVuelta = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) === 'back_forward';
@@ -154,9 +162,10 @@ if (PLAN.inglesAbierto) {
     const elegido = localStorage.getItem('payjump.idioma');
     if ((elegido === 'es' || elegido === 'en') && elegido !== IDIOMA && !sinGemela) {
       // ?desde= viaja: la otra versión cuenta la visita con su origen y, si viene de la app o de un mail, baja al pago.
-      q.delete('lang');
+      const viaja = consulta();
+      viaja.delete('lang');
       seVa = true;
-      location.replace(GEMELA + (q.toString() ? '?' + q : '') + location.hash);
+      location.replace(GEMELA + (viaja.toString() ? '?' + viaja : '') + location.hash);
       // Allá la referencia es esta misma página: sin la marca, la portada la tomaría por una vuelta interna y no la contaría.
       if (document.getElementById('precio-valor')) sessionStorage.setItem('pj_cambio', '1');
     }
@@ -202,7 +211,7 @@ function seccionActual() {
   return actual ? '#' + actual.id : '';
 }
 function aLaGemela(a) {
-  const q = new URLSearchParams(location.search);
+  const q = consulta();
   for (const k of NO_VIAJAN) q.delete(k);
   q.set('lang', a.dataset.idioma);
   a.href = a.getAttribute('href').split(/[?#]/)[0] + '?' + q + seccionActual();
@@ -218,13 +227,13 @@ function portada() {
   const IG_URL  = 'https://www.instagram.com/payjumppoker/';
 
   document.getElementById('anio').textContent = new Date().getFullYear();
-  document.getElementById('precio-valor').firstChild.textContent = T.precio + ' ';
-  for (const p of document.querySelectorAll('.precio-mes')) p.textContent = T.precio;   // el resumen al principio de #precio
+  if (plan) document.getElementById('precio-valor').firstChild.textContent = T.precio + ' ';
+  if (plan) for (const p of document.querySelectorAll('.precio-mes')) p.textContent = T.precio;   // el resumen al principio de #precio
 
   // Mercado Pago se ofrece sólo en español: la portada en inglés no tiene este botón.
   const pagar = document.getElementById('btn-pagar');
-  if (pagar && PLAN.mpLink) {
-    pagar.href = PLAN.mpLink; pagar.removeAttribute('aria-disabled'); pagar.target = '_blank'; pagar.rel = 'noopener';
+  if (pagar && plan && plan.mpLink) {
+    pagar.href = plan.mpLink; pagar.removeAttribute('aria-disabled'); pagar.target = '_blank'; pagar.rel = 'noopener';
   } else if (pagar) {
     pagar.textContent = 'Pago: link pendiente';
     pagar.addEventListener('click', (e) => e.preventDefault());
@@ -297,7 +306,7 @@ function portada() {
         const iniciar = () => {
           try {
             if (!window.Paddle) throw new Error('paddle.js sin Paddle');
-            if (!Paddle.Initialized) Paddle.Initialize({ token: PLAN.paddleToken, checkout: { settings: AJUSTES_PADDLE } });
+            if (!Paddle.Initialized) Paddle.Initialize({ token: plan.paddleToken, checkout: { settings: AJUSTES_PADDLE } });
             ok();
           } catch (e) { mal(e); }
         };
@@ -314,7 +323,7 @@ function portada() {
     return paddleListo;
   }
   const pagarUsd = document.getElementById('btn-pagar-usd');
-  if (PLAN.paddleToken) {
+  if (plan && plan.paddleToken) {
     pagarUsd.removeAttribute('aria-disabled');
     const textoUsd = pagarUsd.textContent;
     let abriendo = false;   // doble clic, o un clic mientras baja el script: un solo checkout
@@ -329,7 +338,7 @@ function portada() {
         // El idioma viaja también en la transacción (custom_data.idioma): el Worker de avisos lo lee del aviso firmado y
         // manda la bienvenida en ese idioma. También en español (2026-12-20): sin él, quien había probado en inglés y
         // pagaba en castellano recibía la bienvenida en inglés.
-        Paddle.Checkout.open(Object.assign({ items: [{ priceId: PLAN.paddlePrice, quantity: 1 }], settings: AJUSTES_PADDLE },
+        Paddle.Checkout.open(Object.assign({ items: [{ priceId: plan.paddlePrice, quantity: 1 }], settings: AJUSTES_PADDLE },
           { customData: { idioma: IDIOMA } }));
         // Cuenta el checkout que ABRIO (antes contaba el clic aunque Paddle no cargara) y aparte del de Mercado Pago.
         contar('/checkout-usd', origenGuardado);
@@ -390,9 +399,9 @@ function portada() {
 }
 if (!seVa && document.getElementById('precio-valor')) portada();
 
-// Hasta acá llegó: plan.js estaba y nada falló. Las gracias preguntan por esto antes de usar algo de este archivo (con
-// plan.js caído, las funciones existen pero T y PLAN no).
-window.sitioListo = true;
+// Hasta acá llegó y plan.js estaba. Las gracias preguntan por esto antes de contar la vuelta o de armar el botón que manda el
+// enlace: si falta un archivo, se quedan con el enlace para copiar a mano.
+window.sitioListo = !!plan;
 
 // AMPLIAR UNA CAPTURA (2026-12-22): en un teléfono, una captura de 1.280 px quedaba en 350. El enlace apunta a la imagen
 // entera (sin script, o en otra pestaña, la abre); acá se muestra en un <dialog>, a un tamaño que se lee y se recorre con el

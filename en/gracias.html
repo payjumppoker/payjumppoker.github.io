@@ -64,11 +64,12 @@
       <li data-ver="activa pago-activa">The app asks you to activate it with your subscription.</li>
       <li data-ver="activa pago-activa">Enter the email you paid with and you'll get a 6-digit code: paste it and you're done. It covers one computer and one phone: on your phone, sign in at app.payjumppoker.com with the same email.</li>
       <li data-ver="pendiente pago-pendiente" hidden>Wait for the email that confirms your payment. You can activate once it arrives.</li>
-      <li data-ver="pendiente pago-pendiente" hidden>Don't pay again in the meantime. If nothing arrives within one business day, write to us.</li>
+      <li data-ver="pendiente pago-pendiente" hidden>Don't pay again in the meantime.</li>
     </ol>
   </div>
 
-  <p class="soft" data-ver="activa pendiente pago-activa pago-pendiente">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel anytime from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
+  <p class="soft" data-ver="pendiente pago-pendiente" hidden>If the email doesn't arrive within one business day, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with.</p>
+  <p class="soft" data-ver="activa pago-activa">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel anytime from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
   <a class="btn" href="/en/">Back to the site</a>
   <p class="soft" style="margin-top:18px;"><a href="/gracias.html" lang="es" data-idioma="es">Español</a></p>
 </div>
@@ -80,9 +81,13 @@
   // Sin tipo, el pago unico viejo se reconoce por lo que agrega el medio de pago; cualquier otra llegada
   // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
   const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
-  const ESTADOS = { pending: 'pendiente', pendiente: 'pendiente', in_process: 'pendiente', rejected: 'fallida', failure: 'fallida', cancelled: 'fallida' };
-  const crudo = q.get('estado') || q.get('status') || q.get('collection_status') || '';
-  const estado = Object.hasOwn(ESTADOS, crudo) ? ESTADOS[crudo] : 'activa';
+  // Sin ningun estado es la vuelta normal (las direcciones de vuelta de los dos cobros no lo traen). Uno que no conocemos, o dos que se
+  // contradicen, no se agradecen: se muestran como pendientes, con soporte, sin pedir activar ni pagar de nuevo (2026-12-22).
+  const ESTADOS = { approved: 'activa', authorized: 'activa', pending: 'pendiente', pendiente: 'pendiente', in_process: 'pendiente',
+    rejected: 'fallida', failure: 'fallida', failed: 'fallida', cancelled: 'fallida', canceled: 'fallida', fallida: 'fallida' };
+  const dichos = ['estado', 'status', 'collection_status'].flatMap((k) => q.getAll(k)).map((x) => x.trim().toLowerCase()).filter(Boolean)
+    .map((x) => (Object.hasOwn(ESTADOS, x) ? ESTADOS[x] : 'pendiente'));
+  const estado = new Set(dichos).size > 1 ? 'pendiente' : dichos[0] || 'activa';
   const vista = (tipo === 'suscripcion' ? '' : 'pago-') + estado, medio = INGLES || q.get('medio') === 'paddle' ? 'paddle' : 'mp';
   for (const e of document.querySelectorAll('[data-ver], [data-medio]')) {
     e.hidden = !!((e.dataset.ver && !e.dataset.ver.split(' ').includes(vista)) || (e.dataset.medio && e.dataset.medio !== medio));
@@ -98,6 +103,9 @@
   const LINK_PC = 'https://payjumppoker.com' + (INGLES ? '/en' : '') + '/gracias.html?tipo=suscripcion&pc=1&lang=' + (INGLES ? 'en' : 'es')
     + (medio === 'paddle' ? '&medio=paddle' : '') + (estado === 'pendiente' ? '&estado=pendiente' : '');
   document.querySelector('#enlace textarea').value = LINK_PC;
+  // Lo unico que /sitio.js lleva a la pagina del otro idioma: lo mismo, sin los identificadores que haya traido el pago.
+  raiz.dataset.consulta = new URLSearchParams(Object.entries({ tipo: tipo === 'suscripcion' ? tipo : 'pago', medio: q.get('medio') === 'paddle' || INGLES ? 'paddle' : '', pc: q.has('pc') ? '1' : '',
+    estado: estado === 'activa' ? '' : estado }).filter(([, v]) => v)).toString();
   addEventListener('DOMContentLoaded', () => {
     if (!window.sitioListo) return;   // falto un archivo: queda el enlace para copiar a mano, y no se cuenta nada
     armarEnvio(document.getElementById('mandarLink'), document.getElementById('mandarLink').dataset.texto, LINK_PC);
