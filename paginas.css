@@ -1,0 +1,70 @@
+/* EL TEMA de las páginas que no son la portada (2026-12-22): estudio, demo, Mac, las guías de manos, gracias, baja y las
+   legales, en los dos idiomas. Lleva a esas páginas el lenguaje de la portada ("Alta competencia": violeta con acento
+   lima, Anton en los títulos, DM Sans para leer, bordes rectos y sombra de borde definido) sin tocar su texto ni su
+   estructura.
+   Cada página conserva su <style> con la disposición (anchos, márgenes, grillas) y enlaza esta hoja DESPUÉS: acá se
+   pisan sus variables de color y lo que tenía la forma del diseño anterior. Las páginas llaman --gold a su acento por
+   historia: desde hoy vale lima. El dorado queda sólo en la marca.
+   La portada no carga esta hoja: la suya es portada.css, con la misma paleta. Si cambia un color, cambia en las dos. */
+@font-face { font-family: "Anton"; src: url("fonts/anton-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+
+:root {
+  --surface: #121017; --surface-2: #1b1530; --surface-3: #32275a;
+  --text: #fff; --text-2: #cdc7db; --text-soft: #a39bb5;
+  --gold: #e0ff4a; --amber: #cdee2f; --ink: #121017; --border: #40327a;
+  --radius: 4px;
+  --display: Anton, Impact, "Arial Narrow", Arial, sans-serif;
+  color-scheme: dark;
+}
+/* el violeta de la portada, como un resplandor arriba de cada página */
+body { font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(90% 460px at 50% 0, rgba(97,39,223,.5), transparent 72%) no-repeat, var(--surface); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.18; letter-spacing: .004em; text-transform: uppercase;
+  transform: skew(-7deg); transform-origin: 0 100%; text-wrap: balance; margin-right: .5em; }
+@media (max-width: 400px) { h1 { font-size: 27px; } }
+h1 b { color: var(--gold); font-weight: 400; }
+h2, h3 { font-weight: 800; letter-spacing: -.02em; }
+.soft { color: var(--text-soft); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+.idioma a:focus-visible { outline-color: var(--gold); }
+
+/* la marca: la pica negra sobre el cuadrado dorado y el nombre en blanco, como en la portada */
+.brand { font-family: "DM Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -.055em; color: var(--text); }
+.brand a { color: var(--text); }
+.brand b { color: inherit; font-weight: inherit; }
+.brand span, .brand:not(:has(span))::before { width: 1.55em; height: 1.55em; border-radius: .42em; display: inline-grid; place-items: center; letter-spacing: 0;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #141823; font: 400 1em/1 Arial, sans-serif; }
+.brand:not(:has(span))::before { content: "\2660"; margin-right: .45em; vertical-align: middle; }
+
+/* botones, tarjetas y capturas: borde recto y sombra de borde definido */
+.btn { border-radius: 3px; font-weight: 800; box-shadow: 4px 4px 0 #6127df; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #6127df; }
+.hero .cta-row { margin-top: 24px; }
+.btn-gold:hover { background: var(--gold); }
+.btn.sec, .btn-ghost { box-shadow: none; }
+.btn.sec:hover, .btn-ghost:hover { transform: none; box-shadow: none; }
+.btn-ghost { border-color: rgba(255,255,255,.4); background: transparent; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.ruta button, .ruta code { border-radius: 3px; }
+.card, details, .cifra, .price-card, .after-pay, .pill { border-radius: 4px; }
+.step img, .shot, video { border-radius: 4px; border: 2px solid #0c0913; box-shadow: 8px 8px 0 #6127df; }
+video { box-shadow: 9px 9px 0 var(--gold); }
+@media (max-width: 560px) { .step img, .shot, video { box-shadow: 5px 5px 0 #6127df; } video { box-shadow: 5px 5px 0 var(--gold); } }
+
+/* estudio.html: su barra, su encabezado y sus pasos */
+nav:not(.idioma) { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+nav ul a:not(.btn) { color: var(--text); font-weight: 600; }
+@media (max-width: 400px) { nav:not(.idioma) .brand { font-size: 15px; } nav:not(.idioma) ul { gap: 8px; } nav ul .btn { padding: 8px 9px !important; font-size: 13px !important; box-shadow: none; } }
+@media (max-width: 340px) { nav:not(.idioma) .brand { white-space: normal; line-height: 1.05; } nav:not(.idioma) .brand::before { display: none; } }
+header.hero { background: #1c1045 linear-gradient(105deg, #190e3c, #23135a 58%, #2d1976); border-bottom: 2px solid #0c0913; }
+section h2 { font: 400 clamp(26px, 3.2vw, 40px)/1.18 var(--display); letter-spacing: .004em; text-transform: uppercase;
+  transform: skew(-7deg); transform-origin: 0 100%; text-wrap: balance; }
+.eyebrow { display: flex; align-items: center; gap: .8em; font: 700 13px/1 "Courier New", ui-monospace, Consolas, monospace; margin-bottom: 14px; }
+.eyebrow::before { content: ""; flex: none; width: 2.3em; height: .98em; transform: skewX(-23deg);
+  background: repeating-linear-gradient(90deg, currentColor 0 22%, transparent 22% 34%); }
+.num { border-radius: 3px; font: 400 19px/1 var(--display); }
+.cifra b { font: 400 34px/1.1 var(--display); }
+.etapa .n { font-family: "Courier New", ui-monospace, Consolas, monospace; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" preserveAspectRatio="xMidYMid slice">
+ <!-- Fondo del primer bloque de la portada (2026-12-22): diagonales de velocidad, trama de puntos y grano.
+      Va encima del degradado violeta de portada.css; las zonas sin dibujo son transparentes. -->
+ <defs>
+  <filter id="grano" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+  <pattern id="fieltro" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" filter="url(#grano)" opacity=".14"/></pattern>
+  <pattern id="puntos" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#160b37"/></pattern>
+  <linearGradient id="rayos"><stop stop-color="#38138e"/><stop offset="1" stop-color="#ab7dff"/></linearGradient>
+ </defs>
+ <path d="M362 497 745-32h315v550Z" fill="url(#rayos)"/>
+ <path d="M0 453 690 345 417 456H0ZM496 0h200L523 128Zm522 266L772 463h242Z" fill="url(#puntos)" opacity=".48"/>
+ <g fill="#b093ff" opacity=".58"><path d="m320 0 680 67V22ZM405 132l516-99-97 66Zm-108 302 628-212-42 82Zm-216-9 466-111 50-21ZM0 85l268 12L0 50Z"/></g>
+ <g fill="#321287"><path d="M439 450 828 0h66L485 450ZM32 450l501-124-64 29Zm768 0 200-185v53Zm-197 0 397-325v54Z"/></g>
+ <path d="M0 0h1000v450H0Z" fill="url(#fieltro)" style="mix-blend-mode:soft-light"/>
+</svg>
