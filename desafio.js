@@ -286,7 +286,8 @@
         botones.appendChild(b);
       }
       dialogo.showModal();
-      titulo.focus();
+      titulo.focus({ preventScroll: true });
+      dialogo.scrollTop = 0;
     }
     function responder(accion) {
       const v = veredicto(enJuego, accion, idioma, CATALOGO);
@@ -296,7 +297,9 @@
       dd[0].textContent = v.eleccion; dd[1].textContent = v.recomendacion;
       spotP.textContent = enJuego[idioma].why;
       contexto.hidden = true; resumen.hidden = false; botones.hidden = true; cierre.hidden = false;
-      seguir.focus();
+      // Primero el veredicto: con el foco en el botón de la prueba, una pantalla baja se iba al final y tapaba la X (2026-12-22).
+      titulo.focus({ preventScroll: true });
+      dialogo.scrollTop = 0;
     }
 
     reto.addEventListener('click', abrir);

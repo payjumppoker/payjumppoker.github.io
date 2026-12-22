@@ -3,7 +3,7 @@
    Sin terceros en una visita común (privacidad.html): Anton y DM Sans van alojadas en fonts/, con su licencia (OFL).
    El primer bloque (barra, hero y franja) se mide en cqw contra .caja, que no pasa de 1440 px: las proporciones son
    las de la maqueta aprobada y en un monitor grande dejan de crecer.
-   Lo que usa sitio.js (.btn-prueba, .plataformas .plat, .solo-celu, .reveal, .chart, .card, #barra-cta) y desafio.js
+   Lo que usa sitio.js (.btn-prueba, .plataformas .plat, .celu-entrar, .reveal, .chart, .card, #menu, #enlace) y desafio.js
    (#dd-reto, #dd-arte, #dd-cartas, .hero .btn-lima) se llama igual acá y en las dos páginas. */
 @font-face { font-family: "Anton"; src: url("fonts/anton-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -24,7 +24,8 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--negro); color: var(--texto); overflow-x: hidden;
+/* clip y no hidden: con un diálogo abierto <html> no se desplaza (ampliar.css) y un body con hidden soltaría la barra fija */
+body { margin: 0; background: var(--negro); color: var(--texto); overflow-x: clip;
   font: 500 16px/1.6 var(--cuerpo); -webkit-font-smoothing: antialiased; }
 a { color: var(--lima); text-underline-offset: 3px; }
 img, video { max-width: 100%; height: auto; display: block; }
@@ -72,9 +73,9 @@ nav.top .barra { display: flex; align-items: center; justify-content: space-betw
   background: linear-gradient(90deg, var(--violeta-2), var(--lima)); }
 @supports (animation-timeline: scroll()) { .anim .progreso { animation: leer linear both; animation-timeline: scroll(root); } }
 @keyframes leer { to { transform: scaleX(1); } }
-.brand { display: inline-flex; align-items: center; gap: .45em; font-weight: 800; letter-spacing: -0.055em; color: var(--texto);
+.brand { display: inline-flex; align-items: center; font-weight: 800; letter-spacing: -0.055em; color: var(--texto);
   text-decoration: none; font-size: clamp(17px, 2.18cqw, 26px); white-space: nowrap; }
-.brand-mark { width: 1.55em; height: 1.55em; border-radius: .42em; display: grid; place-items: center; letter-spacing: 0;
+.brand-mark { flex: none; margin-right: .45em; width: 1.55em; height: 1.55em; border-radius: .42em; display: grid; place-items: center; letter-spacing: 0;
   background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #141823; font-family: Arial, sans-serif; }
 nav.top ul { display: flex; gap: 2.4cqw; align-items: center; list-style: none; margin: 0; padding: 0; }
 nav.top ul a:not(.btn-nav) { color: var(--texto); text-decoration: none; white-space: nowrap; }
@@ -86,14 +87,23 @@ nav.top .idioma a:focus-visible { outline-color: var(--lima); }
   background: var(--texto); color: var(--tinta); font-weight: 800; text-decoration: none; transition: transform .2s var(--ease); }
 .btn-nav:hover { transform: translateY(-2px); }
 .btn-nav svg, .btn svg { width: 1.22em; height: 1.22em; flex: none; }
-@container (max-width: 1000px) { nav.top ul li.n2 { display: none; } }
-@container (max-width: 720px) { nav.top ul li:not(:last-child):not(.idioma) { display: none; } nav.top ul { gap: 14px; } }
+.btn-menu { display: none; flex: none; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 -6px; padding: 0; background: none; border: 0; color: var(--texto); cursor: pointer; }
+.btn-menu svg { width: 26px; height: 26px; }
+.menu { position: fixed; inset: calc(clamp(65px, 8.7vw, 80px) + 6px) 12px auto auto; width: min(300px, calc(100vw - 30px)); max-height: calc(100dvh - 90px); overflow: auto; margin: 0; padding: 8px;
+  color: var(--texto); background: #14111e; border: 1px solid var(--linea-2); border-radius: var(--radio); box-shadow: 6px 6px 0 var(--lima); }
+nav.top .menu ul { display: block; }
+nav.top .menu a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; font: 800 17px/1.2 var(--cuerpo); border-radius: var(--radio); }
+nav.top .menu a:hover { color: var(--lima); }
+.menu li + li { border-top: 1px solid var(--linea); }
+/* Donde no entran los enlaces, el menú con los mismos. Un navegador sin popover no puede abrirlo: ahí no se ofrece. */
+@container (max-width: 1000px) { nav.top ul li.n1 { display: none; } nav.top ul { gap: 14px; } nav.top .barra > ul { margin-left: auto; } .btn-menu { display: grid; } }
+@supports not selector(:popover-open) { .btn-menu, .menu { display: none !important; } }
 @container (max-width: 640px) { nav.top .barra { padding: 0 6cqw; } nav.top .btn-nav { padding: .68em 1em; } }
-@container (max-width: 400px) {
-  nav.top .barra { gap: 8px; } nav.top ul { gap: 10px; } nav.top .brand { font-size: 16px; }
+@container (max-width: 430px) {
+  nav.top .barra { gap: 10px; } nav.top ul { gap: 12px; } nav.top .brand { font-size: 17px; } .brand-2 { display: none; }
   nav.top .btn-nav { padding: .6em .8em; } nav.top .btn-nav svg { display: none; }
 }
-@container (max-width: 340px) { nav.top .brand { white-space: normal; line-height: 1.05; } }
+@container (max-width: 345px) { nav.top .barra { gap: 6px; } nav.top ul { gap: 10px; } nav.top .brand { font-size: 15px; } nav.top .btn-nav { padding: .6em .6em; font-size: 12.5px; } .btn-menu { width: 40px; } }
 
 /* botones: borde recto y sombra de borde definido */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .65em; min-height: 52px;
@@ -111,37 +121,40 @@ nav.top .idioma a:focus-visible { outline-color: var(--lima); }
 .hero { --sombra: #120e20; position: relative; isolation: isolate; overflow: hidden; color: var(--texto);
   background: #5b29d6 linear-gradient(105deg, #421cb1, #6127df 57%, #8850ff); }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("arte/fondo.svg") center / cover no-repeat; }
-/* oscurece el lado del texto: el contraste de la bajada y de la nota no depende de dónde caiga una diagonal clara */
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(95deg, rgba(53,16,152,.5), transparent 76%); }
+/* Oscurece el lado del texto: el contraste de la bajada y de la nota no depende de dónde caiga una diagonal clara. En una
+   columna el texto ocupa todo el ancho: ahí el velo es de arriba hacia abajo (3,0 a 1 medido el 2026-12-22; el mínimo es 4,5). */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(95deg, rgba(46,13,132,.62), rgba(46,13,132,.5) 42%, transparent 62%); }
+@media (max-width: 640px) { .hero::after { background: linear-gradient(180deg, rgba(46,13,132,.56), rgba(46,13,132,.56) 54%, transparent 74%); } }
+/* Dos áreas reales: el texto a la izquierda y las cartas con su invitación a la derecha. Con posición absoluta, entre 641 y
+   760 px las fichas tapaban "Celular" y la invitación un enlace (2026-12-22). */
 .hero-cuerpo { --base: clamp(14px, 1.62cqw, 18px); --detalle: clamp(12px, 1.2cqw, 14px);
-  position: relative; display: flex; align-items: center; min-height: 49.7cqw; padding: 4cqw 5cqw; font: 500 var(--base)/1.5 var(--cuerpo); }
+  position: relative; display: grid; grid-template-columns: 42.6cqw minmax(0, 1fr); align-items: center; min-height: 49.7cqw; padding: 4cqw 5cqw; font: 500 var(--base)/1.5 var(--cuerpo); }
 .hero .copy { position: relative; z-index: 1; }
 .hero .eyebrow { font-size: clamp(12px, 1.46cqw, 17px); font-weight: 800; margin: 0; }
 .hero h1 { font: 400 8cqw/1.22 var(--titulo); text-transform: uppercase; letter-spacing: -.012em; white-space: nowrap;
-  margin: .23em 0 .14em; width: 47cqw; transform: skew(-7deg); transform-origin: 0 100%; }
+  margin: .23em 0 .14em; transform: skew(-7deg); transform-origin: 0 100%; }
 .hero h1 em { font-style: normal; color: var(--lima); }
 .hero .bajada { max-width: 38cqw; margin: 0; color: var(--claro); line-height: 1.55; letter-spacing: -.008em; }
 .hero .acciones { margin-top: 2.3cqw; }
 .hero .acciones .btn { font-size: clamp(14px, 1.52cqw, 18px); padding: 1em 1.5em; min-height: 0; }
-.hero .nota { display: flex; flex-wrap: wrap; align-items: center; margin: 1.8cqw 0 0; font-size: var(--detalle); color: var(--claro); }
-.nota .it { display: inline-flex; align-items: center; gap: .5em; color: inherit; text-decoration: none; white-space: nowrap; }
-.nota .plataformas { display: contents; }
+/* Lo que cuesta y dónde anda: en uno o en dos renglones, pero las plataformas siempre juntas y sin un punto colgando. */
+.hero .nota { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1.3em; max-width: 40cqw; margin: 1.8cqw 0 0; font-size: var(--detalle); color: var(--claro); }
+.nota .it, .nota .plataformas { display: inline-flex; align-items: center; gap: .45em; color: inherit; white-space: nowrap; }
 .nota .it svg { width: 1.25em; height: 1.25em; flex: none; }
-.nota .it:not(:first-child)::before { content: "\00b7"; display: inline-block; margin: 0 .45em 0 .65em; }
+.nota a.it + a.it::before { content: "\00b7"; margin: 0 .15em 0 0; }
 /* El área táctil crece por padding con margen negativo, como en el selector de idioma: 44 px sin separar el renglón. */
-.nota a.it { padding: 13px 0; margin: -13px 0; }
-.nota a.it:hover { text-decoration: underline; }
-.hero .aclara { max-width: 38cqw; margin: .9em 0 0; font-size: var(--detalle); color: var(--claro); line-height: 1.5; }
-.hero .aclara a { color: var(--lima); }
+.nota a.it { padding: 13px 0; margin: -13px 0; text-decoration: underline; text-decoration-color: rgba(240,234,255,.45); }
+.nota a.it:hover { text-decoration-color: currentColor; }
+.hero .aclara { max-width: 40cqw; margin: .7em 0 0; font-size: var(--detalle); color: var(--claro); line-height: 1.5; }
 /* la ilustración: fichas de atrás, las dos cartas del día y fichas de adelante, en la misma caja de 550 x 460 */
-.arte { position: absolute; z-index: 1; right: -2.6%; top: 48%; width: 55%; aspect-ratio: 550 / 460; margin: 0; transform: translateY(-50%); }
+.arte { grid-area: 1 / 2; position: relative; z-index: 1; width: 55cqw; aspect-ratio: 550 / 460; margin: -6cqw 0 -4cqw; }
 .arte > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .dd-listo .arte { cursor: pointer; }
 /* Mientras desafio.js arma la mano de hoy, las cartas fijas (las del primer día) no se muestran: sin esto, un día
    cualquiera se verían un instante las del día 1. Si el archivo no baja, `dd` se retira y quedan a la vista. */
 .dd:not(.dd-listo) #dd-cartas { visibility: hidden; }
 /* la invitación al desafío: negra, con sombra lima. Reserva su lugar aunque todavía no se vea. */
-.reto { position: absolute; z-index: 2; right: 7%; bottom: 8%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .28em 1em;
+.reto { grid-area: 1 / 2; align-self: end; justify-self: end; position: relative; z-index: 2; margin-right: 2cqw; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .28em 1em;
   min-width: 29cqw; padding: 1.32cqw 1.95cqw; text-align: left; font: inherit; letter-spacing: -.025em; line-height: 1.4; color: var(--texto); cursor: pointer;
   background: #14111e; border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: 5px 5px var(--lima); transition: transform .2s var(--ease); }
 html:not(.dd-listo) .reto { visibility: hidden; }
@@ -153,29 +166,37 @@ html:not(.dd-listo) .reto { visibility: hidden; }
 /* el palo escrito al lado del número: el mismo dibujo de las cartas, no un carácter (que en un celular puede salir como emoji) */
 .dd-palo { width: .74em; height: .8em; margin-left: .05em; vertical-align: -.07em; fill: currentColor; }
 .dd-rojo { fill: #ff7083; }
-@container (max-width: 760px) { .hero .acciones .btn { padding: 1em 1.15em; } }
-/* Celular: una columna con el texto, la prueba, la ilustración y el desafío, en ese orden. */
-@container (max-width: 640px) {
-  .hero-cuerpo { --base: clamp(14px, 3.75cqw, 17px); --detalle: clamp(12px, 3.3cqw, 14px); flex-direction: column; align-items: stretch;
-    min-height: 0; padding: 8cqw 6cqw 9cqw; }
-  .hero h1 { font-size: 13cqw; width: 86cqw; margin: .23em 0; }
-  .hero .bajada, .hero .aclara { max-width: none; }
-  .hero .acciones { margin-top: 4.5cqw; }
-  .hero .acciones .btn { min-height: 48px; }
-  .hero .nota { margin-top: 3.4cqw; row-gap: 4px; font-size: clamp(12px, 3.2cqw, 14px); }
-  .nota .it { gap: .35em; }
-  .nota .it:not(:first-child)::before { margin: 0 .4em; }
-  .arte { position: relative; right: auto; top: auto; width: 100%; transform: none; margin-top: 3cqw; }
-  .reto { position: relative; right: auto; bottom: auto; align-self: center; width: min(100%, 23.5em); min-width: 0; margin-top: -8cqw; padding: 3.2cqw 4cqw; }
+@container (max-width: 760px) { .hero .acciones .btn { padding: 1em 1.15em; } .reto { min-width: 0; max-width: calc(100% - 2cqw); gap: .28em .6em; padding: 1.5cqw 1.6cqw; } .reto > svg:last-child { margin-left: 0; } }
+/* El teléfono acostado: el mismo dibujo a dos columnas, más bajo, para que el botón y la pregunta entren en la pantalla. */
+@media (max-height: 500px) and (min-width: 641px) {
+  .hero-cuerpo { min-height: 0; padding-block: 2cqw 2.4cqw; }
+  .hero h1 { font-size: 6cqw; margin: .16em 0 .06em; }
+  .hero .bajada { line-height: 1.4; }
+  .hero .acciones { margin-top: 1.4cqw; } .hero .acciones .btn { padding-block: .8em; }
+  .hero .nota { margin-top: 1.4cqw; }
+  .arte { width: 43cqw; justify-self: center; margin: -3cqw 0 -2cqw; }
 }
-/* Más angosto no entran los cuatro en un renglón: "Sin tarjeta" arriba y las tres plataformas abajo, sin un punto colgando. */
+/* Celular: una columna con el texto, la prueba, la ilustración y el desafío, en ese orden. Las cartas van más chicas que la
+   columna para que la pregunta del día entre en la primera pantalla (360 x 740 y 390 x 844), sin alturas fijas. */
+@container (max-width: 640px) {
+  .hero-cuerpo { --base: clamp(14px, 3.75cqw, 17px); --detalle: clamp(12px, 3.3cqw, 14px); grid-template-columns: minmax(0, 1fr);
+    min-height: 0; padding: 6cqw 6cqw 8cqw; }
+  .hero h1 { font-size: 13cqw; margin: .16em 0 .1em; }
+  .hero .bajada, .hero .aclara, .hero .nota { max-width: none; }
+  .hero .bajada { line-height: 1.45; }
+  .hero .acciones { margin-top: 4cqw; }
+  .hero .acciones .btn { min-height: 48px; padding-block: .8em; }
+  .hero .nota { margin-top: 3.4cqw; }
+  .hero .aclara { margin-top: .4em; }
+  .arte { grid-area: auto; justify-self: center; width: min(66cqw, 380px); margin: 2cqw 0 0; }
+  .reto { grid-area: auto; justify-self: center; width: min(100%, 23.5em); min-width: 0; margin: -7cqw 0 0; padding: 3.2cqw 4cqw; box-shadow: 6px 6px var(--lima); }
+  /* la flecha en un cuadrado lima: en el teléfono no hay puntero que delate que se toca */
+  .reto > svg:last-child { width: 2.1em; height: 2.1em; padding: .4em; margin-left: .3em; background: var(--lima); color: var(--tinta); border-radius: var(--radio); }
+}
 @container (max-width: 370px) {
-  .nota .it:first-child { flex-basis: 100%; }
-  .nota .plat-win::before { display: none !important; }
   .hero .eyebrow { letter-spacing: .06em; }
   .reto { gap: .28em .7em; padding: 3.2cqw 3.4cqw; }
-  .reto strong { font-size: 1em; }
-  .reto > svg:last-child { margin-left: 0; }
+  .reto > strong { font-size: 1em; white-space: normal; }
 }
 
 /* FRANJA negra que cierra el primer bloque. El asterisco es siempre el mismo, de ocho brazos. */
@@ -193,17 +214,16 @@ html:not(.dd-listo) .reto { visibility: hidden; }
 /* salas en cinta */
 .salas { border-bottom: 2px solid #0c0913; background: var(--hondo) linear-gradient(105deg, #23135a, #2d1976); padding: 20px 0; overflow: hidden; }
 .salas p { margin: 0 0 12px; text-align: center; color: var(--violeta-3); font: 700 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .14em; }
-.cinta { display: flex; width: max-content; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.salas .cinta { width: 100%; justify-content: center; }
-/* Sin animación (movimiento reducido o sin JavaScript) la cinta no corre: las salas se acomodan en las filas que
-   hagan falta y sin el desvanecido de los bordes, que a 360 px dejaba afuera PokerStars y CoinPoker (2026-12-20). */
-html:not(.anim) .salas .cinta { -webkit-mask-image: none; mask-image: none; }
-html:not(.anim) .salas .cinta ul { flex: 1 1 auto; flex-wrap: wrap; justify-content: center; gap: 10px 32px; }
-.cinta ul { display: flex; gap: 56px; list-style: none; margin: 0; padding: 0 28px; flex: none; }
+/* Quieta y en las filas que hagan falta: así se ven todas. En la compu, con animaciones, corre como una cinta. */
+.salas .cinta { display: flex; justify-content: center; }
+.cinta ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; list-style: none; margin: 0; padding: 0 28px; }
 .cinta li { font-weight: 800; font-size: clamp(18px, 2.2vw, 26px); color: var(--texto); letter-spacing: -0.035em; white-space: nowrap; }
 .cinta ul[aria-hidden] { display: none; }
-.anim .salas .cinta { width: max-content; justify-content: flex-start; animation: cinta 32s linear infinite; }
-.anim .cinta ul[aria-hidden] { display: flex; }
+@media (min-width: 761px) {
+  .anim .salas .cinta { width: max-content; justify-content: flex-start; animation: cinta 32s linear infinite; }
+  .anim .cinta ul { flex: none; flex-wrap: nowrap; gap: 56px; }
+  .anim .cinta ul[aria-hidden] { display: flex; }
+}
 .salas:hover .cinta { animation-play-state: paused; }
 @keyframes cinta { to { transform: translateX(-50%); } }
 
@@ -241,7 +261,7 @@ html:not(.anim) .salas .cinta ul { flex: 1 1 auto; flex-wrap: wrap; justify-cont
 .cierre-como { max-width: 720px; margin: clamp(48px, 6vw, 80px) auto 0; text-align: center; font-size: clamp(17px, 1.8vw, 21px); color: var(--texto-2); }
 /* capturas reales: marco recto y sombra de borde definido, violeta y lima alternadas */
 /* --o es cuánto se corre la sombra y --c su color: en celular se acorta, y al pasar el mouse se alarga */
-.frame { --c: var(--violeta); border-radius: 4px; border: 2px solid #0c0913; background: var(--sup-2); box-shadow: var(--o, 9px) var(--o, 9px) 0 var(--c);
+.frame { --c: var(--violeta); display: block; border-radius: 4px; border: 2px solid #0c0913; background: var(--sup-2); box-shadow: var(--o, 9px) var(--o, 9px) 0 var(--c);
   transition: transform .3s var(--ease), box-shadow .3s; }
 .step:nth-child(even) .frame { --c: var(--lima); }
 .frame:hover, .anim .frame.reveal.in:hover { --o: 12px; transform: translate(-3px, -3px); }
@@ -310,7 +330,26 @@ html:not(.anim) .salas .cinta ul { flex: 1 1 auto; flex-wrap: wrap; justify-cont
 .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radio);
   background: var(--lima); color: var(--tinta); font: 400 19px/1 var(--titulo); }
 .plan .btn { width: 100%; }
-.plan h2 + #prueba-opciones { margin-top: 20px; }
+.precio-resumen { font-size: 17px; margin: 0; }
+.precio-resumen strong { color: var(--texto); }
+#prueba-opciones { margin-top: 20px; }
+#prueba-opciones .soft { margin: 9px 0 0; }
+#prueba-opciones .solo-celu .soft { margin-bottom: 18px; }
+/* Teléfono o compu: lo dice sitio.js (.celu, .compu); si no corre, el puntero. */
+.solo-celu { display: none; }
+@media (hover: none) and (pointer: coarse) { html:not(.compu) .solo-celu { display: block; } html:not(.compu) .solo-compu { display: none; } }
+html.celu .solo-celu { display: block; }
+html.celu .solo-compu { display: none; }
+.enlace p:empty, .enlace textarea { display: none; }
+.enlace p { margin: 0 0 8px; font-weight: 700; color: var(--lima); }
+.enlace.ver textarea, .sin-sitio .enlace textarea { display: block; }
+.enlace textarea { width: 100%; resize: none; overflow-wrap: anywhere; min-height: 44px; margin-bottom: 14px; padding: 8px 12px; font: 500 16px/1.3 var(--mono); color: var(--texto); background: var(--sup-2); border: 1px solid var(--linea-2); border-radius: var(--radio); }
+/* Sin sitio.js o sin plan.js no hay cómo pagar ni mandar el enlace: se dice, en vez de dejar botones que no hacen nada. */
+.pago-caido { display: none; margin: 20px 0 0; padding: 14px 16px; background: var(--sup-2); border: 1px solid var(--lima); border-radius: var(--radio); }
+.sin-sitio .pago-caido { display: block; }
+.sin-sitio .pagos, .sin-sitio #mandarLink { display: none; }
+.instalar { margin: 22px 0 0; }
+.instalar .pasos { margin: 4px 0 0; padding: 0 20px 20px; }
 #celuApp { scroll-margin-top: 120px; } /* barra (65) + animación de .reveal (24): el link del encabezado lo dejaba tapado */
 .price { font: 400 clamp(38px, 4.2vw, 54px)/1.05 var(--titulo); color: var(--texto); margin: 6px 0 10px;
   transform: skew(-7deg); transform-origin: 0 100%; }
@@ -319,7 +358,7 @@ html:not(.anim) .salas .cinta ul { flex: 1 1 auto; flex-wrap: wrap; justify-cont
 .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
 .checks li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border-radius: var(--radio); background: rgba(224,255,74,.12) center/12px no-repeat
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0FF4A' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
-.pagos { display: grid; gap: 14px; }
+.pagos { display: grid; gap: 14px; margin-top: 20px; }
 .after-pay { background: var(--sup); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px;
   font-size: 14px; color: var(--texto-2); margin-top: 22px; }
 
@@ -339,7 +378,7 @@ details p { margin: 0; padding: 0 20px 18px; color: var(--texto-2); }
 /* cierre: vuelve el violeta del hero, una sola vez, para la última invitación */
 .cierre .box { --sombra: #120e20; position: relative; isolation: isolate; border-radius: 4px; padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px); text-align: center; overflow: hidden;
   background: #5b29d6 linear-gradient(105deg, #421cb1, #6127df 57%, #8850ff); border: 2px solid #0c0913; box-shadow: var(--o, 9px) var(--o, 9px) 0 var(--lima); }
-.cierre .box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("arte/fondo.svg") center / cover no-repeat; opacity: .8; }
+.cierre .box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(46,13,132,.5), rgba(46,13,132,.5)), url("arte/fondo.svg") center / cover no-repeat; }
 .cierre h2 { font-size: clamp(30px, 4.2vw, 56px); max-width: 900px; margin: 0 auto 16px; transform-origin: 50% 100%; }
 .cierre p { max-width: 600px; margin: 0 auto 30px; font-size: 18px; color: var(--claro); }
 .cierre .cta-row { justify-content: center; }
@@ -351,22 +390,13 @@ footer .botones { display: flex; flex-wrap: wrap; gap: 10px; flex-basis: 100%; }
 footer .botones a { border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 14px; text-decoration: none; }
 footer .botones a:hover { border-color: var(--texto-2); }
 
-/* CTA fijo en celular: aparece tras el hero y se va donde ya hay un botón lima */
-.barra-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30;
-  display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 12px 16px;
-  border-radius: 4px; background: rgba(24,22,31,.96); border: 1px solid var(--linea-2); box-shadow: 0 20px 50px rgba(0,0,0,.5);
-  transform: translateY(140%); transition: transform .35s var(--ease); }
-.barra-cta span { font-size: 13.5px; color: var(--texto-2); line-height: 1.3; }
-.barra-cta.ver { transform: none; }
-/* La barra mide ~70 px: un ancla o un elemento enfocado no puede quedar abajo de ella (2026-12-20). */
-@media (max-width: 760px) { .barra-cta { display: flex; } footer { padding-bottom: 110px; } html { scroll-padding-bottom: 100px; } }
-
 /* EL DESAFÍO DEL DÍA: el diálogo lo arma desafio.js con <dialog>, que ya trae el foco atrapado, Escape y la vuelta del foco */
 dialog.dd { --sup: #18161f; --sup-2: #1f1c29; --sup-3: #2f2c39; --linea-2: #635e6d; width: min(430px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; overflow: auto; color: var(--texto);
   background: var(--sup); border: 2px solid #0c0913; border-radius: var(--radio); box-shadow: 6px 6px var(--lima); }
 dialog.dd::backdrop { background: rgba(6,7,21,.68); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-.dd-caja { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 5vw, 30px); text-align: center; }
-.dd-cabeza { display: flex; align-items: center; gap: 1em; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.22);
+.dd-caja { --aire: clamp(18px, 5vw, 30px); display: flex; flex-direction: column; gap: 18px; padding: var(--aire); text-align: center; }
+/* fija arriba: la X queda a mano aunque el contenido se desplace */
+.dd-cabeza { position: sticky; top: 0; z-index: 1; background: var(--sup); display: flex; align-items: center; gap: 1em; margin-top: calc(-1 * var(--aire)); padding: var(--aire) 0 12px; border-bottom: 1px solid rgba(255,255,255,.22);
   font: 700 13px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--lima); text-align: left; }
 .dd-cabeza span + span { margin-left: auto; color: var(--texto); white-space: nowrap; }
 .dd-cerrar { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px -6px; padding: 0; background: none; border: 0; color: var(--texto); font: 26px/1 Arial, sans-serif; cursor: pointer; }
@@ -387,6 +417,23 @@ dialog.dd::backdrop { background: rgba(6,7,21,.68); -webkit-backdrop-filter: blu
   background: var(--sup-3); border: 1px solid var(--linea-2); border-radius: var(--radio); transition: color .15s, border-color .15s; }
 .dd-opciones button:hover, .dd-opciones button:focus-visible { color: var(--lima); border-color: var(--lima); }
 .dd-cierre .btn { width: 100%; }
+.dd-texto h2:focus { outline: none; }
+/* Pantalla baja: cartas más chicas y menos aire; si además es ancha (el teléfono acostado), las cartas al costado. */
+@media (max-height: 700px) {
+  .dd-caja { --aire: 14px; gap: 11px; padding-inline: 18px; }
+  .dd-mano { width: 34%; }
+  .dd-texto p { margin-top: .35em; font-size: 14.5px; line-height: 1.4; }
+  .dd-resumen { margin-top: 9px; } .dd-resumen div { padding: 6px 10px; }
+  .dd-cierre p { margin-top: 9px !important; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  dialog.dd { width: min(720px, calc(100vw - 24px)); }
+  .dd-caja { --aire: 10px; display: grid; grid-template-columns: 150px 1fr; gap: 8px 22px; align-items: center; text-align: left; }
+  .dd-cabeza { grid-column: 1 / -1; padding-bottom: 8px; }
+  .dd-mano { width: 100%; grid-row: 2 / span 2; }
+  .dd-texto p, .dd-texto .dd-contexto { margin-inline: 0; }
+  .dd-cierre p { text-align: center; }
+}
 .dd-cierre p { margin: 16px 0 0; font: 700 13px/1.3 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--texto-3); }
 [hidden] { display: none !important; }
 

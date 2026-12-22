@@ -53,7 +53,7 @@
 </div>
 <script>
   // La vuelta del pago en ingles es siempre la de Paddle (successUrl de /sitio.js): no hay pago unico, pendiente ni
-  // rechazado que mostrar. Espera a /sitio.js (defer): de ahi salen esMac, esCelu, mandarLink, contar y origenGuardado.
+  // rechazado que mostrar. Espera a /sitio.js (defer): de ahi salen esMac, esCelu, armarEnvio, contar y origenGuardado.
   addEventListener('DOMContentLoaded', () => {
     const b = document.getElementById('btnStore');
     // MAC: la Store no le sirve; el boton y el primer paso van a la pagina de Mac.
@@ -68,7 +68,7 @@
     if (esCelu) {
       b.textContent = T.mandarLink;
       document.getElementById('otraMac').innerHTML = 'Payjump installs on your computer (Windows or Mac). Open that link there and follow the steps. To start studying right away:<br><a class="btn" href="https://app.payjumppoker.com/?lang=en">Sign in from this phone</a>';
-      b.addEventListener('click', (e) => { e.preventDefault(); mandarLink(b, 'Payjump: install it and activate my subscription', location.origin + '/en/gracias.html?tipo=suscripcion&pc=1&medio=paddle&lang=en'); });
+      armarEnvio(b, 'Payjump: install it and activate my subscription', location.origin + '/en/gracias.html?tipo=suscripcion&pc=1&medio=paddle&lang=en');
     }
     // Embudo: una suscripcion que volvio del pago, atribuida al origen guardado. Una sola vez por ventana, para que
     // recargar no cuente dos. Es una VUELTA, no un cobro.

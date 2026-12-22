@@ -16,9 +16,13 @@ const T = IDIOMA === 'en' ? {
   pasoBajar: 'On your computer, open the link and download Payjump (Windows or Mac).',
   platTitulo: 'It installs on your computer',
   mandarLink: 'Send the link to my computer',
+  campoEnlace: 'Link to open on your computer',
+  envio: {
+    compartido: 'Done. Open the link on your computer.', copiado: 'Link copied. Paste it in a chat or an email and open it on your computer.',
+    cancelado: 'Nothing was sent. You can also copy the link:', error: "It couldn't be copied. Select the link and copy it:"
+  },
+  cerrar: 'Close',
   compartir: 'Payjump for your computer (Windows or Mac), 7 days free:',
-  copiado: 'Link copied',
-  abrirEnCompu: 'Open payjumppoker.com/en on your computer',
   pagoFallo: 'The checkout did not open. Try again',
   usdPronto: 'Subscribe (coming soon)'
 } : {
@@ -26,10 +30,14 @@ const T = IDIOMA === 'en' ? {
   numeros: 'es-AR',
   pasoBajar: 'En la compu, abrí el link y bajá Payjump (Windows o Mac).',
   platTitulo: 'Se instala en tu compu',
-  mandarLink: 'Mandarme el link a la compu',
+  mandarLink: 'Mandarme el enlace para la compu',
+  campoEnlace: 'Enlace para abrir en la compu',
+  envio: {
+    compartido: 'Listo. Abrí el enlace en la compu.', copiado: 'Enlace copiado. Pegalo en un chat o un mail y abrilo en la compu.',
+    cancelado: 'No se envió. También podés copiar el enlace:', error: 'No se pudo copiar. Seleccioná el enlace y copialo:'
+  },
+  cerrar: 'Cerrar',
   compartir: 'Payjump para la compu (Windows o Mac), 7 días gratis:',
-  copiado: 'Link copiado',
-  abrirEnCompu: 'Abrí payjumppoker.com en tu compu',
   pagoFallo: 'No se pudo abrir el pago. Probá de nuevo',
   usdPronto: 'Pagar en dólares (próximamente)'
 };
@@ -78,15 +86,45 @@ const esMac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints 
 // CELULAR (2026-12-14): Payjump corre en la compu y la Store en el telefono es un callejon sin
 // salida. Todo "Probar" del celu comparte (o copia) el link con ?desde=celu para abrirlo en la PC.
 const esCelu = !esMac && (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
-// Manda un link a la compu desde el celular: lo comparte o, si no se puede, lo copia. Devuelve true si el link SALIO
-// (compartido o copiado); el que cancela, no.
-async function mandarLink(b, text, url) {
+// Lo que se ve para cada uno lo decide el CSS con esta clase (.solo-celu, .solo-compu). Si este archivo no corre, decide
+// por el tipo de puntero: en un teléfono las dos opciones de la prueba se ven igual (2026-12-22).
+document.documentElement.classList.add(esCelu ? 'celu' : 'compu');
+
+// Manda un enlace a la compu desde el celular: lo comparte o, si no se puede, lo copia.
+// Devuelve 'compartido', 'copiado', 'cancelado' (cerró el menú de compartir) o 'error' (no hay cómo copiar).
+async function enviarEnlace(text, url) {
   if (navigator.share) {
-    try { await navigator.share({ title: 'Payjump', text, url }); return true; }
-    catch (err) { if (err && err.name === 'AbortError') return false; }
+    try { await navigator.share({ title: 'Payjump', text, url }); return 'compartido'; }
+    catch (err) { if (err && err.name === 'AbortError') return 'cancelado'; }
   }
-  try { await navigator.clipboard.writeText(url); b.textContent = T.copiado; return true; }
-  catch (_) { b.textContent = T.abrirEnCompu; return false; }
+  try { await navigator.clipboard.writeText(url); return 'copiado'; } catch (_) { return 'error'; }
+}
+// El botón que manda el enlace (la portada y las dos gracias). Su href es el enlace mismo: mantenerlo apretado y copiar la
+// dirección da el de la compu y no la Store. Debajo, qué pasó (role=status) y, si no se compartió, el enlace entero para
+// copiarlo a mano. alSalir corre una sola vez: el enlace que SALIÓ (compartido o copiado), no el toque.
+function armarEnvio(b, text, url, alSalir) {
+  b.href = url; b.removeAttribute('target');
+  let caja = document.getElementById('enlace');
+  if (!caja) {
+    caja = document.createElement('div');
+    caja.id = 'enlace'; caja.className = 'enlace';
+    caja.innerHTML = '<p role="status"></p><textarea readonly rows="4"></textarea>';
+    b.after(caja);
+  }
+  const estado = caja.querySelector('p'), campo = caja.querySelector('textarea');
+  campo.value = url; campo.setAttribute('aria-label', T.campoEnlace);
+  campo.addEventListener('focus', () => campo.select());
+  let enviando = false, salio = false;
+  b.addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (enviando) return;
+    enviando = true;
+    const r = await enviarEnlace(text, url);
+    enviando = false;
+    estado.textContent = T.envio[r];
+    caja.classList.toggle('ver', r !== 'compartido');
+    if ((r === 'compartido' || r === 'copiado') && !salio) { salio = true; if (alSalir) alSalir(); }
+  });
 }
 
 // IDIOMA (2026-12-19). El idioma del sitio es el de la dirección; todo esto corre sólo con el inglés abierto.
@@ -143,17 +181,23 @@ if (!seVa && new URLSearchParams(location.search).has('desde')) {
 // No viajan: desde (la llegada ya se contó acá; allá sería una visita más) ni el lang de esta página.
 const NO_VIAJAN = ['desde', 'lang'];
 function seccionActual() {
-  if (location.hash.length > 1) return location.hash;
-  // Sin ancla: la última sección que la página enlaza (o un <section>, o una sala abierta) con el borde de arriba en
-  // el primer tercio de la pantalla. Las gemelas tienen los mismos id (testSITIOIdiomasLasGemelasTienenLasMismasSecciones).
+  // Lo que se está leyendo: entre la barra fija y el primer tercio de lo que queda de pantalla. El ancla de la dirección
+  // sólo vale si su destino está ahí: después de "Probar gratis" y bajar a las preguntas, EN volvía a #prueba (2026-12-22).
+  const barra = document.querySelector('nav');
+  const desde = Math.max(0, (barra && barra.getBoundingClientRect().bottom) || 0), linea = desde + (innerHeight - desde) / 3;
+  const seLee = (el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top <= linea && r.bottom > desde; };
+  const delAncla = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  // Todavía cargando, el navegador no bajó al ancla: vale la de la dirección.
+  if (delAncla && document.readyState === 'loading') return location.hash;
+  // Las gemelas tienen los mismos id (testSITIOIdiomasLasGemelasTienenLasMismasSecciones).
   const enlazadas = new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)));
-  let actual = '';
+  let actual = null;
   for (const el of document.querySelectorAll('[id]')) {
-    if (el.tagName === 'MAIN' || !(el.matches('section, details[open]') || enlazadas.has(el.id))) continue;
-    const r = el.getBoundingClientRect();
-    if (r.height > 0 && r.top <= innerHeight / 3 && r.bottom > 0) actual = '#' + el.id;
+    if (el.tagName !== 'MAIN' && (el.matches('section, details[open]') || enlazadas.has(el.id)) && seLee(el)) actual = el;
   }
-  return actual;
+  // Con las dos tarjetas de precio lado a lado, manda la del ancla; si adentro de ella se está leyendo algo más preciso, eso.
+  if (delAncla && seLee(delAncla) && !(actual && actual !== delAncla && delAncla.contains(actual))) return location.hash;
+  return actual ? '#' + actual.id : '';
 }
 function aLaGemela(a) {
   const q = new URLSearchParams(location.search);
@@ -173,6 +217,7 @@ function portada() {
 
   document.getElementById('anio').textContent = new Date().getFullYear();
   document.getElementById('precio-valor').firstChild.textContent = T.precio + ' ';
+  for (const p of document.querySelectorAll('.precio-mes')) p.textContent = T.precio;   // el resumen al principio de #precio
 
   // Mercado Pago se ofrece sólo en español: la portada en inglés no tiene este botón.
   const pagar = document.getElementById('btn-pagar');
@@ -200,7 +245,7 @@ function portada() {
   if (!vueltaInterna) contar('/', origenGuardado);
   if (pagar) pagar.addEventListener('click', () => contar('/checkout', origenGuardado));
   // Clics por plataforma: '/prueba' es Windows (Store), '/prueba-mac' el instalador, '/compu' el envio desde el celu.
-  if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = RAIZ + 'mac.html'; b.removeAttribute('target'); }
+  if (esMac) for (const b of document.querySelectorAll('.btn-prueba')) { b.href = RAIZ + 'mac.html'; b.removeAttribute('target'); document.getElementById('tienda').hidden = true; }
   if (!esCelu) {
     // cid: Partner Center muestra cuántos de los que salen de acá ven la ficha e instalan (2026-12-19).
     // hl: la ficha en el idioma de la página; sin él, Microsoft la abre en el del navegador (2026-12-21).
@@ -214,32 +259,21 @@ function portada() {
   } else {
     // El link aterriza en la seccion de la prueba, no arriba de todo: en la compu no hay que decidir de nuevo.
     const LINK_PC = 'https://payjumppoker.com' + RAIZ + '?lang=' + IDIOMA + '&desde=celu#prueba';
-    // Los links de texto a la Store (paso 1, precio, preguntas) seguian abriendola en el telefono: el paso 1
-    // dice que se instala en la compu, y el resto lleva a la seccion donde esta el boton que manda el link.
+    armarEnvio(document.getElementById('mandarLink'), T.compartir, LINK_PC, () => contar('/compu', origenGuardado));
     document.getElementById('paso-bajar').innerHTML = T.pasoBajar;
-    // Los dos botones van antes que los pasos: quedaban una pantalla abajo del salto a #prueba (2026-12-19).
-    document.querySelector('#prueba h2').after(document.getElementById('prueba-opciones'));
     document.getElementById('paso-celu').remove(); // en el celular está el botón "Empezar en este celular"
+    // Los links de texto a la Store (paso 1, precio, preguntas) la abrían en el teléfono: llevan a la sección con las dos opciones.
     for (const a of document.querySelectorAll('a[href^="https://apps.microsoft.com"]:not(.btn-prueba):not(.plat)')) { a.href = '#prueba'; a.removeAttribute('target'); }
-    // Los accesos Windows/Mac del hero llevan a la tarjeta con los dos botones: la Store y el instalador no sirven
-    // en el telefono, y hasta el 19/12 abrian el menu de compartir sin avisar.
+    // Los accesos Windows/Mac del hero también: hasta el 19/12 abrían el menú de compartir sin avisar.
     document.getElementById('plat-titulo').textContent = T.platTitulo;
     for (const a of document.querySelectorAll('.plataformas .plat')) { a.href = '#prueba'; a.removeAttribute('target'); }
-    // Los "Probar gratis" que llevan a #prueba quedan como estan (decision del usuario, 14/12): el que llega
-    // ve primero los 7 dias sin tarjeta, y ahi el boton dice "Mandarme el link a la compu".
-    for (const b of document.querySelectorAll('.btn-prueba')) {
-      b.textContent = T.mandarLink;
-      b.removeAttribute('target');
-      b.addEventListener('click', async (e) => {
-        e.preventDefault();
-        // '/compu' cuenta el link que SALIO (compartido o copiado), no el toque: el que cancela no cuenta.
-        if (await mandarLink(b, T.compartir, LINK_PC)) contar('/compu', origenGuardado);
-      });
-    }
-    for (const p of document.querySelectorAll('.solo-celu')) p.hidden = false;
-    // Empezar en el celular (mobile, etapa 4, 2026-12-18): se cuenta el toque para decidir si pasa a ser el botón principal.
-    document.getElementById('celuApp').addEventListener('click', () => contar('/celu-app', origenGuardado));
+    // "Empezar en este celular" y los que prometen lo mismo van derecho a la entrada, no a otro botón igual. Se cuenta ese
+    // toque, uno por enlace; llegar a #prueba no cuenta. En la compu "Celular" lleva a #prueba, que explica cómo se suma.
+    const entrada = document.getElementById('celuApp').href;
+    for (const a of document.querySelectorAll('.celu-entrar')) { a.href = entrada; a.addEventListener('click', () => contar('/celu-app', origenGuardado)); }
   }
+  // Un enlace compartido a "Empezar en este celular", abierto en la compu: ese botón no está, la prueba sí.
+  if (!esCelu && location.hash === '#celuApp') location.replace('#prueba');
   // Los links de la app y de los mails de la prueba son para pagar: en el celular, #precio muestra antes "7 días gratis".
   if ((origen === 'app' || origen === 'mail') && location.hash === '#precio') location.replace('#suscribirme');
 
@@ -312,7 +346,18 @@ function portada() {
     pagarUsd.addEventListener('click', (e) => e.preventDefault());
   }
 
-  // V2 (2026-11-27): revelado al scrollear, contador de las cifras y CTA fijo del celular.
+  // El menú se cierra al elegir y al volver atrás (Escape, tocar afuera y el foco los resuelve popover).
+  const menu = document.getElementById('menu');
+  if (menu && menu.hidePopover) {
+    const cerrarMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) cerrarMenu(); });
+    for (const ev of ['popstate', 'hashchange', 'pageshow']) addEventListener(ev, cerrarMenu);
+    // Safari no enfoca un botón al tocarlo, así que no tiene a dónde devolver el foco: al cerrarse, va al botón del menú.
+    menu.addEventListener('toggle', (e) => { if (e.newState === 'closed' && document.activeElement === document.body) document.getElementById('btn-menu').focus({ preventScroll: true }); });
+  }
+
+  // V2 (2026-11-27): revelado al scrollear y contador de las cifras. La barra inferior del celular se sacó el 2026-12-22:
+  // tapaba la demo, el enlace al plan y las preguntas; "Probar gratis" ya está fijo arriba.
   (function () {
     const hayIO = 'IntersectionObserver' in window;
     const items = document.querySelectorAll('.reveal');
@@ -339,25 +384,35 @@ function portada() {
         c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
       }));
     }
-    // La barra aparece pasado el hero y se esconde donde ya hay un CTA dorado a la vista.
-    const barra = document.getElementById('barra-cta');
-    if (barra && hayIO) {
-      // La tarjeta de pago también (2026-12-20): la barra tapaba "Pagar en dólares" y el link de reembolsos.
-      const tapan = [document.querySelector('.hero'), document.getElementById('prueba'), document.getElementById('suscribirme'), document.querySelector('.cierre')];
-      const visibles = new Set();
-      const bo = new IntersectionObserver((es) => {
-        for (const e of es) e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target);
-        barra.classList.toggle('ver', visibles.size === 0);
-      });
-      tapan.forEach(el => el && bo.observe(el));
-      // Lo enfocado con Tab no queda abajo de la barra: se sube lo justo para que se vea entero. El scroll-padding del
-      // CSS cubre las anclas; esto, el foco, que no todos los navegadores acomodan con él.
-      document.addEventListener('focusin', (e) => {
-        if (!barra.classList.contains('ver') || barra.contains(e.target)) return;
-        const r = e.target.getBoundingClientRect(), tope = barra.getBoundingClientRect().top - 8;
-        if (r.height && r.bottom > tope) scrollBy(0, r.bottom - tope);
-      });
-    }
   })();
 }
 if (!seVa && document.getElementById('precio-valor')) portada();
+
+// AMPLIAR UNA CAPTURA (2026-12-22): en un teléfono, una captura de 1.280 px quedaba en 350. El enlace apunta a la imagen
+// entera (sin script, o en otra pestaña, la abre); acá se muestra en un <dialog>, a un tamaño que se lee y se recorre con el
+// dedo. Estilos: ampliar.css.
+(function () {
+  const enlaces = document.querySelectorAll('a.ampliar');
+  if (!enlaces.length || !window.HTMLDialogElement) return;
+  let zoom = null;
+  function abrir(a) {
+    if (!zoom) {
+      zoom = document.createElement('dialog');
+      zoom.className = 'zoom';
+      zoom.setAttribute('aria-labelledby', 'zoom-titulo');
+      zoom.innerHTML = '<div class="zoom-cabeza"><p id="zoom-titulo"></p><button type="button" aria-label="' + T.cerrar + '">&times;</button></div><div class="zoom-marco" tabindex="0" role="group" aria-labelledby="zoom-titulo"><img></div>';
+      zoom.querySelector('button').addEventListener('click', () => zoom.close());
+      zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
+      document.body.appendChild(zoom);
+    }
+    const img = zoom.querySelector('img'), alt = a.querySelector('img').alt;
+    img.src = a.href; img.alt = alt;
+    zoom.querySelector('p').textContent = alt;
+    zoom.showModal();
+    zoom.querySelector('.zoom-marco').scrollTo(0, 0);
+  }
+  for (const a of enlaces) a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // en otra pestaña, como cualquier enlace
+    e.preventDefault(); abrir(a);
+  });
+})();

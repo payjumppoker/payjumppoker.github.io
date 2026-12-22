@@ -65,11 +65,15 @@
 <!-- V3 (2026-12-22): "Alta competencia" redesign. The styles live in /portada.css, one sheet for / and /en/. -->
 <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim'); document.documentElement.classList.add('dd');</script>
-<script src="/plan.js" defer onerror="document.documentElement.classList.remove('anim')"></script><script src="/sitio.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim'); document.documentElement.classList.add('dd');
+// Si plan.js o sitio.js no bajan: sin animaciones (los textos no quedan ocultos) y con las alternativas de portada.css (.sin-sitio).
+function sinSitio() { document.documentElement.classList.remove('anim'); document.documentElement.classList.add('sin-sitio'); }</script>
+<noscript><style>.pago-caido, .enlace textarea { display: block !important; } .pagos, #mandarLink { display: none !important; }</style></noscript>
+<script src="/plan.js" defer onerror="sinSitio()"></script><script src="/sitio.js" defer onerror="sinSitio()"></script>
 <!-- The daily challenge (/desafio.js) is optional: if it fails to load, the dd class is removed and the cards keep the fixed hand. -->
 <script src="/desafio.js" defer onerror="document.documentElement.classList.remove('dd')"></script>
 <link rel="stylesheet" href="/portada.css">
+<link rel="stylesheet" href="/ampliar.css">
 <link rel="stylesheet" href="/idioma.css">
 </head>
 <body>
@@ -93,17 +97,27 @@
 <nav class="top" aria-label="Main">
   <div class="caja">
     <div class="barra">
-      <a class="brand" href="#" aria-label="Payjump Poker, home"><span class="brand-mark" aria-hidden="true">&#9824;</span>Payjump Poker</a>
+      <a class="brand" href="#" aria-label="Payjump Poker, home"><span class="brand-mark" aria-hidden="true">&#9824;</span>Payjump<span class="brand-2">&nbsp;Poker</span></a>
       <ul>
-        <li><a href="#como">How it works</a></li>
-        <li><a href="#estudio">Study plan</a></li>
-        <li class="n2"><a href="#precio">Pricing</a></li>
-        <li class="n2"><a href="#faq">FAQ</a></li>
+        <li class="n1"><a href="#como">How it works</a></li>
+        <li class="n1"><a href="#estudio">Study plan</a></li>
+        <li class="n1"><a href="#precio">Pricing</a></li>
+        <li class="n1"><a href="#faq">FAQ</a></li>
         <!--selector-idioma li-->
         <li><a href="#prueba" class="btn-nav">Try it free<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-flecha"/></svg></a></li>
       </ul>
+      <button type="button" class="btn-menu" id="btn-menu" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
+  <!-- El menú del celular y la tablet (2026-12-22). popover: se abre, se cierra con Escape o tocando afuera y devuelve el
+       foco sin script; sitio.js lo cierra al elegir y al volver atrás. -->
+  <div class="menu" id="menu" popover><ul>
+    <li><a href="/en/demo.html">Demo</a></li>
+    <li><a href="#como">How it works</a></li>
+    <li><a href="#estudio">Study plan</a></li>
+    <li><a href="#precio">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul></div>
   <div class="progreso" aria-hidden="true"></div>
 </nav>
 
@@ -114,17 +128,16 @@
       <div class="copy">
         <p class="eyebrow">Tournament poker</p>
         <h1>Play. Review.<br><em>Train.</em></h1>
-        <p class="bajada">Payjump analyzes your hands and turns the mistakes you repeat most into drills for your next session.</p>
+        <p class="bajada">Payjump finds the mistakes you repeat in your tournaments and gives you drills to fix them.</p>
         <div class="acciones"><a class="btn btn-lima" href="#prueba">Try it free for 7 days<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pj-flecha"/></svg></a></div>
         <p class="nota">
           <span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c4 3 6 3 9 4 0 9-2 12-9 16C5 18 3 15 3 6c3-1 5-1 9-4Z"/><path d="m8.5 12 2 2 5-5"/></svg>No card required</span>
           <span class="plataformas"><span id="plat-titulo" class="vh">Try it free for 7 days on</span>
             <a class="it plat plat-win" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Windows</a>
-            <a class="it plat" href="/en/mac.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.4 4.6 9.9c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.2 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>Mac</a></span>
-          <span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile</span>
+            <a class="it plat" href="/en/mac.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.4 4.6 9.9c-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.8 2.3 1.1 0 1.6-.7 2.9-.7 1.4 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9zM14.2 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.6 1.3-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.2z"/></svg>Mac</a>
+            <a class="it celu-entrar" href="#prueba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile</a></span>
         </p>
-        <p class="aclara">Analyze your hands on Windows or Mac and keep studying in your phone's browser.</p>
-        <p class="aclara solo-celu" hidden>You're on your phone. Payjump reads your hands on your computer: send yourself the link and open it there, or <a href="#celuApp">start studying on this phone</a>.</p>
+        <p class="aclara">Analyze on Windows or Mac. Study on your phone too.</p>
       </div>
       <!-- La mano del desafío del día. Lo escrito acá es la del primer día del ciclo (desafio.js, CATALOGO.spots[0]) y es
            lo que queda si ese archivo no corre; cuando corre, dibuja la de hoy en #dd-cartas y pone su texto. -->
@@ -182,7 +195,7 @@
     <div class="section-head reveal">
       <div class="eyebrow">How it works</div>
       <h2>Detect, understand, study, <span class="lima">practice</span>.</h2>
-      <p class="muted">The full loop, all built on <em>your</em> hands.</p>
+      <p class="muted">Find the mistake, review the hand and practice the decision. All from <em>your</em> tournaments.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -191,23 +204,23 @@
           <h3>A diagnosis of your real hands</h3>
           <p class="muted">It imports your hand histories from PokerStars, Winamax, 888 and more. It compares your decisions against reference ranges and lists the mistakes you <strong>repeat</strong>, from most to least frequent, and flags the one to fix first.</p>
         </div>
-        <img class="frame reveal" style="--d:.1s" src="/en/img/diagnostico.webp" width="1280" height="720" alt="Diagnosis table with mistakes sorted by how often they repeat" loading="lazy">
+        <a class="ampliar frame reveal" style="--d:.1s" href="/en/img/diagnostico.webp"><picture><source media="(max-width: 640px)" srcset="/en/img/diagnostico-celu.webp" width="600" height="400"><img src="/en/img/diagnostico.webp" width="1280" height="720" alt="Diagnosis table with mistakes sorted by how often they repeat" loading="lazy"></picture><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Enlarge</span></a>
       </div>
       <div class="step">
         <div class="step-text reveal">
           <span class="num" aria-hidden="true">02</span>
           <h3>A replay of the exact hand</h3>
-          <p class="muted">Each mistake opens the hand where it happened: your action, what the range said for that stack and position, and why. Preflop and postflop (c-bet, barrels).</p>
+          <p class="muted">Each mistake opens the hand where it happened: your action, what the range said for that stack and position, and why. Preflop and postflop: the continuation bet (c-bet) and the barrels that follow.</p>
         </div>
-        <img class="frame reveal" style="--d:.1s" src="/en/img/replay.webp" width="1280" height="720" alt="Replay of a hand with the verdict and the reference range" loading="lazy">
+        <a class="ampliar frame reveal" style="--d:.1s" href="/en/img/replay.webp"><picture><source media="(max-width: 640px)" srcset="/en/img/replay-celu.webp" width="432" height="510"><img src="/en/img/replay.webp" width="1280" height="720" alt="Replay of a hand with the verdict and the reference range" loading="lazy"></picture><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Enlarge</span></a>
       </div>
       <div class="step">
         <div class="step-text reveal">
           <span class="num" aria-hidden="true">03</span>
           <h3>The theory behind that mistake</h3>
-          <p class="muted">From the replay, one click takes you to the module that covers that spot: push/fold, blind defense, squeeze, ICM on the bubble, bounties when you cover your opponent, c-bet by board texture.</p>
+          <p class="muted">From the replay, one click takes you to the module that covers that spot: push/fold, blind defense, squeeze, ICM on the bubble (what your chips are worth in prize money), bounties when you cover your opponent, c-bet by board texture.</p>
         </div>
-        <img class="frame reveal" style="--d:.1s" src="/en/img/teoria.webp" width="1280" height="720" alt="Theory module with the live chart" loading="lazy">
+        <a class="ampliar frame reveal" style="--d:.1s" href="/en/img/teoria.webp"><picture><source media="(max-width: 640px)" srcset="/en/img/teoria-celu.webp" width="840" height="470"><img src="/en/img/teoria.webp" width="1280" height="720" alt="Theory module with the live chart" loading="lazy"></picture><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Enlarge</span></a>
       </div>
       <div class="step">
         <div class="step-text reveal">
@@ -215,7 +228,7 @@
           <h3>Trainer and warm-up</h3>
           <p class="muted">You practice the spots you get wrong, not random ones. An instant verdict with the range next to it, spaced repetition, and a warm-up on your own mistakes before each session.</p>
         </div>
-        <img class="frame reveal" style="--d:.1s" src="/en/img/trainer.webp" width="1100" height="932" alt="Trainer with the verdict on a spot" loading="lazy">
+        <a class="ampliar frame reveal" style="--d:.1s" href="/en/img/trainer.webp"><picture><source media="(max-width: 640px)" srcset="/en/img/trainer-celu.webp" width="660" height="440"><img src="/en/img/trainer.webp" width="1100" height="932" alt="Trainer with the verdict on a spot" loading="lazy"></picture><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Enlarge</span></a>
       </div>
     </div>
     <p class="cierre-como reveal">Analyze on your computer and follow the plan on your phone, with your progress in sync.</p>
@@ -240,7 +253,7 @@
       <h2>A study plan, with or without your hands imported</h2>
       <p class="muted">You can study from day one: 30 modules ordered from Recreational to Professional, each with its theory, review questions, drills and a simulator that corrects you on the spot. Once you analyze your hands, the plan is reordered around your mistakes.</p>
     </div>
-    <img class="frame reveal" src="/en/img/estudio-modulo.webp" width="1600" height="1476" alt="A theory module: the learning path step by step and the standard to graduate" loading="lazy">
+    <a class="ampliar frame reveal" href="/en/img/estudio-modulo.webp"><picture><source media="(max-width: 640px)" srcset="/en/img/estudio-modulo-celu.webp" width="860" height="600"><img src="/en/img/estudio-modulo.webp" width="1600" height="1476" alt="A theory module: the learning path step by step and the standard to graduate" loading="lazy"></picture><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Enlarge</span></a>
     <div class="cta-row" style="margin-top:28px;">
       <a class="btn btn-ghost" href="estudio.html">See the full study plan</a>
     </div>
@@ -305,32 +318,46 @@
     <div class="section-head reveal">
       <div class="eyebrow">Pricing</div>
       <h2>Try it free or <span class="lima">subscribe now</span>.</h2>
+      <p class="muted precio-resumen">First, 7 days free. Then <strong><span class="precio-mes">USD 13</span> / month</strong>, taxes included. Cancel anytime.</p>
     </div>
     <div class="precio-grid">
       <div class="plan reveal" id="prueba">
         <div>
         <div class="eyebrow">Try it first</div>
         <h2>7 days free, no card</h2>
+        <div id="prueba-opciones">
+          <!-- Teléfono: estudiar ahora o llevarlo a la compu. Cuál se ve lo decide el CSS (portada.css, .solo-celu): por el tipo de
+               puntero si sitio.js no corre, y por lo que él detecta si corre. Los dos enlaces sirven sin script. -->
+          <div class="solo-celu">
+            <a id="celuApp" class="btn btn-lima celu-entrar" href="https://app.payjumppoker.com/entrar?lang=en">Start on this phone</a>
+            <p class="soft">Sign in with your email and study with the recommended plan, right in your browser.</p>
+            <a id="mandarLink" class="btn btn-ghost" href="https://payjumppoker.com/en/?lang=en&amp;desde=celu#prueba">Send the link to my computer</a>
+            <p class="soft">On Windows or Mac, Payjump reads your hands and shows you your mistakes.</p>
+            <div class="enlace" id="enlace"><p role="status"></p><textarea readonly rows="4" aria-label="Link to open on your computer">https://payjumppoker.com/en/?lang=en&amp;desde=celu#prueba</textarea></div>
+          </div>
+          <div class="solo-compu">
+            <a class="btn btn-lima btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Try it free for 7 days</a>
+            <p class="soft" id="tienda">It opens the Microsoft Store. On a Mac? <a href="/en/mac.html">Download it here</a>.</p>
+          </div>
+          <p class="soft">It's a single trial for your computer and your phone, with the same email. Your 7 days start when you confirm the code, on whichever you use first.</p>
+        </div>
+        <details class="instalar"><summary>How to install it on your computer</summary>
         <ol class="pasos">
           <li><span id="paso-bajar">Download Payjump from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (it's free). On Mac, <a href="/en/mac.html">from here</a>.</span></li>
           <li><span>Open it, choose <strong>"Try 7 days free"</strong> and enter your email.</span></li>
           <li><span>Paste the code we send you and that's it: the full app, with your hands.</span></li>
           <li id="paso-celu"><span>To keep going on your phone, sign in at <strong>app.payjumppoker.com</strong> with the same email. Same trial, same end date.</span></li>
         </ol>
+        </details>
+        <!-- Abiertos en la compu y plegados en el teléfono, desde que se pintan: hacerlo después corría la página a quien llegaba con un ancla (Safari no lo compensa). -->
+        <script>document.querySelector('.instalar').open = !matchMedia('(hover: none) and (pointer: coarse)').matches;</script>
         <ul class="checks">
-          <li><span>The full app, with your hands.</span></li>
           <li><span>We never ask for your card: no automatic charges.</span></li>
           <li><span>We'll email you two days before it ends.</span></li>
           <li><span>If you subscribe, you pick up where you left off: your hands and progress stay on your PC.</span></li>
         </ul>
         </div>
         <div>
-          <div id="prueba-opciones">
-          <a class="btn btn-lima btn-prueba" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" target="_blank" rel="noopener">Try it free for 7 days</a>
-          <p class="soft solo-celu" hidden style="margin-top:10px;">On your computer, Windows or Mac, the app reads your hands and shows you your mistakes. You can also open <strong>payjumppoker.com/en</strong> there.</p>
-          <p class="solo-celu" hidden style="margin-top:18px;"><a id="celuApp" class="btn btn-ghost" href="https://app.payjumppoker.com/entrar?lang=en">Start on this phone</a></p>
-          <p class="soft solo-celu" hidden style="margin-top:10px;">You'll study with the recommended plan and add your hands once you install the app on your computer with the same email. Your 7 days start today, on your computer too.</p>
-          </div>
           <p class="after-pay">One trial per person and per computer. During the trial, the app needs an internet connection. When it ends, the app stops analyzing until you subscribe, and your progress stays on your PC.</p>
         </div>
       </div>
@@ -340,6 +367,10 @@
         <div class="price" id="precio-valor">USD 13 <span>/ month</span></div>
         <div class="muted">Monthly subscription that renews automatically. Cancel anytime, no need to email us.</div>
         <div class="muted" style="margin-top:6px;">Taxes included. Pay by card or PayPal.</div>
+        <div class="pagos">
+          <a class="btn btn-lima" id="btn-pagar-usd" href="#" aria-disabled="true">Subscribe (USD 13 / month)</a>
+        </div>
+        <p class="pago-caido" role="alert">Checkout is not available right now. <a href="">Try again</a> or write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.</p>
         <ul class="checks">
           <li><span>Personal license: one computer and one phone at a time. If you switch PCs, just activate it on the new one with your email.</span></li>
           <li><span><strong>All new versions included</strong> while you're subscribed.</span></li>
@@ -349,11 +380,8 @@
         </ul>
         </div>
         <div>
-        <div class="pagos">
-          <a class="btn btn-lima" id="btn-pagar-usd" href="#" aria-disabled="true">Subscribe (USD 13 / month)</a>
-        </div>
         <div class="after-pay">
-          <strong>After you subscribe:</strong> you'll instantly get an email with the Microsoft Store link (and the Mac link). Install the app, enter the email you paid with, paste the code we send you, and you're done. If nothing arrives within a few minutes, check your spam folder and write to <a id="mail-link" href="#">our support email</a>.
+          <strong>After you subscribe:</strong> you'll instantly get an email with the Microsoft Store link (and the Mac link). Install the app, enter the email you paid with, paste the code we send you, and you're done. If nothing arrives within a few minutes, check your spam folder and write to <a id="mail-link" href="mailto:support@payjumppoker.com">support@payjumppoker.com</a>.
         </div>
         </div>
       </div>
@@ -377,7 +405,7 @@
     <details><summary>Where do the ranges come from?</summary><p>From reference ranges by position and stack (chip-EV, Nash for push/fold), adjusted for ICM and bounties, and checked against how the real field plays. In the replay you see what each mistake was compared against, and you can edit the preflop ranges if you follow a different school.</p></details>
     <details><summary>How do I get the app?</summary><p>From the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a>, or on Mac <a href="/en/mac.html">from here</a>: the link comes in your welcome email as soon as your payment is confirmed. New versions install automatically.</p></details>
     <details><summary>Does it work on Mac?</summary><p>Yes, on macOS 13.5 or later. Since it isn't on the App Store, the first time you install it macOS warns that it couldn't verify the installer. <a href="/en/mac.html">The Mac page</a> shows how to get past it: it takes a minute and only happens once. After that, it updates itself every time you open it.</p></details>
-    <details><summary>Can I try it before paying?</summary><p>Yes: 7 days free, no card required. Download it from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (on Mac, <a href="/en/mac.html">from here</a>), choose "Try it free for 7 days", enter your email and paste the code we send you. It's the full app, with your hands. There is one trial per person and per computer.</p></details>
+    <details><summary>Can I try it before paying?</summary><p>Yes: 7 days free, no card required. Download it from the <a href="https://apps.microsoft.com/detail/9P3QQTMGZPZT" rel="noopener">Microsoft Store</a> (on Mac, <a href="/en/mac.html">from here</a>), choose "Try it free for 7 days", enter your email and paste the code we send you. It's the full app, with your hands. On your phone? <a class="celu-entrar" href="https://app.payjumppoker.com/entrar?lang=en">Start studying right there</a> with your email; add your computer later with the same email and it's still the same trial. There is one trial per person and per computer.</p></details>
     <details><summary>What happens when the 7 days are over?</summary><p>The app stops analyzing until you subscribe. Nothing is charged automatically: we never ask for your card. If you subscribe, you activate with the same email from "I already subscribed" and pick up where you left off; your hands and your progress stay on your PC. Two days before it ends we let you know by email.</p></details>
     <details><summary>Do I need an internet connection during the trial?</summary><p>Yes. During the trial, the app checks every so often how many days you have left; if it can't check for half a day, it asks you to connect. With a subscription, on the other hand, it works for up to 30 days offline.</p></details>
     <details><summary>What happens if I cancel?</summary><p>You can cancel without emailing us: use the link in your welcome email or <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a> (sign in with your email). When the month you've already paid for ends, the app stops analyzing; your hands and your progress stay on your PC, and if you subscribe again you pick up where you left off.</p></details>
@@ -405,16 +433,11 @@
 <footer>
   <div class="wrap">
     <div class="botones"><a href="baja.html#arrepentimiento">Withdraw from your purchase</a><a href="baja.html#baja">Cancel subscription</a></div>
-    <div>© <span id="anio"></span> Payjump. Made in Argentina.</div>
-    <div><a href="demo.html">Demo</a> · <a id="mail-footer" href="#">Contact</a> · <a id="ig-link" href="#" rel="noopener">Instagram</a> · <a href="/" lang="es" data-idioma="es">Español</a></div>
+    <div>© <span id="anio">2026</span> Payjump. Made in Argentina.</div>
+    <div><a href="demo.html">Demo</a> · <a id="mail-footer" href="mailto:support@payjumppoker.com">Contact</a> · <a id="ig-link" href="https://www.instagram.com/payjumppoker/" target="_blank" rel="noopener">Instagram</a> · <a href="/" lang="es" data-idioma="es">Español</a></div>
     <div><a href="/en/terminos.html">Terms</a> · <a href="/en/reembolsos.html">Refunds</a> · <a href="/en/privacidad.html">Privacy</a></div>
   </div>
 </footer>
-
-<div class="barra-cta" id="barra-cta" aria-hidden="true">
-  <span><strong>7 days free</strong><br>no card required</span>
-  <a class="btn btn-lima btn-sm" href="#prueba" tabindex="-1">Try it free</a>
-</div>
 
 </body>
 </html>

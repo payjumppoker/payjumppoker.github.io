@@ -4,6 +4,6 @@
 .idioma { white-space: nowrap; font-size: 14px; line-height: 1; }
 .idioma-arriba { float: right; margin: 4px 0 0 16px; position: relative; z-index: 1; }
 .idioma [aria-current] { font-weight: 700; color: #F4F5F7; }
-.idioma a { display: inline-block; padding: 15px 10px; margin: -15px -10px; border-radius: 8px; text-underline-offset: 3px; }
+.idioma a { position: relative; display: inline-block; padding: 15px 10px; margin: -15px -10px; border-radius: 8px; text-underline-offset: 3px; }
 .idioma a:hover { text-decoration: underline; }
 .idioma a:focus-visible { outline: 2px solid #FBBF24; outline-offset: -6px; }
