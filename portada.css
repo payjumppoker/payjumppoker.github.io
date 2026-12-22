@@ -95,9 +95,18 @@ nav.top .menu ul { display: block; }
 nav.top .menu a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; font: 800 17px/1.2 var(--cuerpo); border-radius: var(--radio); }
 nav.top .menu a:hover { color: var(--lima); }
 .menu li + li { border-top: 1px solid var(--linea); }
-/* Donde no entran los enlaces, el menú con los mismos. Un navegador sin popover no puede abrirlo: ahí no se ofrece. */
+/* Donde no entran los enlaces, el menú con los mismos. */
 @container (max-width: 1000px) { nav.top ul li.n1 { display: none; } nav.top ul { gap: 14px; } nav.top .barra > ul { margin-left: auto; } .btn-menu { display: grid; } }
-@supports not selector(:popover-open) { .btn-menu, .menu { display: none !important; } }
+/* Un navegador sin popover (iOS anterior a 17) no puede abrirlo: los mismos enlaces van en un renglón debajo de la barra. */
+@supports not selector(:popover-open) {
+  .btn-menu, .menu { display: none !important; }
+  @media (max-width: 1000px) {
+    .menu { display: block !important; position: static; inset: auto; width: auto; max-height: none; padding: 0 12px; border: 0; border-top: 1px solid var(--linea); box-shadow: none; background: var(--negro); }
+    nav.top .menu ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; }
+    nav.top .menu a { min-height: 44px; padding: 0 8px; font-size: 14px; }
+    .menu li + li { border-top: 0; }
+  }
+}
 @container (max-width: 640px) { nav.top .barra { padding: 0 6cqw; } nav.top .btn-nav { padding: .68em 1em; } }
 @container (max-width: 430px) {
   nav.top .barra { gap: 10px; } nav.top ul { gap: 12px; } nav.top .brand { font-size: 17px; } .brand-2 { display: none; }
@@ -199,6 +208,16 @@ html:not(.dd-listo) .reto { visibility: hidden; }
   .reto > strong { font-size: 1em; white-space: normal; }
 }
 
+/* Teléfono parado y con poca altura (el navegador de Instagram o TikTok deja 592 px de 740): el lugar sale de la ilustración y
+   del aire, no de la letra. Los dos valores de las cartas se siguen leyendo. */
+@media (max-width: 640px) and (max-height: 700px) and (orientation: portrait) {
+  .hero-cuerpo { padding-top: 4cqw; padding-bottom: 7cqw; }
+  .hero .acciones { margin-top: 3cqw; }
+  .hero .nota { margin-top: 2.6cqw; }
+  .arte { width: 46cqw; margin-top: 1cqw; }
+  .reto { margin-top: -5cqw; padding-block: 2.6cqw; }
+}
+
 /* FRANJA negra que cierra el primer bloque. El asterisco es siempre el mismo, de ocho brazos. */
 .franja { background: var(--negro); color: var(--texto); border-bottom: 1px solid var(--linea); }
 .franja p { display: flex; align-items: center; justify-content: space-between; gap: 1.5cqw; margin: 0; padding: 0 5cqw; height: max(66px, 7.6cqw);
@@ -214,18 +233,10 @@ html:not(.dd-listo) .reto { visibility: hidden; }
 /* salas en cinta */
 .salas { border-bottom: 2px solid #0c0913; background: var(--hondo) linear-gradient(105deg, #23135a, #2d1976); padding: 20px 0; overflow: hidden; }
 .salas p { margin: 0 0 12px; text-align: center; color: var(--violeta-3); font: 700 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .14em; }
-/* Quieta y en las filas que hagan falta: así se ven todas. En la compu, con animaciones, corre como una cinta. */
-.salas .cinta { display: flex; justify-content: center; }
-.cinta ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; list-style: none; margin: 0; padding: 0 28px; }
+/* Quietas y en las filas que hagan falta: se ven todas, en cualquier pantalla. La cinta que corría no se podía parar sin
+   mouse (auditoría 2026-12-22). */
+.cinta ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(32px, 4vw, 56px); list-style: none; margin: 0; padding: 0 28px; }
 .cinta li { font-weight: 800; font-size: clamp(18px, 2.2vw, 26px); color: var(--texto); letter-spacing: -0.035em; white-space: nowrap; }
-.cinta ul[aria-hidden] { display: none; }
-@media (min-width: 761px) {
-  .anim .salas .cinta { width: max-content; justify-content: flex-start; animation: cinta 32s linear infinite; }
-  .anim .cinta ul { flex: none; flex-wrap: nowrap; gap: 56px; }
-  .anim .cinta ul[aria-hidden] { display: flex; }
-}
-.salas:hover .cinta { animation-play-state: paused; }
-@keyframes cinta { to { transform: translateX(-50%); } }
 
 /* la demo: el texto que antes llevaba el hero, con la ventana al lado */
 .demo-sec { padding-bottom: clamp(24px, 4vw, 48px); }
@@ -341,6 +352,7 @@ html:not(.dd-listo) .reto { visibility: hidden; }
 html.celu .solo-celu { display: block; }
 html.celu .solo-compu { display: none; }
 .enlace p:empty, .enlace textarea { display: none; }
+.enlace { scroll-margin-block: 90px 14px; }
 .enlace p { margin: 0 0 8px; font-weight: 700; color: var(--lima); }
 .enlace.ver textarea, .sin-sitio .enlace textarea { display: block; }
 .enlace textarea { width: 100%; resize: none; overflow-wrap: anywhere; min-height: 44px; margin-bottom: 14px; padding: 8px 12px; font: 500 16px/1.3 var(--mono); color: var(--texto); background: var(--sup-2); border: 1px solid var(--linea-2); border-radius: var(--radio); }

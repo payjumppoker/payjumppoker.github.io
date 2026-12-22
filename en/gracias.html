@@ -32,48 +32,79 @@
 <div class="wrap">
   <!--selector-idioma-->
   <div class="brand">Pay<b>jump</b> Poker</div>
-  <h1 id="titulo">Thanks for subscribing.</h1>
-  <p id="lead">As soon as your payment is confirmed, we'll email you the link to download Payjump. No need to wait for it: you can install it now.</p>
-  <p id="yaInstalada"><strong>Already installed from the free trial?</strong> Don't download anything: open it, click "I already subscribed" in the bar at the top and activate with the email you paid with.</p>
-  <a class="btn" id="btnStore" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT?hl=en-us" rel="noopener">Download Payjump from the Microsoft Store</a>
-  <p class="soft" id="otraMac" style="margin-top:10px;">On a Mac? <a href="/en/mac.html">Download it here</a>.</p>
+  <!-- One screen per state (data-ver): active, pending, failed. The script below hides the ones that don't apply. The Spanish
+       page also serves Mercado Pago and the old one-time payment; this one is always Paddle. -->
+  <h1 id="titulo"><span data-ver="activa pago-activa">Thanks for subscribing.</span><span data-ver="pendiente pago-pendiente" hidden>We're verifying your payment.</span><span data-ver="fallida pago-fallida" hidden>The subscription wasn't completed.</span></h1>
+  <div id="lead">
+    <p data-ver="activa pago-activa">As soon as your payment is confirmed, we'll email you the link to download Payjump. No need to wait for it: you can install it now.</p>
+    <p data-ver="activa pago-activa"><strong>Already installed from the free trial?</strong> Don't download anything: open it, click "I already subscribed" in the bar at the top and activate with the email you paid with.</p>
+    <p data-ver="pendiente pago-pendiente" hidden>It isn't confirmed yet. Once it goes through you'll get an email to activate: there's no need to pay again. In the meantime you can install Payjump.</p>
+    <p data-ver="fallida pago-fallida" hidden>The payment provider told us it couldn't be completed. If you see a charge in your account, write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> before trying again.</p>
+  </div>
+  <a class="btn" id="reintentar" href="/en/#suscribirme" data-ver="fallida pago-fallida" hidden>Try again</a>
 
-  <div class="card">
+  <div class="solo-celu" data-ver="activa pendiente pago-activa pago-pendiente">
+    <p data-ver="activa pago-activa">To start studying right away:<br><a class="btn" href="https://app.payjumppoker.com/?lang=en">Sign in from this phone</a></p>
+    <a class="btn" id="mandarLink" href="https://payjumppoker.com/en/gracias.html?tipo=suscripcion&amp;pc=1&amp;lang=en&amp;medio=paddle" data-texto="Payjump: install it and activate my subscription" hidden>Send the link to my computer</a>
+    <p class="soft">Payjump installs on your computer, Windows or Mac. Open this link there and follow the steps:</p>
+    <div class="enlace" id="enlace"><p role="status"></p><textarea readonly rows="4" aria-label="Link to open on your computer">https://payjumppoker.com/en/gracias.html?tipo=suscripcion&amp;pc=1&amp;lang=en&amp;medio=paddle</textarea></div>
+  </div>
+  <div class="solo-compu" data-ver="activa pendiente pago-activa pago-pendiente">
+    <div class="si-no-mac">
+      <a class="btn" id="btnStore" href="https://apps.microsoft.com/detail/9P3QQTMGZPZT?hl=en-us" rel="noopener">Download Payjump from the Microsoft Store</a>
+      <p class="soft" style="margin-top:10px;">On a Mac? <a href="/en/mac.html">Download it here</a>.</p>
+    </div>
+    <a class="btn si-mac" href="/en/mac.html">Download Payjump for Mac</a>
+  </div>
+
+  <div class="card" id="sigue" data-ver="activa pendiente pago-activa pago-pendiente">
     <strong>What's next</strong>
     <ol id="pasos">
-      <li>In the Microsoft Store click "Get" and then "Open". It's free and it updates itself.</li>
-      <li>The app asks you to activate it with your subscription.</li>
-      <li>Enter the email you paid with and you'll get a 6-digit code: paste it and you're done. It covers one computer and one phone: on your phone, sign in at app.payjumppoker.com with the same email.</li>
+      <li><span class="si-no-mac">On your Windows computer, in the Microsoft Store click "Get" and then "Open". It's free and it updates itself.</span><span class="si-mac">Follow the steps on the Mac page: the first time, macOS shows a warning and the page explains how to get past it. After that it updates itself.</span></li>
+      <li data-ver="activa pago-activa">The app asks you to activate it with your subscription.</li>
+      <li data-ver="activa pago-activa">Enter the email you paid with and you'll get a 6-digit code: paste it and you're done. It covers one computer and one phone: on your phone, sign in at app.payjumppoker.com with the same email.</li>
+      <li data-ver="pendiente pago-pendiente" hidden>Wait for the email that confirms your payment. You can activate once it arrives.</li>
+      <li data-ver="pendiente pago-pendiente" hidden>Don't pay again in the meantime. If nothing arrives within one business day, write to us.</li>
     </ol>
   </div>
 
-  <p class="soft" id="pie">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel anytime from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
+  <p class="soft" data-ver="activa pendiente pago-activa pago-pendiente">If the email doesn't arrive within a few minutes, check your spam folder and write to <a href="mailto:support@payjumppoker.com">support@payjumppoker.com</a> from the email you subscribed with. You can cancel anytime from the link in your welcome email, or from <a href="https://customer-portal.paddle.com/cpl_01m5spvmmqabz5abhd4yga18ht" rel="noopener">the Paddle customer portal</a>, signing in with your email.</p>
   <a class="btn" href="/en/">Back to the site</a>
   <p class="soft" style="margin-top:18px;"><a href="/gracias.html" lang="es" data-idioma="es">Español</a></p>
 </div>
 <script>
-  // La vuelta del pago en ingles es siempre la de Paddle (successUrl de /sitio.js): no hay pago unico, pendiente ni
-  // rechazado que mostrar. Espera a /sitio.js (defer): de ahi salen esMac, esCelu, armarEnvio, contar y origenGuardado.
+  // IGUAL en las dos gracias (lo exige testSITIOGraciasLasDosPaginasUsanElMismoGuion). No depende de /plan.js ni de /sitio.js:
+  // si no bajan, lo que se muestra y los enlaces son los mismos (2026-12-22). Lo que dice cada estado esta en el HTML, en
+  // los data-ver. La direccion solo orienta la pantalla: la licencia la decide el servidor.
+  const q = new URLSearchParams(location.search), raiz = document.documentElement, INGLES = raiz.lang === 'en';
+  // Sin tipo, el pago unico viejo se reconoce por lo que agrega el medio de pago; cualquier otra llegada
+  // (incluida la pagina abierta a mano) es la suscripcion. Antes caia en "Recibimos tu pago... dos computadoras".
+  const tipo = q.get('tipo') || ((q.get('collection_id') || q.get('payment_id')) && !q.get('preapproval_id') ? 'pago' : 'suscripcion');
+  const ESTADOS = { pending: 'pendiente', pendiente: 'pendiente', in_process: 'pendiente', rejected: 'fallida', failure: 'fallida', cancelled: 'fallida' };
+  const crudo = q.get('estado') || q.get('status') || q.get('collection_status') || '';
+  const estado = Object.hasOwn(ESTADOS, crudo) ? ESTADOS[crudo] : 'activa';
+  const vista = (tipo === 'suscripcion' ? '' : 'pago-') + estado, medio = INGLES || q.get('medio') === 'paddle' ? 'paddle' : 'mp';
+  for (const e of document.querySelectorAll('[data-ver], [data-medio]')) {
+    e.hidden = !!((e.dataset.ver && !e.dataset.ver.split(' ').includes(vista)) || (e.dataset.medio && e.dataset.medio !== medio));
+  }
+  const op = document.getElementById('operacion');
+  if (op) op.textContent = q.get('payment_id') || q.get('collection_id') || q.get('merchant_order_id') || op.textContent;
+  // El mismo criterio que /sitio.js. El iPad tambien dice "Macintosh": se distingue por lo tactil.
+  const ua = navigator.userAgent, conMac = /Macintosh/.test(ua);
+  raiz.classList.add(/Android|iPhone|iPad|iPod/i.test(ua) || (conMac && navigator.maxTouchPoints > 1) ? 'celu' : 'compu');
+  if (conMac && navigator.maxTouchPoints < 2) raiz.classList.add('mac');
+  // El enlace para la compu: esta misma pagina, con pc=1 para que abrirla alla no cuente otra vuelta. Viajan el estado ya
+  // normalizado, el idioma y el medio; nada mas de la consulta (ahi vienen identificadores del pago).
+  const LINK_PC = 'https://payjumppoker.com' + (INGLES ? '/en' : '') + '/gracias.html?tipo=suscripcion&pc=1&lang=' + (INGLES ? 'en' : 'es')
+    + (medio === 'paddle' ? '&medio=paddle' : '') + (estado === 'pendiente' ? '&estado=pendiente' : '');
+  document.querySelector('#enlace textarea').value = LINK_PC;
   addEventListener('DOMContentLoaded', () => {
-    const b = document.getElementById('btnStore');
-    // MAC: la Store no le sirve; el boton y el primer paso van a la pagina de Mac.
-    if (esMac) {
-      b.href = '/en/mac.html';
-      b.textContent = 'Download Payjump for Mac';
-      document.getElementById('otraMac').style.display = 'none';
-      document.getElementById('pasos').children[0].textContent = 'Follow the steps on the Mac page: the first time, macOS shows a warning and the page explains how to get past it. After that it updates itself.';
-    }
-    // CELULAR: la Store y el instalador no sirven en el telefono. El boton manda a la compu el link
-    // de esta misma pagina (con pc=1, para que abrirla alla no cuente otra vuelta).
-    if (esCelu) {
-      b.textContent = T.mandarLink;
-      document.getElementById('otraMac').innerHTML = 'Payjump installs on your computer (Windows or Mac). Open that link there and follow the steps. To start studying right away:<br><a class="btn" href="https://app.payjumppoker.com/?lang=en">Sign in from this phone</a>';
-      armarEnvio(b, 'Payjump: install it and activate my subscription', location.origin + '/en/gracias.html?tipo=suscripcion&pc=1&medio=paddle&lang=en');
-    }
-    // Embudo: una suscripcion que volvio del pago, atribuida al origen guardado. Una sola vez por ventana, para que
-    // recargar no cuente dos. Es una VUELTA, no un cobro.
+    if (!window.sitioListo) return;   // falto un archivo: queda el enlace para copiar a mano, y no se cuenta nada
+    armarEnvio(document.getElementById('mandarLink'), document.getElementById('mandarLink').dataset.texto, LINK_PC);
+    // Embudo (2026-10-23): una suscripcion que volvio del pago, atribuida al origen guardado. Una sola vez por ventana, para
+    // que recargar no cuente dos. Es una VUELTA, no un cobro. Ni un rechazo, ni una espera, ni el paso a la compu.
     try {
-      if (!seVa && !new URLSearchParams(location.search).has('pc') && !sessionStorage.getItem('pj_contada')) {
+      if (!seVa && vista === 'activa' && !q.has('pc') && !sessionStorage.getItem('pj_contada')) {
         contar('/gracias', origenGuardado);
         sessionStorage.setItem('pj_contada', '1');
       }

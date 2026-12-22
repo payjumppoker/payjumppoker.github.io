@@ -47,8 +47,17 @@ h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .btn-ghost { border-color: rgba(255,255,255,.4); background: transparent; }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 .ruta button, .ruta code { border-radius: 3px; }
-/* el estado y el enlace de "Mandarme el enlace para la compu" (gracias; lo arma sitio.js) */
-.enlace p:empty, .enlace textarea { display: none; }
+[hidden] { display: none !important; }
+/* gracias: qué se ve en el teléfono y qué en la compu. Lo dice la clase que pone la página; sin script, el puntero. */
+.solo-celu { display: none; }
+@media (hover: none) and (pointer: coarse) { html:not(.compu) .solo-celu { display: block; } html:not(.compu) .solo-compu { display: none; } }
+html.celu .solo-celu { display: block; }
+html.celu .solo-compu { display: none; }
+.si-mac, html.mac .si-no-mac { display: none; }
+html.mac .si-mac { display: inline-block; }
+#reintentar, #mandarLink { margin: 8px 12px 12px 0; }
+/* "Mandarme el enlace para la compu": a mano hasta que sitio.js arma el botón (.armado); después, sólo si hizo falta (.ver) */
+.enlace p:empty, .enlace.armado textarea { display: none; }
 .enlace p { margin: 14px 0 8px; font-weight: 700; color: var(--gold); }
 .enlace.ver textarea { display: block; }
 .enlace textarea { width: 100%; resize: none; overflow-wrap: anywhere; box-sizing: border-box; min-height: 44px; margin-bottom: 14px; padding: 8px 12px; font: 500 16px/1.3 "Courier New", ui-monospace, Consolas, monospace; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 3px; }

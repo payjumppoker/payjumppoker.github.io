@@ -57,6 +57,9 @@ function contar(p, o) { if (location.protocol === 'file:' || /^(localhost|127\.0
 const origen = (function () {
   const desde = new URLSearchParams(location.search).get('desde');
   const ref = document.referrer || '';
+  // TikTok (2026-12-22): su enlace lo dice (/tiktok, o ?desde=tiktok); si no, la referencia, cuando la manda. El idioma no
+  // dice nada del origen: sin una de las dos señales queda como estaba.
+  if (desde === 'tiktok') return 'tiktok';
   if (desde === 'instagram' || /instagram\./i.test(ref)) return 'instagram';
   // Prueba gratis (2026-10-31): el link de la app (franja, prueba vencida) y el
   // del mail de aviso. Es el embudo de conversion de la prueba.
@@ -64,6 +67,7 @@ const origen = (function () {
   if (desde === 'prueba-mail') return 'mail';
   // Link que el celular se manda a la compu (2026-12-14): mide si el que llega del celu sigue en la PC.
   if (desde === 'celu') return 'celu';
+  if (/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com([/:?#]|$)/i.test(ref)) return 'tiktok';
   if (/google\./i.test(ref)) return 'google';
   if (ref && ref.indexOf(location.host) < 0) return 'otro';
   return 'directo';
@@ -104,13 +108,9 @@ async function enviarEnlace(text, url) {
 // copiarlo a mano. alSalir corre una sola vez: el enlace que SALIÓ (compartido o copiado), no el toque.
 function armarEnvio(b, text, url, alSalir) {
   b.href = url; b.removeAttribute('target');
-  let caja = document.getElementById('enlace');
-  if (!caja) {
-    caja = document.createElement('div');
-    caja.id = 'enlace'; caja.className = 'enlace';
-    caja.innerHTML = '<p role="status"></p><textarea readonly rows="4"></textarea>';
-    b.after(caja);
-  }
+  b.hidden = false;
+  const caja = document.getElementById('enlace');   // está escrito en las tres páginas, con el enlace adentro
+  caja.classList.add('armado');
   const estado = caja.querySelector('p'), campo = caja.querySelector('textarea');
   campo.value = url; campo.setAttribute('aria-label', T.campoEnlace);
   campo.addEventListener('focus', () => campo.select());
@@ -123,6 +123,8 @@ function armarEnvio(b, text, url, alSalir) {
     enviando = false;
     estado.textContent = T.envio[r];
     caja.classList.toggle('ver', r !== 'compartido');
+    // En una pantalla baja la respuesta y el enlace quedaban abajo del borde: se sube lo justo.
+    caja.scrollIntoView({ block: 'nearest' });
     if ((r === 'compartido' || r === 'copiado') && !salio) { salio = true; if (alSalir) alSalir(); }
   });
 }
@@ -387,6 +389,10 @@ function portada() {
   })();
 }
 if (!seVa && document.getElementById('precio-valor')) portada();
+
+// Hasta acá llegó: plan.js estaba y nada falló. Las gracias preguntan por esto antes de usar algo de este archivo (con
+// plan.js caído, las funciones existen pero T y PLAN no).
+window.sitioListo = true;
 
 // AMPLIAR UNA CAPTURA (2026-12-22): en un teléfono, una captura de 1.280 px quedaba en 350. El enlace apunta a la imagen
 // entera (sin script, o en otra pestaña, la abre); acá se muestra en un <dialog>, a un tamaño que se lee y se recorre con el
