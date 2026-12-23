@@ -7,8 +7,10 @@
      detalle. Todo lo que afirma sale del producto, no de criterio:
      - 30 modulos y sus nombres: public/theory-curriculum.js (MODULES, sin la bienvenida).
      - las 4 etapas y lo que pide cada una: public/study-roadmap.js (STAGES).
-     - graduacion 80% en 6 / 75% en 10, ultimos 20 intentos, test-out de 3 seguidos:
-       public/study-roadmap.js y public/coach-plan.js.
+     - graduacion: gradua el test-out (3 spots seguidos sin fallar, se rinde cuando quieras);
+       80% en 6 / 75% en 10 sobre los ultimos 20 intentos solo marcan cuando estas listo; los 2
+       modulos de calculo graduan con su validacion (10 ejercicios, 7 para aprobar):
+       public/study-roadmap.js (isModuleGraduated), public/coach-plan.js y public/trainer.js.
      - 244 preguntas (quizQuestions de los 30 módulos, sin la bienvenida; recontadas el 2026-12-15) y 1.796 spots
        (TrainerSpotGenerator.getPool(), con los pasos de mano completa). Contadas el 2026-11-27.
      Si cambia alguno, cambia aca. Las capturas: e2e/capturas-estudio.spec.js. -->
@@ -269,8 +271,9 @@
   <div class="wrap dos">
     <div>
       <h2>Un módulo se gradúa acertando, no leyendo</h2>
-      <p class="muted">Para graduar un módulo tenés que acertar el 80% de las preguntas en al menos 6 intentos y el 75% de los spots del simulador en al menos 10. Cuentan tus últimos 20 intentos, no el acumulado: lo que importa es cómo estás jugando hoy.</p>
-      <p class="muted">Si ya lo dominás, rendís el test-out: 3 spots seguidos sin fallar. Y los spots que fallás vuelven más adelante, en repasos espaciados.</p>
+      <p class="muted">Cada módulo se gradúa con un examen: el test-out, 3 spots seguidos sin fallar. Un solo error lo corta y volvés a la práctica. Podés rendirlo cuando quieras.</p>
+      <p class="muted">Las preguntas y el simulador te dicen cuándo estás listo: 80% de aciertos en al menos 6 preguntas y 75% en al menos 10 spots. Cuentan tus últimos 20 intentos, no el acumulado: lo que importa es cómo estás jugando hoy. Llegar a esos números no gradúa: te deja listo para rendir.</p>
+      <p class="muted">Los dos módulos de matemática (Pot odds y EV, y EV aplicado a la decisión) se gradúan con su propia validación: 10 ejercicios de cálculo, y aprobás con 7. Y los spots que fallás vuelven más adelante, en repasos espaciados.</p>
     </div>
     <a class="ampliar shot" href="img/estudio-graduacion.webp"><img src="img/estudio-graduacion.webp" width="1600" height="715" alt="Checklist de graduación de un módulo, con las preguntas y el simulador a mitad de camino" loading="lazy"><span class="ampliar-txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg>Ampliar</span></a>
   </div>
